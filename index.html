@@ -6,7 +6,7 @@
   <title>Chokepoints of Compute: How U.S. Chip Restrictions Are Reshaping Southeast Asia's AI Ambitions</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
   <style>
@@ -21,6 +21,7 @@
       --amber: #F59E0B;
       --crimson: #EF4444;
       --emerald: #10B981;
+      --font-sans: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
 
     * {
@@ -37,7 +38,7 @@
     body {
       background-color: var(--bg-dark);
       color: var(--text-main);
-      font-family: 'Newsreader', Georgia, serif;
+      font-family: var(--font-sans);
       line-height: 1.78;
       -webkit-font-smoothing: antialiased;
     }
@@ -73,13 +74,17 @@
       fill: none;
       stroke: rgba(148, 163, 184, 0.08);
       stroke-width: 0.75px;
+      vector-effect: non-scaling-stroke;
     }
 
     .country-land {
       fill: #162138;
-      stroke: #273759;
-      stroke-width: 0.75px;
-      transition: fill 0.6s ease, stroke 0.6s ease;
+      stroke: #2B3D63;
+      stroke-width: 0.85px;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
+      transition: fill 0.55s ease, stroke 0.55s ease, stroke-width 0.55s ease;
     }
 
     .country-land.asean-zone {
@@ -102,35 +107,52 @@
       pointer-events: none;
     }
 
-    /* Bubbles & Labels */
-    .bubble-circle {
+    /* Bubbles, Leader Lines & Labels */
+    .bubble-node {
       cursor: pointer;
+    }
+
+    .bubble-circle {
       transition: filter 0.2s ease, stroke-width 0.2s ease;
     }
 
-    .bubble-circle:hover {
-      filter: brightness(1.25);
-      stroke-width: 2.5px !important;
+    .bubble-node:hover .bubble-circle {
+      filter: brightness(1.3);
+      stroke-width: 2.6px !important;
+    }
+
+    .bubble-pulse-ring {
+      pointer-events: none;
+      fill: none;
+      opacity: 0.45;
+    }
+
+    .bubble-leader {
+      stroke: rgba(203, 213, 225, 0.55);
+      stroke-width: 1.1px;
+      fill: none;
+      pointer-events: none;
     }
 
     .bubble-label-name {
-      font-family: 'Inter', sans-serif;
+      font-family: var(--font-sans);
       font-weight: 600;
       fill: #F9FAFB;
       pointer-events: none;
       paint-order: stroke;
       stroke: #0B111E;
-      stroke-width: 3px;
+      stroke-width: 3.5px;
       stroke-linejoin: round;
     }
 
     .bubble-label-val {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
       font-weight: 600;
       pointer-events: none;
       paint-order: stroke;
       stroke: #0B111E;
-      stroke-width: 2.5px;
+      stroke-width: 3px;
       stroke-linejoin: round;
     }
 
@@ -151,8 +173,9 @@
     }
 
     .hud-kicker {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-sans);
       font-size: 0.68rem;
+      font-weight: 600;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--cyan);
@@ -160,7 +183,7 @@
     }
 
     #hud-region-title {
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: var(--font-sans);
       font-size: 1.05rem;
       font-weight: 700;
       color: var(--text-bright);
@@ -168,7 +191,8 @@
     }
 
     #hud-stat-line {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
       font-size: 0.78rem;
       color: var(--amber);
       margin-top: 4px;
@@ -188,7 +212,7 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      font-family: 'Inter', sans-serif;
+      font-family: var(--font-sans);
       font-size: 0.74rem;
       color: var(--text-main);
       pointer-events: none;
@@ -230,21 +254,22 @@
     }
 
     #map-tooltip .tt-title {
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: var(--font-sans);
       font-weight: 700;
       font-size: 0.92rem;
       color: var(--text-bright);
     }
 
     #map-tooltip .tt-sub {
-      font-family: 'Inter', sans-serif;
+      font-family: var(--font-sans);
       font-size: 0.74rem;
       color: var(--text-muted);
       margin-bottom: 4px;
     }
 
     #map-tooltip .tt-metric {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
       font-size: 0.8rem;
       color: var(--cyan);
       font-weight: 600;
@@ -257,8 +282,9 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 10;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-sans);
       font-size: 0.72rem;
+      font-weight: 500;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--text-muted);
@@ -317,7 +343,7 @@
     }
 
     .card-step-tag {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-sans);
       font-size: 0.72rem;
       font-weight: 600;
       letter-spacing: 0.1em;
@@ -338,7 +364,7 @@
     }
 
     .story-card h2 {
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: var(--font-sans);
       font-size: 1.38rem;
       font-weight: 700;
       color: var(--text-bright);
@@ -347,7 +373,7 @@
     }
 
     .story-card p {
-      font-family: 'Inter', sans-serif;
+      font-family: var(--font-sans);
       font-size: 0.95rem;
       line-height: 1.65;
       color: var(--text-main);
@@ -374,14 +400,15 @@
     }
 
     .metric-pill .mp-val {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
       font-size: 1.05rem;
       font-weight: 700;
       color: var(--text-bright);
     }
 
     .metric-pill .mp-lbl {
-      font-family: 'Inter', sans-serif;
+      font-family: var(--font-sans);
       font-size: 0.72rem;
       color: var(--text-muted);
     }
@@ -405,7 +432,7 @@
     }
 
     .hero-kicker {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-sans);
       font-size: 0.8rem;
       font-weight: 600;
       letter-spacing: 0.16em;
@@ -415,7 +442,7 @@
     }
 
     .hero-title {
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: var(--font-sans);
       font-size: clamp(2.1rem, 4.4vw, 3.5rem);
       font-weight: 700;
       line-height: 1.12;
@@ -425,7 +452,7 @@
     }
 
     .hero-subtitle {
-      font-family: 'Inter', sans-serif;
+      font-family: var(--font-sans);
       font-size: clamp(1.05rem, 1.6vw, 1.28rem);
       font-weight: 400;
       line-height: 1.55;
@@ -442,7 +469,7 @@
       padding: 16px 28px;
       border-top: 1px solid var(--border-subtle);
       border-bottom: 1px solid var(--border-subtle);
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-sans);
       font-size: 0.76rem;
       color: var(--text-muted);
     }
@@ -461,14 +488,14 @@
     }
 
     .reading-column p {
-      font-size: 1.16rem;
+      font-size: 1.12rem;
       color: var(--text-main);
       margin-bottom: 26px;
     }
 
     .reading-column p.dropcap::first-letter {
       float: left;
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: var(--font-sans);
       font-size: 3.6rem;
       line-height: 0.85;
       padding-right: 12px;
@@ -494,7 +521,7 @@
     }
 
     .inline-callout .callout-title {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-sans);
       font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -504,7 +531,7 @@
     }
 
     .inline-callout p {
-      font-family: 'Inter', sans-serif;
+      font-family: var(--font-sans);
       font-size: 0.96rem;
       line-height: 1.6;
       margin-bottom: 0;
@@ -512,7 +539,7 @@
     }
 
     /* ==========================================================================
-       PARALLAX COUNTRY CHAPTER HEADERS & INLINE DATA CHARTS
+       PARALLAX COUNTRY CHAPTER HEADERS & BORDERLESS 100%-SCALE DATA CHARTS
        ========================================================================== */
     .country-chapter {
       margin-top: 76px;
@@ -565,7 +592,7 @@
     }
 
     .country-index-tag {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-sans);
       font-size: 0.78rem;
       font-weight: 600;
       letter-spacing: 0.14em;
@@ -575,7 +602,7 @@
     }
 
     .country-heading {
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: var(--font-sans);
       font-size: clamp(2rem, 3.6vw, 2.9rem);
       font-weight: 700;
       color: var(--text-bright);
@@ -584,19 +611,20 @@
     }
 
     .country-subhead {
-      font-family: 'Inter', sans-serif;
+      font-family: var(--font-sans);
       font-size: 1.05rem;
       color: #CBD5E1;
       max-width: 620px;
     }
 
-    /* Embedded Chart Card inside 50% Reading Column */
+    /* Full-Width Borderless Embedded Chart inside Reading Column */
     .chart-figure {
-      background: #10192C;
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 24px;
-      margin: 36px 0;
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      margin: 44px 0;
     }
 
     .chart-figure-header {
@@ -604,27 +632,31 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       flex-wrap: wrap;
     }
 
     .chart-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.12rem;
+      font-family: var(--font-sans);
+      font-size: 1.16rem;
       font-weight: 700;
       color: var(--text-bright);
     }
 
     .chart-subtitle {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.82rem;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
       color: var(--text-muted);
       margin-top: 2px;
     }
 
     .chart-badge {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.72rem;
+      font-weight: 600;
       padding: 4px 10px;
       border-radius: 4px;
       background: rgba(0, 210, 255, 0.12);
@@ -632,9 +664,112 @@
       border: 1px solid rgba(0, 210, 255, 0.28);
     }
 
+    .bar-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .bar-row {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+
+    .bar-label {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .bar-value {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      color: #CBD5E1;
+      white-space: nowrap;
+    }
+
+    .bar-value.cyan {
+      color: var(--cyan);
+    }
+
+    .bar-value.amber {
+      color: var(--amber);
+    }
+
+    .bar-value.crimson {
+      color: var(--crimson);
+    }
+
+    /* Bar Track = 100% Scale Reference with Midpoint Marker */
+    .bar-track {
+      position: relative;
+      width: 100%;
+      height: 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .bar-track::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.12);
+      pointer-events: none;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width 0.5s ease;
+    }
+
+    .bar-fill.cyan {
+      background: var(--cyan);
+      opacity: 0.92;
+    }
+
+    .bar-fill.amber {
+      background: var(--amber);
+      opacity: 0.92;
+    }
+
+    .bar-fill.crimson {
+      background: var(--crimson);
+      opacity: 0.92;
+    }
+
+    .bar-fill.slate {
+      background: #64748B;
+    }
+
+    .bar-scale-axis {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      margin-top: 8px;
+      opacity: 0.8;
+    }
+
     .chart-source {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
       color: var(--text-muted);
       margin-top: 14px;
       padding-top: 10px;
@@ -647,7 +782,7 @@
       padding: 32px 24px 0;
       border-top: 1px solid var(--border-subtle);
       text-align: center;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-sans);
       font-size: 0.75rem;
       color: var(--text-muted);
     }
@@ -715,7 +850,7 @@
       }
 
       .reading-column p {
-        font-size: 1.06rem;
+        font-size: 1.04rem;
       }
 
       .parallax-banner {
@@ -736,7 +871,7 @@
       <div id="map-hud">
         <div class="hud-kicker" id="hud-step-kicker">STEP 01 / 06 — GLOBAL BASELINE</div>
         <div id="hud-region-title">Global Data Center Distribution</div>
-        <div id="hud-stat-line" id="hud-stat-line">13,346 Facilities Tracked · DataCenterMap.com</div>
+        <div id="hud-stat-line">13,346 Facilities Tracked · DataCenterMap.com</div>
       </div>
 
       <!-- Dynamic Legend -->
@@ -998,38 +1133,60 @@
           Following U.S. export control tightening and domestic probes into alleged chip transshipments, Malaysian regulators and central bank economists project that total sector investment through 2030 will remain intact—but its composition is shifting. Capital backed by U.S. hyperscalers faces smooth clearance, whereas projects reliant on Chinese AI tenants face heightened financing and hardware licensing friction.
         </p>
 
-        <!-- Malaysia Inline Chart -->
+        <!-- Malaysia Inline Chart (Bar Track = 100% of National Share) -->
         <figure class="chart-figure">
           <div class="chart-figure-header">
             <div>
               <div class="chart-title">Malaysia Data Center Footprint by Regional Hub</div>
-              <div class="chart-subtitle">Active facilities tracked across primary Peninsular and East Malaysian clusters</div>
+              <div class="chart-subtitle">Share of national facilities (bar track represents 100% of total)</div>
             </div>
             <span class="chart-badge">135 Total Facilities</span>
           </div>
-          <svg viewBox="0 0 640 210" width="100%" style="display:block; overflow:visible;">
-            <g font-family="Inter, sans-serif" font-size="12" fill="#E5E7EB">
-              <!-- Row 1 -->
-              <text x="0" y="28" font-weight="600">Kuala Lumpur &amp; Cyberjaya</text>
-              <rect x="200" y="13" width="340" height="22" rx="4" fill="#00D2FF" opacity="0.88" />
-              <text x="550" y="28" font-family="JetBrains Mono, monospace" font-weight="700" fill="#00D2FF">74 (54.8%)</text>
-
-              <!-- Row 2 -->
-              <text x="0" y="72" font-weight="600">Johor Bahru &amp; Sedenak</text>
-              <rect x="200" y="57" width="147" height="22" rx="4" fill="#F59E0B" opacity="0.92" />
-              <text x="357" y="72" font-family="JetBrains Mono, monospace" font-weight="700" fill="#F59E0B">32 (23.7%)</text>
-
-              <!-- Row 3 -->
-              <text x="0" y="116" font-weight="600">Penang &amp; Northern Corridor</text>
-              <rect x="200" y="101" width="51" height="22" rx="4" fill="#64748B" />
-              <text x="261" y="116" font-family="JetBrains Mono, monospace" fill="#CBD5E1">11 (8.1%)</text>
-
-              <!-- Row 4 -->
-              <text x="0" y="160" font-weight="600">Sarawak &amp; Other States</text>
-              <rect x="200" y="145" width="83" height="22" rx="4" fill="#64748B" />
-              <text x="293" y="160" font-family="JetBrains Mono, monospace" fill="#CBD5E1">18 (13.3%)</text>
-            </g>
-          </svg>
+          <div class="bar-list">
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span class="bar-label">Kuala Lumpur &amp; Cyberjaya</span>
+                <span class="bar-value cyan">74 (54.8%)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill cyan" style="width: 54.8%;"></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span class="bar-label">Johor Bahru &amp; Sedenak</span>
+                <span class="bar-value amber">32 (23.7%)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill amber" style="width: 23.7%;"></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span class="bar-label">Sarawak &amp; Other States</span>
+                <span class="bar-value">18 (13.3%)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill slate" style="width: 13.3%;"></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span class="bar-label">Penang &amp; Northern Corridor</span>
+                <span class="bar-value">11 (8.1%)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill slate" style="width: 8.1%;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="bar-scale-axis">
+            <span>0%</span>
+            <span>25%</span>
+            <span>50%</span>
+            <span>75%</span>
+            <span>100%</span>
+          </div>
           <div class="chart-source">Source: DataCenterMap.com regional breakdown (Nov 2026). Johor accounts for &gt;65% of newly announced megawatt pipeline.</div>
         </figure>
       </div>
@@ -1057,34 +1214,60 @@
           Under Singapore’s Green Data Centre Roadmap, new capacity allocations prioritize ultra-efficient cooling and verified enterprise tenants. While global cloud providers operate smoothly under pre-cleared compliance frameworks, smaller regional GPU-as-a-Service startups face steeper legal overhead and longer procurement lead times.
         </p>
 
-        <!-- Singapore Inline Chart -->
+        <!-- Singapore Inline Chart (Bar Track = 100% of National Share) -->
         <figure class="chart-figure">
           <div class="chart-figure-header">
             <div>
               <div class="chart-title">Singapore Data Center Clusters by Zone</div>
-              <div class="chart-subtitle">Concentration across western, eastern, and northern industrial zones</div>
+              <div class="chart-subtitle">Share of national facilities (bar track represents 100% of total)</div>
             </div>
             <span class="chart-badge">65 Total Facilities</span>
           </div>
-          <svg viewBox="0 0 640 195" width="100%" style="display:block; overflow:visible;">
-            <g font-family="Inter, sans-serif" font-size="12" fill="#E5E7EB">
-              <text x="0" y="28" font-weight="600">Jurong West &amp; Tuas</text>
-              <rect x="200" y="13" width="310" height="22" rx="4" fill="#00D2FF" opacity="0.88" />
-              <text x="520" y="28" font-family="JetBrains Mono, monospace" font-weight="700" fill="#00D2FF">22 (33.8%)</text>
-
-              <text x="0" y="70" font-weight="600">Tampines &amp; Loyang</text>
-              <rect x="200" y="55" width="254" height="22" rx="4" fill="#F59E0B" opacity="0.9" />
-              <text x="464" y="70" font-family="JetBrains Mono, monospace" font-weight="700" fill="#F59E0B">18 (27.7%)</text>
-
-              <text x="0" y="112" font-weight="600">Central / Tai Seng Core</text>
-              <rect x="200" y="97" width="197" height="22" rx="4" fill="#64748B" />
-              <text x="407" y="112" font-family="JetBrains Mono, monospace" fill="#CBD5E1">14 (21.5%)</text>
-
-              <text x="0" y="154" font-weight="600">Woodlands &amp; North</text>
-              <rect x="200" y="139" width="155" height="22" rx="4" fill="#64748B" />
-              <text x="365" y="154" font-family="JetBrains Mono, monospace" fill="#CBD5E1">11 (16.9%)</text>
-            </g>
-          </svg>
+          <div class="bar-list">
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span class="bar-label">Jurong West &amp; Tuas</span>
+                <span class="bar-value cyan">22 (33.8%)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill cyan" style="width: 33.8%;"></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span class="bar-label">Tampines &amp; Loyang</span>
+                <span class="bar-value amber">18 (27.7%)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill amber" style="width: 27.7%;"></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span class="bar-label">Central / Tai Seng Core</span>
+                <span class="bar-value">14 (21.5%)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill slate" style="width: 21.5%;"></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span class="bar-label">Woodlands &amp; North</span>
+                <span class="bar-value">11 (16.9%)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill slate" style="width: 16.9%;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="bar-scale-axis">
+            <span>0%</span>
+            <span>25%</span>
+            <span>50%</span>
+            <span>75%</span>
+            <span>100%</span>
+          </div>
           <div class="chart-source">Source: DataCenterMap.com &amp; Infocomm Media Development Authority (IMDA) cluster mapping.</div>
         </figure>
       </div>
@@ -1112,34 +1295,60 @@
           Industry analysts warn that U.S. chip export restrictions introduce a structural asymmetry: global cloud hyperscalers possess the legal teams and security protocols to secure validated hardware licenses, whereas domestic Indonesian providers face higher costs to build sovereign AI training clusters—risking long-term reliance on foreign-owned compute infrastructure.
         </p>
 
-        <!-- Indonesia Inline Chart -->
+        <!-- Indonesia Inline Chart (Bar Track = 100% of National Share) -->
         <figure class="chart-figure">
           <div class="chart-figure-header">
             <div>
               <div class="chart-title">Indonesia Data Center Distribution by Key Cluster</div>
-              <div class="chart-subtitle">Facilities across Java’s enterprise belt and Batam’s special economic zone</div>
+              <div class="chart-subtitle">Share of national facilities (bar track represents 100% of total)</div>
             </div>
             <span class="chart-badge">216 Total Facilities</span>
           </div>
-          <svg viewBox="0 0 640 195" width="100%" style="display:block; overflow:visible;">
-            <g font-family="Inter, sans-serif" font-size="12" fill="#E5E7EB">
-              <text x="0" y="28" font-weight="600">Greater Jakarta (DKI)</text>
-              <rect x="200" y="13" width="330" height="22" rx="4" fill="#00D2FF" opacity="0.88" />
-              <text x="540" y="28" font-family="JetBrains Mono, monospace" font-weight="700" fill="#00D2FF">138 (63.9%)</text>
-
-              <text x="0" y="70" font-weight="600">Cikarang &amp; Bekasi</text>
-              <rect x="200" y="55" width="82" height="22" rx="4" fill="#F59E0B" opacity="0.9" />
-              <text x="292" y="70" font-family="JetBrains Mono, monospace" font-weight="700" fill="#F59E0B">34 (15.7%)</text>
-
-              <text x="0" y="112" font-weight="600">Batam (Nongsa Zone)</text>
-              <rect x="200" y="97" width="46" height="22" rx="4" fill="#EF4444" opacity="0.88" />
-              <text x="256" y="112" font-family="JetBrains Mono, monospace" font-weight="700" fill="#EF4444">19 (8.8%)</text>
-
-              <text x="0" y="154" font-weight="600">Surabaya, Bandung &amp; Other</text>
-              <rect x="200" y="139" width="60" height="22" rx="4" fill="#64748B" />
-              <text x="270" y="154" font-family="JetBrains Mono, monospace" fill="#CBD5E1">25 (11.6%)</text>
-            </g>
-          </svg>
+          <div class="bar-list">
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span class="bar-label">Greater Jakarta (DKI)</span>
+                <span class="bar-value cyan">138 (63.9%)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill cyan" style="width: 63.9%;"></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span class="bar-label">Cikarang &amp; Bekasi</span>
+                <span class="bar-value amber">34 (15.7%)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill amber" style="width: 15.7%;"></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span class="bar-label">Surabaya, Bandung &amp; Other</span>
+                <span class="bar-value">25 (11.6%)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill slate" style="width: 11.6%;"></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span class="bar-label">Batam (Nongsa Zone)</span>
+                <span class="bar-value crimson">19 (8.8%)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill crimson" style="width: 8.8%;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="bar-scale-axis">
+            <span>0%</span>
+            <span>25%</span>
+            <span>50%</span>
+            <span>75%</span>
+            <span>100%</span>
+          </div>
           <div class="chart-source">Source: DataCenterMap.com Indonesia directory (Nov 2026). Batam highlights cross-border Singapore spillover.</div>
         </figure>
       </div>
@@ -1167,30 +1376,51 @@
           With Thailand now subject to mandatory U.S. licensing for advanced AI accelerators, Bangkok’s strategy of welcoming capital from both geopolitical blocs faces a practical test. Operators targeting high-end AI training clusters must increasingly guarantee Western supply-chain compliance to unlock next-generation silicon.
         </p>
 
-        <!-- Thailand Inline Chart -->
+        <!-- Thailand Inline Chart (Bar Track = 100% of National Share) -->
         <figure class="chart-figure">
           <div class="chart-figure-header">
             <div>
               <div class="chart-title">Thailand Data Center Footprint by Region</div>
-              <div class="chart-subtitle">Concentration in Bangkok metro versus the Eastern Economic Corridor</div>
+              <div class="chart-subtitle">Share of national facilities (bar track represents 100% of total)</div>
             </div>
             <span class="chart-badge">71 Total Facilities</span>
           </div>
-          <svg viewBox="0 0 640 165" width="100%" style="display:block; overflow:visible;">
-            <g font-family="Inter, sans-serif" font-size="12" fill="#E5E7EB">
-              <text x="0" y="28" font-weight="600">Bangkok Metro Area</text>
-              <rect x="200" y="13" width="335" height="22" rx="4" fill="#00D2FF" opacity="0.88" />
-              <text x="545" y="28" font-family="JetBrains Mono, monospace" font-weight="700" fill="#00D2FF">52 (73.2%)</text>
-
-              <text x="0" y="72" font-weight="600">EEC / Chonburi &amp; Rayong</text>
-              <rect x="200" y="57" width="78" height="22" rx="4" fill="#F59E0B" opacity="0.92" />
-              <text x="288" y="72" font-family="JetBrains Mono, monospace" font-weight="700" fill="#F59E0B">12 (16.9%)</text>
-
-              <text x="0" y="116" font-weight="600">Chiang Mai &amp; Regional</text>
-              <rect x="200" y="101" width="45" height="22" rx="4" fill="#64748B" />
-              <text x="255" y="116" font-family="JetBrains Mono, monospace" fill="#CBD5E1">7 (9.9%)</text>
-            </g>
-          </svg>
+          <div class="bar-list">
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span class="bar-label">Bangkok Metro Area</span>
+                <span class="bar-value cyan">52 (73.2%)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill cyan" style="width: 73.2%;"></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span class="bar-label">EEC / Chonburi &amp; Rayong</span>
+                <span class="bar-value amber">12 (16.9%)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill amber" style="width: 16.9%;"></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta">
+                <span class="bar-label">Chiang Mai &amp; Regional</span>
+                <span class="bar-value">7 (9.9%)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill slate" style="width: 9.9%;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="bar-scale-axis">
+            <span>0%</span>
+            <span>25%</span>
+            <span>50%</span>
+            <span>75%</span>
+            <span>100%</span>
+          </div>
           <div class="chart-source">Source: DataCenterMap.com Thailand listings &amp; Thailand BOI digital infrastructure filings (Nov 2026).</div>
         </figure>
       </div>
@@ -1202,7 +1432,7 @@
   </main>
 
   <!-- ========================================================================
-       JAVASCRIPT: D3 CARTOGRAPHY, RESPONSIVE MOBILE SCALE & PARALLAX ENGINE
+       JAVASCRIPT: D3 CARTOGRAPHY, SMOOTH CAMERA ZOOM & STABLE NODE ENGINE
        ======================================================================== -->
   <script>
     (function () {
@@ -1210,26 +1440,31 @@
       const SVG_H = 820;
 
       const svg = d3.select("#world-svg");
-      const mapGroup = svg.append("g").attr("id", "map-camera-group");
-      const graticuleLayer = mapGroup.append("g").attr("id", "graticule-layer");
-      const landLayer = mapGroup.append("g").attr("id", "land-layer");
-      const perimeterLayer = mapGroup.append("g").attr("id", "perimeter-layer");
-      const bubbleLayer = mapGroup.append("g").attr("id", "bubble-layer");
+      // Camera group handles smooth pan & zoom via GPU transform (prevents SVG path morphing bugs)
+      const cameraGroup = svg.append("g").attr("id", "map-camera-group");
+      const graticuleLayer = cameraGroup.append("g").attr("id", "graticule-layer");
+      const landLayer = cameraGroup.append("g").attr("id", "land-layer");
 
-      const projection = d3.geoNaturalEarth1()
-        .scale(255)
-        .translate([SVG_W / 2, SVG_H / 2 + 25]);
+      // Overlay layers remain in screen space so bubbles, strokes & text stay crisp at any zoom
+      const perimeterLayer = svg.append("g").attr("id", "perimeter-layer");
+      const bubbleLayer = svg.append("g").attr("id", "bubble-layer");
 
-      const geoPath = d3.geoPath().projection(projection);
+      // Base projection fixed at world scale; zoom/pan is controlled cleanly via camera transform
+      const BASE_WORLD_SCALE = 265;
+      const baseProjection = d3.geoNaturalEarth1()
+        .scale(BASE_WORLD_SCALE)
+        .translate([SVG_W / 2, SVG_H / 2 + 20]);
 
-      // Draw immediate latitude/longitude graticule so canvas is never empty at t=0
+      const geoPath = d3.geoPath().projection(baseProjection);
+
+      // Draw graticule once on base projection
       const graticule = d3.geoGraticule10();
       graticuleLayer.append("path")
         .datum(graticule)
         .attr("class", "graticule")
         .attr("d", geoPath);
 
-      // ISO Numeric codes for ASEAN countries (shaded in warm orange)
+      // ISO Numeric codes for ASEAN countries (shaded in warm amber)
       const ASEAN_ISO_CODES = new Set([
         "360", // Indonesia
         "458", // Malaysia
@@ -1250,7 +1485,7 @@
         5: "764"  // Thailand
       };
 
-      // Embedded simplified GeoJSON fallback (instant rendering if CDNs are slow/offline)
+      // High-detail embedded coastline fallback so coastlines & Singapore island render crisply immediately
       const FALLBACK_GEOJSON = {
         type: "FeatureCollection",
         features: [
@@ -1258,81 +1493,177 @@
             type: "Feature",
             id: "840",
             properties: { name: "North America" },
-            geometry: { type: "Polygon", coordinates: [[[-165,65],[-140,70],[-95,72],[-65,60],[-70,42],[-82,25],[-98,18],[-84,10],[-78,9],[-92,16],[-115,30],[-125,48],[-150,60],[-165,65]]] }
+            geometry: {
+              type: "MultiPolygon",
+              coordinates: [
+                [[[-168,66],[-156,71],[-138,70],[-124,70],[-110,69],[-94,70],[-82,66],[-78,61],[-65,60],[-56,52],[-64,44],[-70,41],[-76,35],[-81,30],[-80,25],[-83,29],[-90,29],[-97,26],[-97,20],[-92,18],[-87,21],[-84,15],[-83,10],[-78,8],[-80,9],[-85,11],[-92,15],[-105,20],[-112,30],[-117,33],[-122,38],[-124,48],[-135,58],[-148,61],[-162,55],[-166,60],[-168,66]]],
+                [[[-52,60],[-44,60],[-22,70],[-28,82],[-60,82],[-72,76],[-52,60]]]
+              ]
+            }
           },
           {
             type: "Feature",
             id: "076",
             properties: { name: "South America" },
-            geometry: { type: "Polygon", coordinates: [[[-78,10],[-60,8],[-35,-6],[-40,-23],[-55,-35],[-68,-54],[-74,-45],[-72,-18],[-81,-4],[-78,10]]] }
+            geometry: {
+              type: "Polygon",
+              coordinates: [[[-78,9],[-72,12],[-61,10],[-50,1],[-35,-6],[-38,-15],[-42,-23],[-52,-33],[-62,-40],[-67,-54],[-73,-53],[-75,-42],[-71,-30],[-71,-18],[-81,-5],[-79,3],[-78,9]]]
+            }
           },
           {
             type: "Feature",
             id: "276",
             properties: { name: "Europe" },
-            geometry: { type: "Polygon", coordinates: [[[-10,36],[0,43],[-5,50],[10,55],[25,65],[45,66],[55,52],[40,42],[28,37],[15,38],[5,43],[-10,36]]] }
+            geometry: {
+              type: "MultiPolygon",
+              coordinates: [
+                [[[-9,37],[-9,43],[-2,43],[-4,48],[2,51],[8,54],[9,58],[5,61],[12,68],[26,71],[32,69],[42,67],[52,68],[58,55],[48,46],[38,45],[29,41],[24,38],[16,38],[12,44],[6,43],[0,39],[-5,36],[-9,37]]],
+                [[[-6,50],[-5,55],[-2,58],[1,53],[1,51],[-6,50]]],
+                [[[-10,52],[-9,55],[-6,54],[-7,52],[-10,52]]]
+              ]
+            }
           },
           {
             type: "Feature",
             id: "818",
             properties: { name: "Africa & Middle East" },
-            geometry: { type: "Polygon", coordinates: [[[-17,15],[-5,35],[32,32],[55,25],[50,12],[40,-12],[30,-34],[18,-34],[12,-6],[5,5],[-17,15]]] }
+            geometry: {
+              type: "MultiPolygon",
+              coordinates: [
+                [[[-17,15],[-13,28],[-6,35],[10,37],[12,33],[25,32],[32,31],[35,36],[44,37],[50,29],[58,23],[54,16],[44,12],[51,11],[41,-2],[40,-15],[35,-24],[28,-33],[18,-34],[14,-22],[12,-6],[9,4],[2,6],[-8,5],[-17,15]]],
+                [[[44,-13],[49,-13],[50,-24],[45,-25],[44,-13]]]
+              ]
+            }
           },
           {
             type: "Feature",
             id: "156",
-            properties: { name: "Mainland Asia" },
-            geometry: { type: "Polygon", coordinates: [[[55,52],[85,72],[135,68],[142,45],[122,38],[120,23],[108,21],[98,26],[88,22],[72,20],[60,26],[55,52]]] }
+            properties: { name: "Mainland Asia & Japan" },
+            geometry: {
+              type: "MultiPolygon",
+              coordinates: [
+                [[[58,55],[68,72],[95,76],[135,71],[170,66],[160,55],[142,52],[135,43],[129,35],[126,38],[122,40],[118,38],[122,36],[121,31],[119,25],[114,22],[108,21],[106,22],[102,22],[98,25],[92,22],[88,22],[85,19],[80,9],[77,8],[73,18],[68,24],[61,25],[56,27],[52,30],[58,55]]],
+                [[[130,31],[136,34],[141,38],[141,41],[139,40],[136,36],[131,33],[130,31]]],
+                [[[140,42],[145,43],[144,45],[140,44],[140,42]]],
+                [[[120.2,22.0],[121.9,22.5],[121.8,25.2],[120.4,24.8],[120.2,22.0]]]
+              ]
+            }
+          },
+          {
+            type: "Feature",
+            id: "104",
+            properties: { name: "Myanmar" },
+            geometry: {
+              type: "Polygon",
+              coordinates: [[[92.3,20.8],[94.5,24.5],[97.5,28.2],[98.8,26.5],[100.8,21.5],[99.5,19.8],[98.2,17.5],[98.6,14.0],[98.5,10.2],[97.8,14.5],[96.5,16.5],[94.3,16.2],[94.1,19.5],[92.3,20.8]]]
+            }
+          },
+          {
+            type: "Feature",
+            id: "418",
+            properties: { name: "Laos" },
+            geometry: {
+              type: "Polygon",
+              coordinates: [[[100.3,20.4],[102.2,22.3],[104.8,20.2],[106.2,17.5],[107.6,15.2],[106.4,14.1],[105.5,15.5],[104.2,17.8],[101.8,18.1],[100.3,20.4]]]
+            }
+          },
+          {
+            type: "Feature",
+            id: "116",
+            properties: { name: "Cambodia" },
+            geometry: {
+              type: "Polygon",
+              coordinates: [[[102.6,13.5],[104.8,14.3],[107.3,14.4],[107.4,12.2],[105.8,10.8],[103.5,10.6],[102.6,12.2],[102.6,13.5]]]
+            }
           },
           {
             type: "Feature",
             id: "764",
             properties: { name: "Thailand" },
-            geometry: { type: "Polygon", coordinates: [[[98.0,19.8],[101.2,19.5],[105.4,15.2],[102.6,12.2],[100.2,13.4],[99.2,8.0],[101.5,6.3],[98.4,8.2],[99.1,13.5],[98.0,19.8]]] }
+            geometry: {
+              type: "Polygon",
+              coordinates: [[[98.0,19.6],[99.8,20.3],[101.2,19.5],[102.1,18.0],[104.4,17.9],[105.5,15.4],[104.8,14.3],[102.7,13.6],[102.6,12.0],[100.9,12.7],[100.5,13.5],[99.9,12.5],[99.2,9.8],[100.4,7.4],[101.9,6.2],[100.2,6.4],[99.2,7.8],[98.3,8.1],[98.5,10.4],[99.1,13.5],[98.4,15.3],[98.0,19.6]]]
+            }
           },
           {
             type: "Feature",
             id: "458",
             properties: { name: "Malaysia" },
-            geometry: { type: "MultiPolygon", coordinates: [
-              [[[100.1,6.4],[102.2,6.1],[103.5,3.8],[104.2,1.4],[103.4,1.3],[101.4,3.0],[100.1,6.4]]],
-              [[[109.6,1.6],[112.5,3.2],[115.4,5.0],[118.8,5.8],[118.2,4.2],[114.2,1.5],[109.6,1.6]]]
-            ]}
+            geometry: {
+              type: "MultiPolygon",
+              coordinates: [
+                [[[100.15,6.45],[101.2,6.2],[102.25,6.15],[103.1,5.2],[103.5,3.7],[103.85,2.4],[104.25,1.45],[103.55,1.32],[102.8,1.85],[101.9,2.4],[101.25,3.15],[100.55,4.3],[100.2,5.4],[100.15,6.45]]],
+                [[[109.65,1.85],[111.1,2.6],[112.8,3.25],[114.2,4.45],[115.6,5.2],[116.8,6.85],[117.7,6.65],[118.9,5.35],[118.6,4.25],[117.4,4.2],[115.5,4.1],[114.4,2.8],[112.9,1.5],[110.9,1.1],[109.65,1.85]]]
+              ]
+            }
           },
           {
             type: "Feature",
             id: "702",
             properties: { name: "Singapore" },
-            geometry: { type: "Polygon", coordinates: [[[103.62,1.26],[103.99,1.26],[103.99,1.46],[103.62,1.46],[103.62,1.26]]] }
+            geometry: {
+              type: "MultiPolygon",
+              coordinates: [
+                [[[103.615,1.31],[103.65,1.25],[103.78,1.26],[103.87,1.28],[103.99,1.33],[104.03,1.39],[103.95,1.42],[103.84,1.46],[103.75,1.45],[103.68,1.41],[103.615,1.31]]],
+                [[[103.90,1.40],[103.98,1.39],[103.99,1.43],[103.91,1.43],[103.90,1.40]]]
+              ]
+            }
           },
           {
             type: "Feature",
             id: "360",
             properties: { name: "Indonesia" },
-            geometry: { type: "MultiPolygon", coordinates: [
-              [[[95.3,5.5],[99.2,3.5],[104.5,-1.5],[105.8,-5.8],[102.5,-4.0],[98.2,0.5],[95.3,5.5]]],
-              [[[105.4,-6.1],[110.5,-6.8],[114.4,-8.2],[114.2,-8.7],[108.5,-7.7],[105.4,-6.1]]],
-              [[[109.0,0.8],[114.0,1.2],[117.8,3.8],[117.2,-3.5],[111.5,-3.2],[109.0,0.8]]],
-              [[[119.2,-1.2],[122.5,-4.5],[120.2,-5.5],[118.8,-2.5],[119.2,-1.2]]]
-            ]}
+            geometry: {
+              type: "MultiPolygon",
+              coordinates: [
+                // Sumatra
+                [[[95.3,5.55],[97.5,5.15],[99.4,3.7],[101.6,2.1],[103.6,0.6],[104.8,-1.2],[105.9,-3.3],[105.8,-5.8],[104.5,-5.9],[102.3,-3.8],[100.3,-1.2],[98.4,1.3],[96.2,3.9],[95.3,5.55]]],
+                // Batam & Bintan
+                [[[103.88,1.02],[104.14,1.01],[104.15,1.18],[103.90,1.17],[103.88,1.02]]],
+                [[[104.22,0.95],[104.62,0.96],[104.60,1.22],[104.24,1.19],[104.22,0.95]]],
+                // Java
+                [[[105.35,-6.1],[107.2,-6.05],[108.8,-6.65],[110.6,-6.75],[112.7,-7.15],[114.4,-7.85],[114.3,-8.65],[111.8,-8.35],[109.2,-7.75],[106.5,-7.35],[105.35,-6.1]]],
+                // Bali & Nusa Tenggara
+                [[[114.5,-8.15],[115.6,-8.25],[115.5,-8.8],[114.5,-8.65],[114.5,-8.15]]],
+                [[[116.0,-8.35],[118.8,-8.4],[118.7,-8.95],[116.0,-8.85],[116.0,-8.35]]],
+                // Kalimantan
+                [[[109.0,1.2],[110.9,1.1],[112.9,1.5],[114.4,2.8],[115.5,4.1],[117.6,4.2],[118.1,1.6],[117.5,-1.2],[116.4,-3.6],[114.5,-3.4],[111.8,-3.1],[109.9,-2.7],[108.9,-0.4],[109.0,1.2]]],
+                // Sulawesi
+                [[[119.3,-5.4],[120.4,-4.8],[120.3,-2.5],[121.8,-1.2],[124.8,1.5],[125.1,0.9],[122.4,-0.8],[122.6,-3.8],[121.5,-4.6],[120.2,-3.2],[119.3,-5.4]]],
+                // Papua
+                [[[131.0,-1.5],[135.5,-2.2],[140.9,-2.6],[140.9,-8.5],[137.5,-7.5],[134.5,-4.2],[131.0,-1.5]]]
+              ]
+            }
           },
           {
             type: "Feature",
             id: "704",
             properties: { name: "Vietnam" },
-            geometry: { type: "Polygon", coordinates: [[[103.5,22.8],[107.8,21.5],[109.2,13.5],[106.8,9.6],[104.8,10.4],[106.2,17.2],[103.5,22.8]]] }
+            geometry: {
+              type: "Polygon",
+              coordinates: [[[102.4,22.5],[105.4,23.2],[107.9,21.5],[106.5,19.5],[106.6,17.2],[108.4,15.8],[109.3,12.8],[108.2,10.7],[106.6,9.5],[104.8,8.7],[104.5,10.4],[106.0,11.2],[107.5,12.3],[107.5,14.5],[106.1,17.4],[104.7,20.1],[102.4,22.5]]]
+            }
           },
           {
             type: "Feature",
             id: "608",
             properties: { name: "Philippines" },
-            geometry: { type: "Polygon", coordinates: [[[120.0,18.2],[122.5,16.5],[126.2,7.2],[124.0,6.2],[121.0,13.8],[120.0,18.2]]] }
+            geometry: {
+              type: "MultiPolygon",
+              coordinates: [
+                [[[120.0,18.4],[122.2,18.3],[122.5,15.5],[123.8,13.2],[122.6,13.1],[121.1,13.8],[120.2,15.2],[120.0,18.4]]],
+                [[[122.2,9.8],[125.8,9.6],[126.4,6.5],[124.2,5.8],[122.1,7.1],[122.2,9.8]]]
+              ]
+            }
           },
           {
             type: "Feature",
             id: "036",
             properties: { name: "Australia" },
-            geometry: { type: "Polygon", coordinates: [[[114,-22],[130,-12],[142,-11],[153,-28],[147,-38],[132,-32],[115,-34],[114,-22]]] }
+            geometry: {
+              type: "Polygon",
+              coordinates: [[[114,-22],[122,-16],[131,-12],[136,-12],[142,-11],[149,-20],[153,-28],[150,-37],[141,-38],[131,-32],[115,-34],[113,-26],[114,-22]]]
+            }
           }
         ]
       };
@@ -1352,19 +1683,19 @@
           showAseanPerimeter: false,
           bubbles: [
             // Continental Regional Aggregates
-            { name: "North America", sub: "Continental Region Total", val: 5915, lon: -101, lat: 46, kind: "continent", dy: -16 },
-            { name: "Europe", sub: "Continental Region Total", val: 3320, lon: 16, lat: 53, kind: "continent", dy: -14 },
-            { name: "East & South Asia", sub: "Ex-ASEAN Regional Total", val: 1940, lon: 106, lat: 36, kind: "continent", dy: -14 },
-            { name: "Latin America", sub: "Continental Region Total", val: 685, lon: -58, lat: -14, kind: "continent", dy: 0 },
-            { name: "Middle East & Africa", sub: "Regional Total", val: 580, lon: 26, lat: 8, kind: "continent", dy: 0 },
-            { name: "Oceania", sub: "Regional Total", val: 419, lon: 135, lat: -25, kind: "continent", dy: 0 },
-            { name: "ASEAN Focus Zone", sub: "4 Core Target Markets", val: 487, lon: 109, lat: 3, kind: "asean", dy: 16 },
+            { name: "North America", sub: "Continental Region Total", val: 5915, lon: -101, lat: 46, kind: "continent", ox: 0, oy: -18 },
+            { name: "Europe", sub: "Continental Region Total", val: 3320, lon: 16, lat: 53, kind: "continent", ox: 18, oy: -18 },
+            { name: "East & South Asia", sub: "Ex-ASEAN Regional Total", val: 1940, lon: 103, lat: 39, kind: "continent", ox: -16, oy: -18 },
+            { name: "Latin America", sub: "Continental Region Total", val: 685, lon: -58, lat: -14, kind: "continent", ox: 0, oy: 0 },
+            { name: "Middle East & Africa", sub: "Regional Total", val: 580, lon: 26, lat: 8, kind: "continent", ox: 0, oy: 0 },
+            { name: "Oceania", sub: "Regional Total", val: 419, lon: 135, lat: -25, kind: "continent", ox: 0, oy: 0 },
+            { name: "ASEAN Focus Zone", sub: "4 Core Target Markets", val: 487, lon: 109, lat: 3, kind: "asean", ox: 10, oy: 20 },
             // Top 5 Global Countries
-            { name: "#1 United States", sub: "Top 5 Global Country", val: 5380, lon: -96, lat: 37, kind: "top5", dy: 18 },
-            { name: "#2 Germany", sub: "Top 5 Global Country", val: 521, lon: 10.4, lat: 51.1, kind: "top5", dy: 15 },
-            { name: "#3 United Kingdom", sub: "Top 5 Global Country", val: 514, lon: -2.5, lat: 54.0, kind: "top5", dy: -14 },
-            { name: "#4 China", sub: "Top 5 Global Country", val: 449, lon: 114.0, lat: 31.5, kind: "top5", dy: 16 },
-            { name: "#5 Canada", sub: "Top 5 Global Country", val: 336, lon: -106, lat: 56, kind: "top5", dy: -14 }
+            { name: "#1 United States", sub: "Top 5 Global Country", val: 5380, lon: -96, lat: 37, kind: "top5", ox: 0, oy: 22 },
+            { name: "#2 Germany", sub: "Top 5 Global Country", val: 521, lon: 10.4, lat: 51.1, kind: "top5", ox: 28, oy: 18 },
+            { name: "#3 United Kingdom", sub: "Top 5 Global Country", val: 514, lon: -2.5, lat: 54.0, kind: "top5", ox: -42, oy: -16 },
+            { name: "#4 China", sub: "Top 5 Global Country", val: 449, lon: 114.0, lat: 31.5, kind: "top5", ox: 34, oy: 18 },
+            { name: "#5 Canada", sub: "Top 5 Global Country", val: 336, lon: -106, lat: 56, kind: "top5", ox: -36, oy: -18 }
           ]
         },
         // STEP 1: ASEAN Regional Zoom (Top 5 ASEAN + U.S. Licensing Perimeter)
@@ -1377,12 +1708,12 @@
           rRange: [14, 42],
           showAseanPerimeter: true,
           bubbles: [
-            { name: "#1 Indonesia", sub: "Top 5 ASEAN · U.S. License Scope", val: 216, lon: 113.5, lat: -2.2, kind: "asean", dy: 0 },
-            { name: "#2 Malaysia", sub: "Top 5 ASEAN · U.S. License Scope", val: 135, lon: 102.2, lat: 3.9, kind: "asean", dy: -14 },
-            { name: "#3 Thailand", sub: "Top 5 ASEAN · U.S. License Scope", val: 71, lon: 101.0, lat: 15.2, kind: "asean", dy: 0 },
-            { name: "#4 Singapore", sub: "Top 5 ASEAN · U.S. License Scope", val: 65, lon: 103.85, lat: 1.35, kind: "alert", dy: 18 },
-            { name: "#5 Vietnam", sub: "Top 5 ASEAN Market", val: 33, lon: 106.8, lat: 14.5, kind: "continent", dy: 0 },
-            { name: "Philippines", sub: "ASEAN Market", val: 28, lon: 122.2, lat: 12.2, kind: "continent", dy: 0 }
+            { name: "#1 Indonesia", sub: "Top 5 ASEAN · U.S. License Scope", val: 216, lon: 113.5, lat: -2.2, kind: "asean", ox: 0, oy: 0 },
+            { name: "#2 Malaysia", sub: "Top 5 ASEAN · U.S. License Scope", val: 135, lon: 102.2, lat: 3.9, kind: "asean", ox: -32, oy: -18 },
+            { name: "#3 Thailand", sub: "Top 5 ASEAN · U.S. License Scope", val: 71, lon: 101.0, lat: 15.2, kind: "asean", ox: -22, oy: -16 },
+            { name: "#4 Singapore", sub: "Top 5 ASEAN · U.S. License Scope", val: 65, lon: 103.85, lat: 1.35, kind: "alert", ox: 44, oy: 24 },
+            { name: "#5 Vietnam", sub: "Top 5 ASEAN Market", val: 33, lon: 106.8, lat: 14.5, kind: "continent", ox: 26, oy: -14 },
+            { name: "Philippines", sub: "ASEAN Market", val: 28, lon: 122.2, lat: 12.2, kind: "continent", ox: 0, oy: 0 }
           ]
         },
         // STEP 2: Malaysia Zoom
@@ -1390,16 +1721,16 @@
           kicker: "STEP 03 / 06 — MALAYSIA",
           title: "Malaysia: Regional & City Breakdown",
           stat: "135 Data Centers · Led by Kuala Lumpur & Johor Bahru",
-          center: [106.5, 3.8],
+          center: [107.2, 3.8],
           baseScale: 2450,
           rRange: [13, 40],
           showAseanPerimeter: false,
           bubbles: [
-            { name: "Kuala Lumpur & Cyberjaya", sub: "Primary Enterprise Hub", val: 74, lon: 101.68, lat: 3.14, kind: "asean", dy: -14 },
-            { name: "Johor Bahru / Sedenak", sub: "Hyperscale Spillover Cluster", val: 32, lon: 103.74, lat: 1.55, kind: "alert", dy: 16 },
-            { name: "Penang", sub: "Semiconductor & Northern Hub", val: 11, lon: 100.33, lat: 5.41, kind: "top5", dy: -12 },
-            { name: "Sarawak (Kuching)", sub: "Hydropower Green Cluster", val: 8, lon: 110.35, lat: 1.55, kind: "top5", dy: 0 },
-            { name: "Sabah & Other", sub: "Regional Edge Facilities", val: 10, lon: 116.07, lat: 5.98, kind: "continent", dy: 0 }
+            { name: "Kuala Lumpur & Cyberjaya", sub: "Primary Enterprise Hub", val: 74, lon: 101.68, lat: 3.14, kind: "asean", ox: -38, oy: -18 },
+            { name: "Johor Bahru / Sedenak", sub: "Hyperscale Spillover Cluster", val: 32, lon: 103.74, lat: 1.55, kind: "alert", ox: 36, oy: 22 },
+            { name: "Penang", sub: "Semiconductor & Northern Hub", val: 11, lon: 100.33, lat: 5.41, kind: "top5", ox: -30, oy: -14 },
+            { name: "Sarawak (Kuching)", sub: "Hydropower Green Cluster", val: 8, lon: 110.35, lat: 1.55, kind: "top5", ox: 0, oy: 20 },
+            { name: "Sabah & Other", sub: "Regional Edge Facilities", val: 10, lon: 116.07, lat: 5.98, kind: "continent", ox: 0, oy: -16 }
           ]
         },
         // STEP 3: Singapore Zoom
@@ -1408,14 +1739,14 @@
           title: "Singapore: High-Density Industrial Zones",
           stat: "65 Data Centers · Subsea Cable & Cloud Core",
           center: [103.82, 1.35],
-          baseScale: 34000,
-          rRange: [18, 38],
+          baseScale: 19500,
+          rRange: [16, 36],
           showAseanPerimeter: false,
           bubbles: [
-            { name: "Jurong West & Tuas", sub: "Western Hyperscale Cluster", val: 22, lon: 103.69, lat: 1.33, kind: "alert", dy: -14 },
-            { name: "Tampines & Loyang", sub: "Eastern Cloud Corridor", val: 18, lon: 103.95, lat: 1.35, kind: "asean", dy: 16 },
-            { name: "Central / Tai Seng", sub: "Carrier Interconnection Core", val: 14, lon: 103.88, lat: 1.33, kind: "top5", dy: -14 },
-            { name: "Woodlands", sub: "Northern Cross-Border Hub", val: 11, lon: 103.78, lat: 1.43, kind: "top5", dy: -12 }
+            { name: "Jurong West & Tuas", sub: "Western Hyperscale Cluster", val: 22, lon: 103.69, lat: 1.33, kind: "alert", ox: -48, oy: -18 },
+            { name: "Tampines & Loyang", sub: "Eastern Cloud Corridor", val: 18, lon: 103.95, lat: 1.35, kind: "asean", ox: 48, oy: 22 },
+            { name: "Central / Tai Seng", sub: "Carrier Interconnection Core", val: 14, lon: 103.86, lat: 1.33, kind: "top5", ox: -14, oy: 28 },
+            { name: "Woodlands", sub: "Northern Cross-Border Hub", val: 11, lon: 103.78, lat: 1.43, kind: "top5", ox: 28, oy: -22 }
           ]
         },
         // STEP 4: Indonesia Zoom
@@ -1428,11 +1759,11 @@
           rRange: [13, 42],
           showAseanPerimeter: false,
           bubbles: [
-            { name: "Greater Jakarta", sub: "National Enterprise Core", val: 138, lon: 106.84, lat: -6.20, kind: "asean", dy: -14 },
-            { name: "Cikarang & Bekasi", sub: "Industrial Hyperscale Belt", val: 34, lon: 107.15, lat: -6.28, kind: "top5", dy: 18 },
-            { name: "Batam (Nongsa)", sub: "Cross-Border Singapore Zone", val: 19, lon: 104.03, lat: 1.12, kind: "alert", dy: -12 },
-            { name: "Surabaya", sub: "East Java Hub", val: 14, lon: 112.75, lat: -7.25, kind: "continent", dy: 0 },
-            { name: "Bandung & Bali", sub: "Regional Edge Clusters", val: 11, lon: 107.61, lat: -6.91, kind: "continent", dy: 16 }
+            { name: "Greater Jakarta", sub: "National Enterprise Core", val: 138, lon: 106.82, lat: -6.20, kind: "asean", ox: -54, oy: -20 },
+            { name: "Cikarang & Bekasi", sub: "Industrial Hyperscale Belt", val: 34, lon: 107.18, lat: -6.28, kind: "top5", ox: 56, oy: -22 },
+            { name: "Batam (Nongsa)", sub: "Cross-Border Singapore Zone", val: 19, lon: 104.03, lat: 1.12, kind: "alert", ox: 34, oy: -16 },
+            { name: "Surabaya", sub: "East Java Hub", val: 14, lon: 112.75, lat: -7.25, kind: "continent", ox: 26, oy: -16 },
+            { name: "Bandung & Bali", sub: "Regional Edge Clusters", val: 11, lon: 107.61, lat: -6.91, kind: "continent", ox: 12, oy: 24 }
           ]
         },
         // STEP 5: Thailand Zoom
@@ -1440,32 +1771,43 @@
           kicker: "STEP 06 / 06 — THAILAND",
           title: "Thailand: Bangkok & Eastern Economic Corridor",
           stat: "71 Data Centers · Emerging Industrial Cloud Hub",
-          center: [101.2, 14.2],
-          baseScale: 3400,
+          center: [101.2, 13.8],
+          baseScale: 3200,
           rRange: [14, 42],
           showAseanPerimeter: false,
           bubbles: [
-            { name: "Bangkok Metro", sub: "Primary Financial & Cloud Core", val: 52, lon: 100.50, lat: 13.75, kind: "asean", dy: -14 },
-            { name: "EEC / Chonburi & Rayong", sub: "Eastern Economic Corridor", val: 12, lon: 101.18, lat: 13.15, kind: "alert", dy: 18 },
-            { name: "Chiang Mai", sub: "Northern Regional Hub", val: 4, lon: 98.98, lat: 18.78, kind: "top5", dy: -10 },
-            { name: "Phuket & South", sub: "Subsea Landing Edge", val: 3, lon: 98.39, lat: 7.88, kind: "continent", dy: 0 }
+            { name: "Bangkok Metro", sub: "Primary Financial & Cloud Core", val: 52, lon: 100.50, lat: 13.75, kind: "asean", ox: -44, oy: -18 },
+            { name: "EEC / Chonburi & Rayong", sub: "Eastern Economic Corridor", val: 12, lon: 101.18, lat: 13.15, kind: "alert", ox: 52, oy: 22 },
+            { name: "Chiang Mai", sub: "Northern Regional Hub", val: 4, lon: 98.98, lat: 18.78, kind: "top5", ox: 0, oy: -14 },
+            { name: "Phuket & South", sub: "Subsea Landing Edge", val: 3, lon: 98.39, lat: 7.88, kind: "continent", ox: 0, oy: 18 }
           ]
         }
       ];
 
-      // Responsive scale multiplier: reduces map scale by 60% (0.40x) on mobile viewports
+      // Responsive scale multiplier: reduces map scale on mobile viewports
       function isMobileViewport() {
         return window.innerWidth <= 768;
       }
 
       function getResponsiveScale(baseScale) {
-        return isMobileViewport() ? baseScale * 0.40 : baseScale;
+        return isMobileViewport() ? baseScale * 0.45 : baseScale;
       }
 
       function getResponsiveTranslate() {
         return isMobileViewport()
-          ? [SVG_W / 2, SVG_H / 2 - 36]
-          : [SVG_W / 2, SVG_H / 2 + 20];
+          ? [SVG_W / 2, SVG_H / 2 - 42]
+          : [SVG_W / 2, SVG_H / 2 + 12];
+      }
+
+      // Compute screen coordinates for any [lon, lat] given a target projection state
+      function projectPoint(lonLat, center, targetScale, targetTranslate) {
+        const [bx, by] = baseProjection(lonLat);
+        const [cx, cy] = baseProjection(center);
+        const k = targetScale / BASE_WORLD_SCALE;
+        return [
+          targetTranslate[0] + (bx - cx) * k,
+          targetTranslate[1] + (by - cy) * k
+        ];
       }
 
       let currentStepIndex = -1;
@@ -1485,13 +1827,14 @@
         );
       }
 
-      // Render embedded fallback immediately at t=0
+      // Render detailed embedded fallback immediately at t=0
       renderBaseLand(FALLBACK_GEOJSON.features);
 
-      // Load high-resolution world-atlas TopoJSON from primary CDN with backup fallback
+      // Load 50m resolution world-atlas TopoJSON (includes Singapore & crisp ASEAN coastlines)
       const TOPO_URLS = [
-        "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json",
-        "https://unpkg.com/world-atlas@2.0.2/countries-110m.json"
+        "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json",
+        "https://unpkg.com/world-atlas@2.0.2/countries-50m.json",
+        "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json"
       ];
 
       function loadHighResWorld(urlIndex) {
@@ -1527,8 +1870,8 @@
       }
 
       function moveTooltip(event) {
-        const x = Math.min(window.innerWidth - 260, event.clientX + 14);
-        const y = Math.max(12, event.clientY - 46);
+        const x = Math.min(window.innerWidth - 260, event.clientX + 16);
+        const y = Math.max(12, event.clientY - 52);
         tooltip.style.left = `${x}px`;
         tooltip.style.top = `${y}px`;
       }
@@ -1584,39 +1927,38 @@
         document.getElementById("hud-stat-line").textContent = cfg.stat;
         updateLegendForStep(stepIdx);
 
-        // Update Projection with Mobile 60% Scale Reduction
+        // Compute smooth GPU camera transform (eliminates path interpolation distortions)
         const targetScale = getResponsiveScale(cfg.baseScale);
         const targetTranslate = getResponsiveTranslate();
+        const k = targetScale / BASE_WORLD_SCALE;
+        const [cx, cy] = baseProjection(cfg.center);
+        const tx = targetTranslate[0] - cx * k;
+        const ty = targetTranslate[1] - cy * k;
 
-        projection
-          .center(cfg.center)
-          .scale(targetScale)
-          .translate(targetTranslate);
-
-        const duration = immediate ? 0 : 850;
+        const duration = immediate ? 0 : 750;
         const activeIso = COUNTRY_ISO_MAP[stepIdx] || null;
 
-        // Re-project Graticule
-        graticuleLayer.select("path.graticule")
-          .transition().duration(duration).ease(d3.easeCubicInOut)
-          .attr("d", geoPath);
+        cameraGroup
+          .interrupt()
+          .transition()
+          .duration(duration)
+          .ease(d3.easeCubicInOut)
+          .attr("transform", `translate(${tx}, ${ty}) scale(${k})`);
 
-        // Re-project Land & Highlight Active Country
+        // Highlight active country cleanly via CSS classes
         landLayer.selectAll("path.country-land")
           .attr("class", d => {
             const iso = String(d.id).padStart(3, "0");
             if (activeIso && iso === activeIso) return "country-land active-focus";
             if (ASEAN_ISO_CODES.has(iso)) return "country-land asean-zone";
             return "country-land";
-          })
-          .transition().duration(duration).ease(d3.easeCubicInOut)
-          .attr("d", geoPath);
+          });
 
         // U.S. Export Perimeter Ring (Step 1: ASEAN Regional View)
         perimeterLayer.selectAll("*").remove();
         if (cfg.showAseanPerimeter) {
-          const ringCenter = projection([106.5, 4.2]);
-          const ringRadius = isMobileViewport() ? 112 : 240;
+          const ringCenter = projectPoint([106.5, 4.2], cfg.center, targetScale, targetTranslate);
+          const ringRadius = isMobileViewport() ? 116 : 240;
           perimeterLayer.append("circle")
             .attr("class", "restriction-ring")
             .attr("cx", ringCenter[0])
@@ -1629,19 +1971,20 @@
         }
 
         // Radius Scale (proportionally scaled on mobile)
-        const mobileFactor = isMobileViewport() ? 0.82 : 1.0;
+        const mobileFactor = isMobileViewport() ? 0.78 : 1.0;
         const maxVal = d3.max(cfg.bubbles, d => d.val);
         const minVal = d3.min(cfg.bubbles, d => d.val);
         const rScale = d3.scaleSqrt()
           .domain([minVal, maxVal])
           .range([cfg.rRange[0] * mobileFactor, cfg.rRange[1] * mobileFactor]);
 
-        // Join Bubble Groups
+        // Join Bubble Groups (using stable composite key so transitions never collide across steps)
         const groups = bubbleLayer.selectAll("g.bubble-node")
-          .data(cfg.bubbles, d => d.name);
+          .data(cfg.bubbles, d => `${stepIdx}-${d.name}`);
 
         groups.exit()
-          .transition().duration(300)
+          .interrupt()
+          .transition().duration(220)
           .attr("opacity", 0)
           .remove();
 
@@ -1650,38 +1993,54 @@
           .attr("class", "bubble-node")
           .attr("opacity", 0)
           .attr("transform", d => {
-            const [x, y] = projection([d.lon, d.lat]);
+            const [x, y] = projectPoint([d.lon, d.lat], cfg.center, targetScale, targetTranslate);
             return `translate(${x}, ${y})`;
-          });
+          })
+          .on("mouseenter", showTooltip)
+          .on("mousemove", moveTooltip)
+          .on("mouseleave", hideTooltip);
 
+        // Outer halo ring for alert/focus hubs
+        enterGroups.append("circle")
+          .attr("class", "bubble-pulse-ring")
+          .attr("r", 0);
+
+        // Main interactive circle
         enterGroups.append("circle")
           .attr("class", "bubble-circle")
           .attr("r", 0)
           .attr("fill", d => getBubbleStyle(d.kind).fill)
           .attr("stroke", d => getBubbleStyle(d.kind).stroke)
-          .attr("stroke-width", 1.8)
-          .on("mouseenter", showTooltip)
-          .on("mousemove", moveTooltip)
-          .on("mouseleave", hideTooltip);
+          .attr("stroke-width", 1.8);
+
+        // Leader line for offset labels
+        enterGroups.append("line")
+          .attr("class", "bubble-leader");
 
         enterGroups.append("text")
           .attr("class", "bubble-label-name")
-          .attr("text-anchor", "middle")
-          .attr("font-size", isMobileViewport() ? "10.5px" : "12px");
+          .attr("text-anchor", "middle");
 
         enterGroups.append("text")
           .attr("class", "bubble-label-val")
-          .attr("text-anchor", "middle")
-          .attr("font-size", isMobileViewport() ? "10px" : "11px");
+          .attr("text-anchor", "middle");
 
         const merged = enterGroups.merge(groups);
 
-        merged.transition().duration(duration).ease(d3.easeCubicInOut)
+        merged
+          .interrupt()
+          .transition().duration(duration).ease(d3.easeCubicInOut)
           .attr("opacity", 1)
           .attr("transform", d => {
-            const [x, y] = projection([d.lon, d.lat]);
+            const [x, y] = projectPoint([d.lon, d.lat], cfg.center, targetScale, targetTranslate);
             return `translate(${x}, ${y})`;
           });
+
+        merged.select("circle.bubble-pulse-ring")
+          .transition().duration(duration).ease(d3.easeCubicInOut)
+          .attr("r", d => (d.kind === "alert" || d.kind === "asean") ? rScale(d.val) + 5 : 0)
+          .attr("stroke", d => getBubbleStyle(d.kind).stroke)
+          .attr("stroke-width", 1);
 
         merged.select("circle.bubble-circle")
           .transition().duration(duration).ease(d3.easeCubicInOut)
@@ -1689,22 +2048,64 @@
           .attr("fill", d => getBubbleStyle(d.kind).fill)
           .attr("stroke", d => getBubbleStyle(d.kind).stroke);
 
-        merged.select("text.bubble-label-name")
-          .attr("font-size", isMobileViewport() ? "10.5px" : "12px")
-          .attr("y", d => {
-            const r = rScale(d.val);
-            return d.dy < 0 ? -(r + 16) : (d.dy > 0 ? r + 15 : -3);
-          })
-          .text(d => d.name);
+        // Position labels using explicit (ox, oy) offsets + leader lines to prevent any node collisions
+        const offsetScale = isMobileViewport() ? 0.72 : 1.0;
 
-        merged.select("text.bubble-label-val")
-          .attr("font-size", isMobileViewport() ? "10px" : "11px")
-          .attr("fill", d => getBubbleStyle(d.kind).text)
-          .attr("y", d => {
-            const r = rScale(d.val);
-            return d.dy < 0 ? -(r + 4) : (d.dy > 0 ? r + 27 : 10);
-          })
-          .text(d => d.val.toLocaleString());
+        merged.each(function (d) {
+          const node = d3.select(this);
+          const r = rScale(d.val);
+          const ox = (d.ox || 0) * offsetScale;
+          const oy = (d.oy || 0) * offsetScale;
+
+          let labelY = -3;
+          let valY = 10;
+          let showLine = false;
+          let lx1 = 0, ly1 = 0, lx2 = 0, ly2 = 0;
+
+          if (oy < 0) {
+            labelY = -(r + Math.abs(oy));
+            valY = labelY + 13;
+            if (Math.abs(ox) > 12 || Math.abs(oy) > 18) {
+              showLine = true;
+              const angle = Math.atan2(valY + 3, ox);
+              lx1 = Math.cos(angle) * (r + 2);
+              ly1 = Math.sin(angle) * (r + 2);
+              lx2 = ox * 0.78;
+              ly2 = valY + 3;
+            }
+          } else if (oy > 0) {
+            labelY = r + oy;
+            valY = labelY + 13;
+            if (Math.abs(ox) > 12 || Math.abs(oy) > 18) {
+              showLine = true;
+              const angle = Math.atan2(labelY - 11, ox);
+              lx1 = Math.cos(angle) * (r + 2);
+              ly1 = Math.sin(angle) * (r + 2);
+              lx2 = ox * 0.78;
+              ly2 = labelY - 11;
+            }
+          }
+
+          node.select("line.bubble-leader")
+            .attr("opacity", showLine ? 0.85 : 0)
+            .attr("x1", lx1)
+            .attr("y1", ly1)
+            .attr("x2", lx2)
+            .attr("y2", ly2);
+
+          node.select("text.bubble-label-name")
+            .attr("font-size", isMobileViewport() ? "10px" : "12px")
+            .attr("x", ox)
+            .attr("y", labelY)
+            .text(d.name);
+
+          node.select("text.bubble-label-val")
+            .attr("font-size", isMobileViewport() ? "9.5px" : "11px")
+            .attr("fill", getBubbleStyle(d.kind).text)
+            .attr("x", ox)
+            .attr("y", valY)
+            .text(d.val.toLocaleString());
+        });
       }
 
       // Initialize Step 0 immediately
@@ -1722,8 +2123,6 @@
       function onScroll() {
         const vh = window.innerHeight;
 
-        // 1. Trigger map transition as soon as a step block enters the lower viewport
-        //    (gives full map view during the 86vh spacer before the text box arrives)
         let activeIdx = 0;
         for (let i = 0; i < steps.length; i++) {
           const rect = steps[i].getBoundingClientRect();
@@ -1733,14 +2132,12 @@
         }
         updateMapStep(activeIdx, false);
 
-        // Hide scroll cue once user starts scrolling
         if (window.scrollY > 120) {
           scrollCue.style.opacity = "0";
         } else {
           scrollCue.style.opacity = "0.85";
         }
 
-        // 2. Smoothly fade map into #0B111E as Editorial Main enters from bottom
         const edRect = editorialMain.getBoundingClientRect();
         if (edRect.top < vh) {
           const progress = Math.min(1, Math.max(0, (vh - edRect.top) / (vh * 0.75)));
@@ -1749,7 +2146,6 @@
           stickyStage.style.opacity = "1";
         }
 
-        // 3. Subtle Parallax motion on Country Header Photos
         for (let i = 0; i < parallaxBanners.length; i++) {
           const banner = parallaxBanners[i];
           const bg = banner.querySelector(".parallax-bg");
