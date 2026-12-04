@@ -6,7 +6,7 @@
   <title>How will the chips fall on South-east Asia AI ambition | The Business Times</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
   <style>
@@ -22,6 +22,7 @@
       --crimson: #EF4444;
       --emerald: #10B981;
       --font-sans: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-serif: 'Libre Caslon Text', Georgia, serif;
     }
 
     * {
@@ -131,7 +132,7 @@
       font-size: 0.78rem;
       font-weight: 600;
       padding: 8px 14px;
-      border-radius: 6px;
+      border-radius: 0;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
       opacity: 0;
       pointer-events: none;
@@ -145,7 +146,7 @@
     }
 
     /* ==========================================================================
-       TOP HERO HEADER (HEADLINE, INTRO PARAGRAPH & UPPERCASE BYLINE)
+       TOP HERO HEADER (HEADLINE IN LIBRE CASLON TEXT, INTRO & BYLINE)
        ========================================================================== */
     .hero-header {
       position: relative;
@@ -168,12 +169,12 @@
     }
 
     .hero-title {
-      font-family: var(--font-sans);
-      font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+      font-family: var(--font-serif);
+      font-size: clamp(1.95rem, 3.8vw, 3.05rem);
       font-weight: 700;
-      line-height: 1.12;
+      line-height: 1.16;
       color: var(--text-bright);
-      letter-spacing: -0.02em;
+      letter-spacing: -0.015em;
       margin-bottom: 22px;
     }
 
@@ -342,7 +343,7 @@
       stroke-linejoin: round;
     }
 
-    /* Top HUD & Legend */
+    /* Top HUD & Legend — Straight Corners */
     #map-hud {
       position: absolute;
       top: 20px;
@@ -352,7 +353,7 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border-subtle);
-      border-radius: 8px;
+      border-radius: 0;
       padding: 12px 16px;
       max-width: 320px;
       pointer-events: none;
@@ -393,7 +394,7 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border-subtle);
-      border-radius: 8px;
+      border-radius: 0;
       padding: 10px 14px;
       display: flex;
       flex-direction: column;
@@ -420,11 +421,11 @@
     .legend-swatch {
       width: 12px;
       height: 10px;
-      border-radius: 2px;
+      border-radius: 0;
       flex-shrink: 0;
     }
 
-    /* Interactive Tooltip */
+    /* Interactive Tooltip — Straight Corners */
     #map-tooltip {
       position: fixed;
       z-index: 50;
@@ -432,7 +433,7 @@
       opacity: 0;
       background: rgba(11, 17, 30, 0.95);
       border: 1px solid var(--cyan);
-      border-radius: 8px;
+      border-radius: 0;
       padding: 10px 14px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
       transition: opacity 0.15s ease;
@@ -476,7 +477,7 @@
       color: var(--text-muted);
       background: rgba(11, 17, 30, 0.78);
       padding: 6px 14px;
-      border-radius: 999px;
+      border-radius: 0;
       border: 1px solid var(--border-subtle);
       animation: pulseCue 2.2s infinite;
       pointer-events: none;
@@ -489,7 +490,7 @@
     }
 
     /* ==========================================================================
-       MAP-FIRST SCROLLYTELLING STEPS (CENTERED CARDS ON ALL VIEWPORTS)
+       MAP-FIRST SCROLLYTELLING STEPS (CENTERED CARDS — STRAIGHT CORNERS)
        ========================================================================== */
     #scrolly-steps-container {
       position: relative;
@@ -516,7 +517,7 @@
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border-subtle);
       border-top: 3px solid var(--cyan);
-      border-radius: 12px;
+      border-radius: 0;
       padding: 26px 30px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
     }
@@ -582,7 +583,7 @@
 
     .metric-pill {
       background: rgba(255, 255, 255, 0.04);
-      border-radius: 6px;
+      border-radius: 0;
       padding: 8px 12px;
     }
 
@@ -658,7 +659,7 @@
       border-left: 3px solid var(--crimson);
       padding: 20px 24px;
       margin: 34px 0;
-      border-radius: 0 8px 8px 0;
+      border-radius: 0;
     }
 
     .inline-callout .callout-title {
@@ -742,13 +743,14 @@
       margin-bottom: 8px;
     }
 
+    /* Country Chapter Headlines in Libre Caslon Text — Slightly Smaller */
     .country-heading {
-      font-family: var(--font-sans);
-      font-size: clamp(2rem, 3.6vw, 2.9rem);
+      font-family: var(--font-serif);
+      font-size: clamp(1.65rem, 2.85vw, 2.35rem);
       font-weight: 700;
       color: var(--text-bright);
-      line-height: 1.15;
-      margin-bottom: 10px;
+      line-height: 1.2;
+      margin-bottom: 12px;
     }
 
     .country-subhead {
@@ -786,7 +788,7 @@
 
     .chart-title {
       font-family: var(--font-sans);
-      font-size: 1.18rem;
+      font-size: 1.24rem;
       font-weight: 700;
       color: var(--text-bright);
       line-height: 1.3;
@@ -794,7 +796,7 @@
 
     .chart-subtitle {
       font-family: var(--font-sans);
-      font-size: 0.88rem;
+      font-size: 0.94rem;
       color: var(--text-muted);
       margin-top: 4px;
       line-height: 1.45;
@@ -803,10 +805,10 @@
     .chart-badge {
       font-family: var(--font-sans);
       font-variant-numeric: tabular-nums;
-      font-size: 0.78rem;
+      font-size: 0.84rem;
       font-weight: 600;
       padding: 4px 10px;
-      border-radius: 4px;
+      border-radius: 0;
       background: rgba(0, 210, 255, 0.12);
       color: var(--cyan);
       border: 1px solid rgba(0, 210, 255, 0.28);
@@ -816,7 +818,7 @@
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 18px;
     }
 
     .bar-row {
@@ -831,7 +833,7 @@
       justify-content: space-between;
       align-items: baseline;
       gap: 12px;
-      font-size: 0.94rem;
+      font-size: 1rem;
     }
 
     .bar-label {
@@ -858,14 +860,14 @@
       color: var(--crimson);
     }
 
-    /* Bar Track = 100% Scale Reference with Midpoint Marker */
+    /* Bar Track = 100% Scale Reference with Midpoint Marker — Straight Corners */
     .bar-track {
       position: relative;
       width: 100%;
-      height: 16px;
+      height: 18px;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 4px;
+      border-radius: 0;
       overflow: hidden;
     }
 
@@ -882,7 +884,7 @@
 
     .bar-fill {
       height: 100%;
-      border-radius: 3px;
+      border-radius: 0;
       transition: width 0.5s ease;
     }
 
@@ -905,7 +907,7 @@
       background: #64748B;
     }
 
-    /* Ranked Horizontal Bar Chart (with Value & Right-Aligned YoY Blue Up-Arrow) */
+    /* Ranked Horizontal Bar Chart (with Value & Right-Aligned YoY Blue Up-Arrow) — Straight Corners */
     .ranked-bar-row {
       width: 100%;
       display: flex;
@@ -918,7 +920,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      font-size: 0.96rem;
+      font-size: 1.02rem;
     }
 
     .ranked-country {
@@ -933,12 +935,12 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 22px;
-      height: 22px;
-      border-radius: 4px;
+      width: 24px;
+      height: 24px;
+      border-radius: 0;
       background: rgba(255, 255, 255, 0.08);
       color: var(--text-muted);
-      font-size: 0.78rem;
+      font-size: 0.84rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
@@ -958,17 +960,17 @@
     .ranked-bar-track {
       position: relative;
       width: 100%;
-      height: 30px;
+      height: 32px;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 4px;
+      border-radius: 0;
       display: flex;
       align-items: center;
     }
 
     .ranked-bar-fill {
       height: 100%;
-      border-radius: 3px;
+      border-radius: 0;
       display: flex;
       align-items: center;
       justify-content: flex-end;
@@ -990,7 +992,7 @@
     }
 
     .bar-val-inside {
-      font-size: 0.85rem;
+      font-size: 0.92rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       color: #0B111E;
@@ -998,7 +1000,7 @@
 
     .bar-val-outside {
       margin-left: 10px;
-      font-size: 0.86rem;
+      font-size: 0.92rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       color: var(--text-bright);
@@ -1007,12 +1009,12 @@
 
     .yoy-right-badge {
       flex-shrink: 0;
-      min-width: 78px;
+      min-width: 82px;
       display: inline-flex;
       align-items: center;
       justify-content: flex-end;
       gap: 4px;
-      font-size: 0.92rem;
+      font-size: 0.98rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       color: var(--cyan);
@@ -1020,8 +1022,8 @@
     }
 
     .yoy-arrow-up {
-      width: 13px;
-      height: 13px;
+      width: 14px;
+      height: 14px;
       fill: var(--cyan);
       flex-shrink: 0;
     }
@@ -1029,13 +1031,14 @@
     .bar-scale-axis {
       display: flex;
       justify-content: space-between;
-      font-size: 0.76rem;
+      font-size: 0.84rem;
       font-variant-numeric: tabular-nums;
       color: var(--text-muted);
       margin-top: 8px;
-      opacity: 0.9;
+      opacity: 0.95;
     }
 
+    /* Keep Source Font Size Unchanged */
     .chart-source {
       font-family: var(--font-sans);
       font-size: 0.8rem;
@@ -1059,8 +1062,17 @@
     }
 
     /* ==========================================================================
-       DUAL STACKED & GROUPED BAR CHARTS (SIDE-BY-SIDE ON DESKTOP, STACKED MOBILE)
+       STACKED & DUAL CHARTS — SEQUENTIAL FULL-WIDTH STACKED COLUMN
        ========================================================================== */
+    .stacked-charts-column {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      width: 100%;
+      margin: 44px 0;
+      font-family: var(--font-sans);
+    }
+
     .dual-charts-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -1071,10 +1083,11 @@
     }
 
     .dual-chart-card {
+      width: 100%;
       background: rgba(255, 255, 255, 0.025);
       border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 18px 18px 16px;
+      border-radius: 0;
+      padding: 20px 22px 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -1086,7 +1099,7 @@
     }
 
     .dual-chart-kicker {
-      font-size: 0.74rem;
+      font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -1099,7 +1112,7 @@
     }
 
     .dual-chart-title {
-      font-size: 1.02rem;
+      font-size: 1.14rem;
       font-weight: 700;
       color: var(--text-bright);
       line-height: 1.35;
@@ -1109,23 +1122,23 @@
     .stacked-legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 14px;
-      margin-bottom: 14px;
-      font-size: 0.8rem;
+      gap: 10px 18px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
       color: var(--text-main);
     }
 
     .stacked-legend-item {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       font-weight: 500;
     }
 
     .stacked-swatch {
       width: 12px;
       height: 12px;
-      border-radius: 2px;
+      border-radius: 0;
       flex-shrink: 0;
     }
 
@@ -1140,6 +1153,7 @@
       font-family: var(--font-sans);
     }
 
+    /* Keep Notes and Source Font Size Unchanged */
     .dual-chart-footer {
       margin-top: 12px;
       padding-top: 10px;
@@ -1161,7 +1175,7 @@
     }
 
     /* ==========================================================================
-       RESPONSIVE BREAKPOINTS (TABLET & MOBILE — ENHANCED CHART READABILITY)
+       RESPONSIVE BREAKPOINTS (TABLET & MOBILE — HIGH CHART READABILITY)
        ========================================================================== */
     @media (max-width: 1120px) {
       .reading-column,
@@ -1279,25 +1293,31 @@
         font-size: 1.04rem;
       }
 
-      /* Mobile Chart Typography Boost for High Legibility */
+      /* Mobile Chart Typography Boost for High Legibility (Notes & Source kept unchanged) */
       .chart-title {
-        font-size: 1.12rem;
+        font-size: 1.2rem;
       }
 
       .chart-subtitle {
-        font-size: 0.88rem;
+        font-size: 0.96rem;
       }
 
       .chart-badge {
-        font-size: 0.8rem;
+        font-size: 0.86rem;
       }
 
       .bar-meta {
-        font-size: 0.95rem;
+        font-size: 1.02rem;
       }
 
       .ranked-bar-top {
-        font-size: 0.98rem;
+        font-size: 1.05rem;
+      }
+
+      .rank-num {
+        width: 24px;
+        height: 24px;
+        font-size: 0.86rem;
       }
 
       .ranked-bar-line {
@@ -1305,30 +1325,26 @@
       }
 
       .ranked-bar-track {
-        height: 32px;
+        height: 36px;
       }
 
       .bar-val-inside {
-        font-size: 0.84rem;
-        padding-right: 6px;
+        font-size: 0.94rem;
+        padding-right: 8px;
       }
 
       .bar-val-outside {
-        font-size: 0.86rem;
+        font-size: 0.94rem;
         margin-left: 8px;
       }
 
       .yoy-right-badge {
-        min-width: 68px;
-        font-size: 0.92rem;
+        min-width: 74px;
+        font-size: 1rem;
       }
 
       .bar-scale-axis {
-        font-size: 0.8rem;
-      }
-
-      .chart-source {
-        font-size: 0.82rem;
+        font-size: 0.86rem;
       }
 
       .dual-charts-grid {
@@ -1341,24 +1357,20 @@
       }
 
       .dual-chart-title {
-        font-size: 1.06rem;
+        font-size: 1.14rem;
       }
 
       .stacked-legend {
-        font-size: 0.86rem;
+        font-size: 0.94rem;
         gap: 10px 16px;
       }
 
       .vbar-svg .svg-axis-label {
-        font-size: 12.5px;
+        font-size: 14px;
       }
 
       .vbar-svg .svg-cat-label {
-        font-size: 13px;
-      }
-
-      .dual-chart-footer {
-        font-size: 0.82rem;
+        font-size: 14.5px;
       }
 
       .parallax-banner {
@@ -1808,40 +1820,40 @@
             </div>
 
             <!-- Shared 0 to 100 Scale: plot height = 200px (2px per 1%) -->
-            <svg class="vbar-svg" viewBox="0 0 320 248" role="img" aria-label="Chart 1: Data Centre Live Capacity by Facility Category, US 52% Colocation and 48% Self-build, ASEAN 84% Colocation and 16% Self-build">
+            <svg class="vbar-svg" viewBox="0 0 320 252" role="img" aria-label="Chart 1: Data Centre Live Capacity by Facility Category, US 52% Colocation and 48% Self-build, ASEAN 84% Colocation and 16% Self-build">
               <!-- Horizontal Gridlines & Y-Axis Labels (0 to 100) -->
-              <g class="svg-axis-label" font-family="Public Sans, sans-serif" font-size="12" fill="#9CA3AF" text-anchor="end">
-                <line x1="40" y1="16" x2="306" y2="16" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
-                <text x="34" y="20">100</text>
+              <g class="svg-axis-label" font-family="Public Sans, sans-serif" font-size="13.5" fill="#9CA3AF" text-anchor="end">
+                <line x1="42" y1="16" x2="306" y2="16" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                <text x="36" y="21">100</text>
 
-                <line x1="40" y1="56" x2="306" y2="56" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
-                <text x="34" y="60">80</text>
+                <line x1="42" y1="56" x2="306" y2="56" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                <text x="36" y="61">80</text>
 
-                <line x1="40" y1="96" x2="306" y2="96" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
-                <text x="34" y="100">60</text>
+                <line x1="42" y1="96" x2="306" y2="96" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                <text x="36" y="101">60</text>
 
-                <line x1="40" y1="136" x2="306" y2="136" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
-                <text x="34" y="140">40</text>
+                <line x1="42" y1="136" x2="306" y2="136" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                <text x="36" y="141">40</text>
 
-                <line x1="40" y1="176" x2="306" y2="176" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
-                <text x="34" y="180">20</text>
+                <line x1="42" y1="176" x2="306" y2="176" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                <text x="36" y="181">20</text>
 
-                <line x1="40" y1="216" x2="306" y2="216" stroke="rgba(255,255,255,0.24)" />
-                <text x="34" y="220">0</text>
+                <line x1="42" y1="216" x2="306" y2="216" stroke="rgba(255,255,255,0.24)" />
+                <text x="36" y="221">0</text>
               </g>
 
               <!-- Bar 1: US (Colocation 52% = 104px, Self-build 48% = 96px; Total = 100%) -->
               <g>
-                <rect x="84" y="16" width="56" height="96" fill="rgba(0, 210, 255, 0.30)" stroke="none" />
-                <rect x="84" y="112" width="56" height="104" fill="#00D2FF" stroke="none" />
-                <text class="svg-cat-label" x="112" y="238" font-family="Public Sans, sans-serif" font-size="12.5" font-weight="600" fill="#E5E7EB" text-anchor="middle">US</text>
+                <rect x="86" y="16" width="56" height="96" fill="rgba(0, 210, 255, 0.30)" stroke="none" />
+                <rect x="86" y="112" width="56" height="104" fill="#00D2FF" stroke="none" />
+                <text class="svg-cat-label" x="114" y="241" font-family="Public Sans, sans-serif" font-size="14" font-weight="600" fill="#E5E7EB" text-anchor="middle">US</text>
               </g>
 
               <!-- Bar 2: ASEAN (Colocation 84% = 168px, Self-build 16% = 32px; Total = 100%) -->
               <g>
                 <rect x="206" y="16" width="56" height="32" fill="rgba(0, 210, 255, 0.30)" stroke="none" />
                 <rect x="206" y="48" width="56" height="168" fill="#00D2FF" stroke="none" />
-                <text class="svg-cat-label" x="234" y="238" font-family="Public Sans, sans-serif" font-size="12.5" font-weight="600" fill="#E5E7EB" text-anchor="middle">ASEAN</text>
+                <text class="svg-cat-label" x="234" y="241" font-family="Public Sans, sans-serif" font-size="14" font-weight="600" fill="#E5E7EB" text-anchor="middle">ASEAN</text>
               </g>
             </svg>
           </div>
@@ -1866,40 +1878,40 @@
             </div>
 
             <!-- Identical 0 to 100 Scale: plot height = 200px (2px per 1%) -->
-            <svg class="vbar-svg" viewBox="0 0 320 248" role="img" aria-label="Chart 2: ASEAN Data Centers Estimated Exposure to China on 0 to 100 scale, Live Capacity 32% Base Case and 63% High Case, In the Pipeline 20% Base Case and 74% High Case">
+            <svg class="vbar-svg" viewBox="0 0 320 252" role="img" aria-label="Chart 2: ASEAN Data Centers Estimated Exposure to China on 0 to 100 scale, Live Capacity 32% Base Case and 63% High Case, In the Pipeline 20% Base Case and 74% High Case">
               <!-- Horizontal Gridlines & Y-Axis Labels (0 to 100) -->
-              <g class="svg-axis-label" font-family="Public Sans, sans-serif" font-size="12" fill="#9CA3AF" text-anchor="end">
-                <line x1="40" y1="16" x2="306" y2="16" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
-                <text x="34" y="20">100</text>
+              <g class="svg-axis-label" font-family="Public Sans, sans-serif" font-size="13.5" fill="#9CA3AF" text-anchor="end">
+                <line x1="42" y1="16" x2="306" y2="16" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                <text x="36" y="21">100</text>
 
-                <line x1="40" y1="56" x2="306" y2="56" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
-                <text x="34" y="60">80</text>
+                <line x1="42" y1="56" x2="306" y2="56" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                <text x="36" y="61">80</text>
 
-                <line x1="40" y1="96" x2="306" y2="96" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
-                <text x="34" y="100">60</text>
+                <line x1="42" y1="96" x2="306" y2="96" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                <text x="36" y="101">60</text>
 
-                <line x1="40" y1="136" x2="306" y2="136" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
-                <text x="34" y="140">40</text>
+                <line x1="42" y1="136" x2="306" y2="136" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                <text x="36" y="141">40</text>
 
-                <line x1="40" y1="176" x2="306" y2="176" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
-                <text x="34" y="180">20</text>
+                <line x1="42" y1="176" x2="306" y2="176" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                <text x="36" y="181">20</text>
 
-                <line x1="40" y1="216" x2="306" y2="216" stroke="rgba(255,255,255,0.24)" />
-                <text x="34" y="220">0</text>
+                <line x1="42" y1="216" x2="306" y2="216" stroke="rgba(255,255,255,0.24)" />
+                <text x="36" y="221">0</text>
               </g>
 
               <!-- Bar 1: Live Capacity (Base Case 32% = 64px, High Case total 63% = 126px -> top segment 31% = 62px) -->
               <g>
-                <rect x="84" y="90" width="56" height="62" fill="rgba(245, 158, 11, 0.30)" stroke="none" />
-                <rect x="84" y="152" width="56" height="64" fill="#F59E0B" stroke="none" />
-                <text class="svg-cat-label" x="112" y="238" font-family="Public Sans, sans-serif" font-size="12.5" font-weight="600" fill="#E5E7EB" text-anchor="middle">Live Capacity</text>
+                <rect x="86" y="90" width="56" height="62" fill="rgba(245, 158, 11, 0.30)" stroke="none" />
+                <rect x="86" y="152" width="56" height="64" fill="#F59E0B" stroke="none" />
+                <text class="svg-cat-label" x="114" y="241" font-family="Public Sans, sans-serif" font-size="14" font-weight="600" fill="#E5E7EB" text-anchor="middle">Live Capacity</text>
               </g>
 
               <!-- Bar 2: In the Pipeline (Base Case 20% = 40px, High Case total 74% = 148px -> top segment 54% = 108px) -->
               <g>
                 <rect x="206" y="68" width="56" height="108" fill="rgba(245, 158, 11, 0.30)" stroke="none" />
                 <rect x="206" y="176" width="56" height="40" fill="#F59E0B" stroke="none" />
-                <text class="svg-cat-label" x="234" y="238" font-family="Public Sans, sans-serif" font-size="12.5" font-weight="600" fill="#E5E7EB" text-anchor="middle">In the Pipeline</text>
+                <text class="svg-cat-label" x="234" y="241" font-family="Public Sans, sans-serif" font-size="14" font-weight="600" fill="#E5E7EB" text-anchor="middle">In the Pipeline</text>
               </g>
             </svg>
           </div>
@@ -1915,10 +1927,10 @@
       </p>
 
       <!-- ====================================================================
-           TWO SIDE-BY-SIDE HORIZONTAL CHARTS: ASEAN PIPELINE & CHINA EXPOSURE
-           (NO NUMBERS OVER BARS · COLOR LEGEND PLACED ABOVE BAR GRAPH)
+           TWO HORIZONTAL CHARTS: ASEAN PIPELINE & CHINA EXPOSURE
+           (SEQUENTIAL: ONE ABOVE THE OTHER, SPANNING FULL TEXT COLUMN WIDTH)
            ==================================================================== -->
-      <div class="dual-charts-grid">
+      <div class="stacked-charts-column">
         <!-- CHART 3: ASEAN: Data Center Pipeline (GW) -->
         <figure class="dual-chart-card">
           <div>
@@ -1938,49 +1950,49 @@
               </span>
             </div>
 
-            <!-- X-axis scale 0 to 10 GW: plot x = 82 to 306 (width = 224px -> 22.4px per 1 GW) -->
-            <svg class="vbar-svg" viewBox="0 0 320 225" role="img" aria-label="Chart 3: ASEAN Data Center Pipeline in GW across Malaysia, Indonesia, Thailand, and Singapore">
+            <!-- X-axis scale 0 to 10 GW across full column width: plot x = 96 to 580 (width = 484px -> 48.4px per 1 GW) -->
+            <svg class="vbar-svg" viewBox="0 0 600 228" role="img" aria-label="Chart 3: ASEAN Data Center Pipeline in GW across Malaysia, Indonesia, Thailand, and Singapore">
               <!-- Vertical Gridlines & X-Axis Labels (0, 5, 10) -->
-              <g class="svg-axis-label" font-family="Public Sans, sans-serif" font-size="12" fill="#9CA3AF" text-anchor="middle">
-                <line x1="82" y1="8" x2="82" y2="192" stroke="rgba(255,255,255,0.24)" />
-                <text x="82" y="212">0</text>
+              <g class="svg-axis-label" font-family="Public Sans, sans-serif" font-size="13.5" fill="#9CA3AF" text-anchor="middle">
+                <line x1="96" y1="8" x2="96" y2="192" stroke="rgba(255,255,255,0.24)" />
+                <text x="96" y="214">0</text>
 
-                <line x1="194" y1="8" x2="194" y2="192" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
-                <text x="194" y="212">5</text>
+                <line x1="338" y1="8" x2="338" y2="192" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                <text x="338" y="214">5</text>
 
-                <line x1="306" y1="8" x2="306" y2="192" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
-                <text x="306" y="212">10</text>
+                <line x1="580" y1="8" x2="580" y2="192" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                <text x="580" y="214">10</text>
               </g>
 
               <!-- Row 1: Malaysia (~1.35 Live + ~1.00 Under Construction + ~7.15 Committed = ~9.50 GW) -->
               <g>
-                <text class="svg-cat-label" x="74" y="34" font-family="Public Sans, sans-serif" font-size="12.5" font-weight="600" fill="#E5E7EB" text-anchor="end">Malaysia</text>
-                <rect x="82" y="18" width="30.2" height="22" fill="#00D2FF" stroke="none" />
-                <rect x="112.2" y="18" width="22.4" height="22" fill="rgba(0, 210, 255, 0.52)" stroke="none" />
-                <rect x="134.6" y="18" width="160.2" height="22" fill="rgba(0, 210, 255, 0.22)" stroke="none" />
+                <text class="svg-cat-label" x="86" y="34" font-family="Public Sans, sans-serif" font-size="14" font-weight="600" fill="#E5E7EB" text-anchor="end">Malaysia</text>
+                <rect x="96" y="18" width="65.3" height="22" fill="#00D2FF" stroke="none" />
+                <rect x="161.3" y="18" width="48.4" height="22" fill="rgba(0, 210, 255, 0.52)" stroke="none" />
+                <rect x="209.7" y="18" width="346.1" height="22" fill="rgba(0, 210, 255, 0.22)" stroke="none" />
               </g>
 
               <!-- Row 2: Indonesia (~0.52 Live + ~0.60 Under Construction + ~3.68 Committed = ~4.80 GW) -->
               <g>
-                <text class="svg-cat-label" x="74" y="80" font-family="Public Sans, sans-serif" font-size="12.5" font-weight="600" fill="#E5E7EB" text-anchor="end">Indonesia</text>
-                <rect x="82" y="64" width="11.6" height="22" fill="#00D2FF" stroke="none" />
-                <rect x="93.6" y="64" width="13.4" height="22" fill="rgba(0, 210, 255, 0.52)" stroke="none" />
-                <rect x="107" y="64" width="82.4" height="22" fill="rgba(0, 210, 255, 0.22)" stroke="none" />
+                <text class="svg-cat-label" x="86" y="80" font-family="Public Sans, sans-serif" font-size="14" font-weight="600" fill="#E5E7EB" text-anchor="end">Indonesia</text>
+                <rect x="96" y="64" width="25.2" height="22" fill="#00D2FF" stroke="none" />
+                <rect x="121.2" y="64" width="29.0" height="22" fill="rgba(0, 210, 255, 0.52)" stroke="none" />
+                <rect x="150.2" y="64" width="178.1" height="22" fill="rgba(0, 210, 255, 0.22)" stroke="none" />
               </g>
 
               <!-- Row 3: Thailand (~0.22 Live + ~1.03 Under Construction + ~1.80 Committed = ~3.05 GW) -->
               <g>
-                <text class="svg-cat-label" x="74" y="126" font-family="Public Sans, sans-serif" font-size="12.5" font-weight="600" fill="#E5E7EB" text-anchor="end">Thailand</text>
-                <rect x="82" y="110" width="4.9" height="22" fill="#00D2FF" stroke="none" />
-                <rect x="86.9" y="110" width="23.1" height="22" fill="rgba(0, 210, 255, 0.52)" stroke="none" />
-                <rect x="110" y="110" width="40.3" height="22" fill="rgba(0, 210, 255, 0.22)" stroke="none" />
+                <text class="svg-cat-label" x="86" y="126" font-family="Public Sans, sans-serif" font-size="14" font-weight="600" fill="#E5E7EB" text-anchor="end">Thailand</text>
+                <rect x="96" y="110" width="10.6" height="22" fill="#00D2FF" stroke="none" />
+                <rect x="106.6" y="110" width="49.9" height="22" fill="rgba(0, 210, 255, 0.52)" stroke="none" />
+                <rect x="156.5" y="110" width="87.1" height="22" fill="rgba(0, 210, 255, 0.22)" stroke="none" />
               </g>
 
               <!-- Row 4: Singapore (~1.15 Live + ~0.35 Committed = ~1.50 GW) -->
               <g>
-                <text class="svg-cat-label" x="74" y="172" font-family="Public Sans, sans-serif" font-size="12.5" font-weight="600" fill="#E5E7EB" text-anchor="end">Singapore</text>
-                <rect x="82" y="156" width="25.8" height="22" fill="#00D2FF" stroke="none" />
-                <rect x="107.8" y="156" width="7.8" height="22" fill="rgba(0, 210, 255, 0.22)" stroke="none" />
+                <text class="svg-cat-label" x="86" y="172" font-family="Public Sans, sans-serif" font-size="14" font-weight="600" fill="#E5E7EB" text-anchor="end">Singapore</text>
+                <rect x="96" y="156" width="55.7" height="22" fill="#00D2FF" stroke="none" />
+                <rect x="151.7" y="156" width="16.9" height="22" fill="rgba(0, 210, 255, 0.22)" stroke="none" />
               </g>
             </svg>
           </div>
@@ -2005,56 +2017,56 @@
               </span>
             </div>
 
-            <!-- X-axis scale 0 to 60%: plot x = 82 to 306 (width = 224px -> 3.7333px per 1%) -->
-            <svg class="vbar-svg" viewBox="0 0 320 225" role="img" aria-label="Chart 4: ASEAN Base Case of Estimated Exposure to Chinese Tenants or Ownership across Malaysia, Thailand, Indonesia, Singapore, and ASEAN-4">
+            <!-- X-axis scale 0 to 60% across full column width: plot x = 96 to 580 (width = 484px -> 8.0667px per 1%) -->
+            <svg class="vbar-svg" viewBox="0 0 600 228" role="img" aria-label="Chart 4: ASEAN Base Case of Estimated Exposure to Chinese Tenants or Ownership across Malaysia, Thailand, Indonesia, Singapore, and ASEAN-4">
               <!-- Vertical Gridlines & X-Axis Labels (0, 20, 40, 60) -->
-              <g class="svg-axis-label" font-family="Public Sans, sans-serif" font-size="12" fill="#9CA3AF" text-anchor="middle">
-                <line x1="82" y1="8" x2="82" y2="192" stroke="rgba(255,255,255,0.24)" />
-                <text x="82" y="212">0</text>
+              <g class="svg-axis-label" font-family="Public Sans, sans-serif" font-size="13.5" fill="#9CA3AF" text-anchor="middle">
+                <line x1="96" y1="8" x2="96" y2="192" stroke="rgba(255,255,255,0.24)" />
+                <text x="96" y="214">0</text>
 
-                <line x1="156.7" y1="8" x2="156.7" y2="192" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
-                <text x="156.7" y="212">20</text>
+                <line x1="257.3" y1="8" x2="257.3" y2="192" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                <text x="257.3" y="214">20</text>
 
-                <line x1="231.3" y1="8" x2="231.3" y2="192" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
-                <text x="231.3" y="212">40</text>
+                <line x1="418.7" y1="8" x2="418.7" y2="192" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                <text x="418.7" y="214">40</text>
 
-                <line x1="306" y1="8" x2="306" y2="192" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
-                <text x="306" y="212">60</text>
+                <line x1="580" y1="8" x2="580" y2="192" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                <text x="580" y="214">60</text>
               </g>
 
               <!-- Row 1: Malaysia (Live ~48%, Pipeline ~25.5%) -->
               <g>
-                <text class="svg-cat-label" x="74" y="30" font-family="Public Sans, sans-serif" font-size="12.5" font-weight="600" fill="#E5E7EB" text-anchor="end">Malaysia</text>
-                <rect x="82" y="14" width="179.2" height="10" fill="#F59E0B" stroke="none" />
-                <rect x="82" y="25" width="95.2" height="10" fill="rgba(245, 158, 11, 0.36)" stroke="none" />
+                <text class="svg-cat-label" x="86" y="30" font-family="Public Sans, sans-serif" font-size="14" font-weight="600" fill="#E5E7EB" text-anchor="end">Malaysia</text>
+                <rect x="96" y="14" width="387.2" height="10" fill="#F59E0B" stroke="none" />
+                <rect x="96" y="25" width="205.7" height="10" fill="rgba(245, 158, 11, 0.36)" stroke="none" />
               </g>
 
               <!-- Row 2: Thailand (Live ~46.5%, Pipeline ~37.5%) -->
               <g>
-                <text class="svg-cat-label" x="74" y="67" font-family="Public Sans, sans-serif" font-size="12.5" font-weight="600" fill="#E5E7EB" text-anchor="end">Thailand</text>
-                <rect x="82" y="51" width="173.6" height="10" fill="#F59E0B" stroke="none" />
-                <rect x="82" y="62" width="140" height="10" fill="rgba(245, 158, 11, 0.36)" stroke="none" />
+                <text class="svg-cat-label" x="86" y="67" font-family="Public Sans, sans-serif" font-size="14" font-weight="600" fill="#E5E7EB" text-anchor="end">Thailand</text>
+                <rect x="96" y="51" width="375.1" height="10" fill="#F59E0B" stroke="none" />
+                <rect x="96" y="62" width="302.5" height="10" fill="rgba(245, 158, 11, 0.36)" stroke="none" />
               </g>
 
               <!-- Row 3: Indonesia (Live ~23.5%, Pipeline ~2%) -->
               <g>
-                <text class="svg-cat-label" x="74" y="104" font-family="Public Sans, sans-serif" font-size="12.5" font-weight="600" fill="#E5E7EB" text-anchor="end">Indonesia</text>
-                <rect x="82" y="88" width="87.7" height="10" fill="#F59E0B" stroke="none" />
-                <rect x="82" y="99" width="7.5" height="10" fill="rgba(245, 158, 11, 0.36)" stroke="none" />
+                <text class="svg-cat-label" x="86" y="104" font-family="Public Sans, sans-serif" font-size="14" font-weight="600" fill="#E5E7EB" text-anchor="end">Indonesia</text>
+                <rect x="96" y="88" width="189.6" height="10" fill="#F59E0B" stroke="none" />
+                <rect x="96" y="99" width="16.1" height="10" fill="rgba(245, 158, 11, 0.36)" stroke="none" />
               </g>
 
               <!-- Row 4: Singapore (Live ~15%, Pipeline ~0.5%) -->
               <g>
-                <text class="svg-cat-label" x="74" y="141" font-family="Public Sans, sans-serif" font-size="12.5" font-weight="600" fill="#E5E7EB" text-anchor="end">Singapore</text>
-                <rect x="82" y="125" width="56" height="10" fill="#F59E0B" stroke="none" />
-                <rect x="82" y="136" width="2.2" height="10" fill="rgba(245, 158, 11, 0.36)" stroke="none" />
+                <text class="svg-cat-label" x="86" y="141" font-family="Public Sans, sans-serif" font-size="14" font-weight="600" fill="#E5E7EB" text-anchor="end">Singapore</text>
+                <rect x="96" y="125" width="121.0" height="10" fill="#F59E0B" stroke="none" />
+                <rect x="96" y="136" width="4.8" height="10" fill="rgba(245, 158, 11, 0.36)" stroke="none" />
               </g>
 
               <!-- Row 5: ASEAN-4 (Live ~32%, Pipeline ~20.5%) -->
               <g>
-                <text class="svg-cat-label" x="74" y="178" font-family="Public Sans, sans-serif" font-size="12.5" font-weight="600" fill="#E5E7EB" text-anchor="end">ASEAN-4</text>
-                <rect x="82" y="162" width="119.5" height="10" fill="#F59E0B" stroke="none" />
-                <rect x="82" y="173" width="76.5" height="10" fill="rgba(245, 158, 11, 0.36)" stroke="none" />
+                <text class="svg-cat-label" x="86" y="178" font-family="Public Sans, sans-serif" font-size="14" font-weight="600" fill="#E5E7EB" text-anchor="end">ASEAN-4</text>
+                <rect x="96" y="162" width="258.1" height="10" fill="#F59E0B" stroke="none" />
+                <rect x="96" y="173" width="165.4" height="10" fill="rgba(245, 158, 11, 0.36)" stroke="none" />
               </g>
             </svg>
           </div>
