@@ -127,6 +127,7 @@
       background: rgba(11, 17, 30, 0.96);
       border: 1px solid var(--cyan);
       color: var(--text-bright);
+      font-family: var(--font-sans);
       font-size: 0.78rem;
       font-weight: 600;
       padding: 8px 14px;
@@ -194,7 +195,7 @@
       gap: 6px;
       padding-top: 24px;
       border-top: 1px solid var(--border-subtle);
-      font-family: 'Public Sans', sans-serif;
+      font-family: var(--font-sans);
       font-size: 0.72rem;
       font-weight: 500;
       letter-spacing: 0.14em;
@@ -610,11 +611,11 @@
       padding-bottom: 120px;
     }
 
-    /* 50% Central Reading Column on Desktop & Tablet */
+    /* Central Reading Column — Narrower Editorial Measure */
     .reading-column {
-      width: 50%;
-      max-width: 760px;
-      min-width: 560px;
+      width: 44%;
+      max-width: 660px;
+      min-width: 500px;
       margin: 0 auto;
     }
 
@@ -622,6 +623,15 @@
       font-size: 1.12rem;
       color: var(--text-main);
       margin-bottom: 26px;
+    }
+
+    .reading-column h2 {
+      font-family: var(--font-sans);
+      font-size: 1.48rem;
+      font-weight: 700;
+      color: var(--text-bright);
+      line-height: 1.3;
+      margin: 40px 0 18px;
     }
 
     .reading-column p.dropcap::first-letter {
@@ -679,11 +689,11 @@
     .parallax-banner {
       position: relative;
       width: 100%;
-      height: 62vh;
-      min-height: 420px;
-      max-height: 620px;
+      height: 82vh;
+      min-height: 580px;
+      max-height: 860px;
       overflow: hidden;
-      margin-bottom: 48px;
+      margin-bottom: 52px;
       display: flex;
       align-items: flex-end;
       border-top: 1px solid var(--border-subtle);
@@ -692,10 +702,10 @@
 
     .parallax-bg {
       position: absolute;
-      top: -18%;
+      top: -26%;
       left: 0;
       width: 100%;
-      height: 136%;
+      height: 152%;
       background-size: cover;
       background-position: center;
       will-change: transform;
@@ -716,10 +726,10 @@
     .parallax-caption-wrap {
       position: relative;
       z-index: 3;
-      width: 50%;
-      max-width: 760px;
-      min-width: 560px;
-      margin: 0 auto 36px;
+      width: 44%;
+      max-width: 660px;
+      min-width: 500px;
+      margin: 0 auto 42px;
     }
 
     .country-index-tag {
@@ -756,6 +766,11 @@
       border-radius: 0;
       padding: 0;
       margin: 44px 0;
+      font-family: var(--font-sans);
+    }
+
+    .chart-figure * {
+      font-family: var(--font-sans);
     }
 
     .chart-figure-header {
@@ -771,22 +786,24 @@
 
     .chart-title {
       font-family: var(--font-sans);
-      font-size: 1.16rem;
+      font-size: 1.18rem;
       font-weight: 700;
       color: var(--text-bright);
+      line-height: 1.3;
     }
 
     .chart-subtitle {
       font-family: var(--font-sans);
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       color: var(--text-muted);
-      margin-top: 2px;
+      margin-top: 4px;
+      line-height: 1.45;
     }
 
     .chart-badge {
       font-family: var(--font-sans);
       font-variant-numeric: tabular-nums;
-      font-size: 0.72rem;
+      font-size: 0.78rem;
       font-weight: 600;
       padding: 4px 10px;
       border-radius: 4px;
@@ -814,7 +831,7 @@
       justify-content: space-between;
       align-items: baseline;
       gap: 12px;
-      font-size: 0.9rem;
+      font-size: 0.94rem;
     }
 
     .bar-label {
@@ -888,43 +905,268 @@
       background: #64748B;
     }
 
+    /* Ranked Horizontal Bar Chart (with Value & Right-Aligned YoY Blue Up-Arrow) */
+    .ranked-bar-row {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ranked-bar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.96rem;
+    }
+
+    .ranked-country {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--text-bright);
+    }
+
+    .rank-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ranked-bar-line {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .ranked-track-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ranked-bar-track {
+      position: relative;
+      width: 100%;
+      height: 30px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+    }
+
+    .ranked-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 10px;
+      transition: width 0.5s ease;
+      white-space: nowrap;
+    }
+
+    .ranked-bar-fill.cyan {
+      background: linear-gradient(90deg, rgba(0, 210, 255, 0.72), var(--cyan));
+    }
+
+    .ranked-bar-fill.amber {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.72), var(--amber));
+    }
+
+    .ranked-bar-fill.slate {
+      background: #475569;
+    }
+
+    .bar-val-inside {
+      font-size: 0.85rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #0B111E;
+    }
+
+    .bar-val-outside {
+      margin-left: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-bright);
+      white-space: nowrap;
+    }
+
+    .yoy-right-badge {
+      flex-shrink: 0;
+      min-width: 78px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--cyan);
+      text-align: right;
+    }
+
+    .yoy-arrow-up {
+      width: 13px;
+      height: 13px;
+      fill: var(--cyan);
+      flex-shrink: 0;
+    }
+
     .bar-scale-axis {
       display: flex;
       justify-content: space-between;
-      font-size: 0.68rem;
+      font-size: 0.76rem;
       font-variant-numeric: tabular-nums;
       color: var(--text-muted);
       margin-top: 8px;
-      opacity: 0.8;
+      opacity: 0.9;
     }
 
     .chart-source {
       font-family: var(--font-sans);
-      font-size: 0.74rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
       margin-top: 14px;
       padding-top: 10px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
+      line-height: 1.55;
+    }
+
+    .chart-source a {
+      color: var(--cyan);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(0, 210, 255, 0.4);
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .chart-source a:hover {
+      color: var(--text-bright);
+      border-bottom-color: var(--cyan);
+    }
+
+    /* ==========================================================================
+       DUAL STACKED & GROUPED BAR CHARTS (SIDE-BY-SIDE ON DESKTOP, STACKED MOBILE)
+       ========================================================================== */
+    .dual-charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin: 44px 0;
+      align-items: stretch;
+      font-family: var(--font-sans);
+    }
+
+    .dual-chart-card {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 18px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: var(--font-sans);
+    }
+
+    .dual-chart-card * {
+      font-family: var(--font-sans);
+    }
+
+    .dual-chart-kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 4px;
+    }
+
+    .dual-chart-card.amber-accent .dual-chart-kicker {
+      color: var(--amber);
+    }
+
+    .dual-chart-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-bright);
+      line-height: 1.35;
+      margin-bottom: 14px;
+    }
+
+    .stacked-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.8rem;
+      color: var(--text-main);
+    }
+
+    .stacked-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+
+    .stacked-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .vbar-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .vbar-svg text {
+      font-family: var(--font-sans);
+    }
+
+    .dual-chart-footer {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.5;
     }
 
     footer {
-      max-width: 760px;
+      max-width: 660px;
       margin: 80px auto 0;
       padding: 32px 24px 0;
       border-top: 1px solid var(--border-subtle);
       text-align: center;
       font-family: var(--font-sans);
-      font-size: 0.75rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
     }
 
     /* ==========================================================================
-       RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
+       RESPONSIVE BREAKPOINTS (TABLET & MOBILE — ENHANCED CHART READABILITY)
        ========================================================================== */
     @media (max-width: 1120px) {
       .reading-column,
       .parallax-caption-wrap {
-        width: 68%;
+        width: 62%;
         min-width: 0;
       }
     }
@@ -1005,7 +1247,7 @@
         left: 12px;
         right: auto;
         padding: 8px 10px;
-        font-size: 0.68rem;
+        font-size: 0.72rem;
         gap: 4px;
       }
 
@@ -1037,9 +1279,91 @@
         font-size: 1.04rem;
       }
 
+      /* Mobile Chart Typography Boost for High Legibility */
+      .chart-title {
+        font-size: 1.12rem;
+      }
+
+      .chart-subtitle {
+        font-size: 0.88rem;
+      }
+
+      .chart-badge {
+        font-size: 0.8rem;
+      }
+
+      .bar-meta {
+        font-size: 0.95rem;
+      }
+
+      .ranked-bar-top {
+        font-size: 0.98rem;
+      }
+
+      .ranked-bar-line {
+        gap: 10px;
+      }
+
+      .ranked-bar-track {
+        height: 32px;
+      }
+
+      .bar-val-inside {
+        font-size: 0.84rem;
+        padding-right: 6px;
+      }
+
+      .bar-val-outside {
+        font-size: 0.86rem;
+        margin-left: 8px;
+      }
+
+      .yoy-right-badge {
+        min-width: 68px;
+        font-size: 0.92rem;
+      }
+
+      .bar-scale-axis {
+        font-size: 0.8rem;
+      }
+
+      .chart-source {
+        font-size: 0.82rem;
+      }
+
+      .dual-charts-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .dual-chart-card {
+        padding: 18px 16px 16px;
+      }
+
+      .dual-chart-title {
+        font-size: 1.06rem;
+      }
+
+      .stacked-legend {
+        font-size: 0.86rem;
+        gap: 10px 16px;
+      }
+
+      .vbar-svg .svg-axis-label {
+        font-size: 12.5px;
+      }
+
+      .vbar-svg .svg-cat-label {
+        font-size: 13px;
+      }
+
+      .dual-chart-footer {
+        font-size: 0.82rem;
+      }
+
       .parallax-banner {
-        height: 50vh;
-        min-height: 340px;
+        height: 68vh;
+        min-height: 460px;
       }
     }
   </style>
@@ -1085,10 +1409,9 @@
        PART 1: HEADLINE, INTRODUCTION PARAGRAPH & BYLINE (ABOVE MAP NAVIGATION)
        ======================================================================== -->
   <header class="hero-header">
-    <div class="hero-kicker">Special Interactive Report · Geopolitics &amp; Digital Infrastructure</div>
-    <h1 class="hero-title">How will the chips fall on <br> South-east Asia AI ambition</h1>
+    <h1 class="hero-title">How will the chips fall on South-east Asia AI ambition</h1>
     <p class="hero-subtitle">
-      From Johor’s hyperscale boom to Singapore’s subsea cable hubs, Washington’s expanded semiconductor export controls are redrawing the map of cloud investment across Malaysia, Singapore, Indonesia, and Thailand.
+      Standfirst: Washington’s chip-licensing regime tests South-east Asia’s multi-billion-dollar data centre expansion, and its reliance on imported silicon.
     </p>
     <div class="byline-block">
       <div class="byline-lead">BY ASIA TECH &amp; INFRASTRUCTURE DESK</div>
@@ -1149,10 +1472,13 @@
           </div>
           <h2>A Concentrated World of Compute Power</h2>
           <p>
-            Across the globe, more than <strong>13,346 colocation and hyperscale data centers</strong> anchor the modern cloud economy. Capacity remains heavily skewed toward North America and Western Europe, where the world's top five national markets account for over half of all tracked facilities.
+            The escalating US-China tech rivalry has fuelled a South-east Asian data centre boom – led by Malaysia, Thailand, and Indonesia – while placing the region in Washington's crosshairs. 
           </p>
           <p>
-            Yet the fastest marginal growth is shifting toward the <strong>ASEAN corridor</strong>—highlighted in amber—where surging digital demand and land availability have attracted tens of billions of dollars in AI infrastructure pledges.
+            <strong>Accounting for roughly 606 of over 13,500 global facilities</strong>, the fast-growing hub faces an outsized impact from US chip curbs.
+          </p>
+          <p>
+            Backed by tens of billions from US hyperscalers and licensing exclusions for American cloud providers, Washington’s rules steer regional AI infrastructure toward US ecosystems while sidelining Chinese-linked operators.
           </p>
           <div class="card-metrics-strip">
             <div class="metric-pill">
@@ -1160,8 +1486,8 @@
               <div class="mp-lbl">#1 United States (Global Leader)</div>
             </div>
             <div class="metric-pill">
-              <div class="mp-val">487</div>
-              <div class="mp-lbl">ASEAN Core Markets (4 Countries)</div>
+              <div class="mp-val">538</div>
+              <div class="mp-lbl">ASEAN Core Markets (5 Countries)</div>
             </div>
           </div>
         </div>
@@ -1174,13 +1500,25 @@
             <span>02 / 06 · ASEAN REGIONAL CORRIDOR</span>
           </div>
           <h2>Southeast Asia Enters the Chip Chokepoint</h2>
-           <p>
-            South-east Asia has 603 data centres, according to the Data Center Map. While the number is just a fraction of the world’s total of <strong>13,346 data centres</strong>, the impact of the curbs is far bigger given that the region is one of the world’s fastest growing hubs for data centres.
+          <p>
+            South-east Asia’s data centre landscape is led by <strong>Indonesia (216), Malaysia (136), Thailand (72), Singapore (66), and Vietnam (48)</strong>, according to the Data Center Map.
           </p>
           <p>
-            Zooming into Southeast Asia reveals a tightly coupled regional ecosystem led by <strong>Indonesia (216)</strong>, <strong>Malaysia (135)</strong>, <strong>Thailand (71)</strong>, <strong>Singapore (65)</strong>, and <strong>Vietnam (33)</strong>. Subsea fiber cables link these hubs into a single compute cluster.
+            Malaysia and Indonesia lead large-scale AI training and hyperscale builds, Thailand is an emerging hub, and power-constrained Singapore targets specialised inference. 
           </p>
-          
+          <p>
+            Relying heavily on US chip designs, Singapore, Malaysia, Thailand, and Indonesia imported US$220.4 billion of electronic integrated circuits in 2025. These countries are now facing tighter US AI chip export licensing and limits on remote Chinese cloud training.
+          </p>
+          <div class="card-metrics-strip">
+            <div class="metric-pill">
+              <div class="mp-val">216 facilities</div>
+              <div class="mp-lbl">Indonesia</div>
+            </div>
+            <div class="metric-pill">
+              <div class="mp-val">US$220.4 billion</div>
+              <div class="mp-lbl">High value electronic integrated circuits imported in 2025</div>
+            </div>
+          </div>
         </div>
       </article>
 
@@ -1191,21 +1529,24 @@
             <span>03 / 06 · MALAYSIA</span>
             <span>136 DATA CENTERS</span>
           </div>
-          <h2>Malaysia: Johor’s Spillover Boom Under Scrutiny</h2>
+          <h2>Malaysia: Johor’s spillover boom under scrutiny</h2>
           <p>
-            Malaysia has emerged as Asia’s fastest-growing data center construction market, anchored by <strong>Kuala Lumpur / Cyberjaya (61)</strong> and <strong>Johor Bahru (49)</strong> directly across the strait from Singapore, alongside Penang (11) and Sarawak (8).
+            Malaysia leads Asia’s data centre buildout, anchored by <strong>Klang Valley (70)</strong>, <strong>Johor (49)</strong>, <strong>Penang (4)</strong>, and <strong>East Malaysia (5)</strong>, as Singapore spillover prompts tighter regulatory and resource scrutiny.
           </p>
           <p>
-            While U.S. hyperscalers continue building multi-hundred-megawatt campuses in Johor, new licensing checks on chip re-exports threaten projects tied to non-U.S. AI developers.
+            BMI estimates Johor’s roughly 825 MW of live capacity could expand by 3.9 GW over three to five years on cloud and AI demand, needing about 30 terawatt-hours (TWh) annually by 2031, or 18 per cent of Peninsular Malaysia’s electricity supply.
+          </p>
+          <p>
+            Meanwhile, Google, Amazon Web Services, Microsoft and Oracle have committed billions to Malaysia’s data centre and AI infrastructure.
           </p>
           <div class="card-metrics-strip">
             <div class="metric-pill">
-              <div class="mp-val">61 Facilities</div>
-              <div class="mp-lbl">Kuala Lumpur & Cyberjaya</div>
+              <div class="mp-val">70 Facilities</div>
+              <div class="mp-lbl">Klang Valley</div>
             </div>
             <div class="metric-pill">
-              <div class="mp-val">49 Facilities</div>
-              <div class="mp-lbl">Johor Bahru Hyperscale Hub</div>
+              <div class="mp-val">825 MW</div>
+              <div class="mp-lbl">Johor’s live capacity</div>
             </div>
           </div>
         </div>
@@ -1218,21 +1559,24 @@
             <span>04 / 06 · SINGAPORE</span>
             <span>65 DATA CENTERS</span>
           </div>
-          <h2>Singapore: High-Density Nerve Center & Compliance Gate</h2>
+          <h2>Singapore: High-Density Nerve Center &amp; Compliance Gate</h2>
           <p>
-            Despite strict land and power constraints, Singapore hosts <strong>65 high-density data centers</strong> concentrated in <strong>Jurong West (22)</strong>, <strong>Tampines / Loyang (18)</strong>, <strong>Woodlands (11)</strong>, and central connectivity hubs (14).
+            Singapore holds <strong>over 1.6 GW</strong> of live data centre capacity, with plans for up to 700 MW of low-carbon capacity on Jurong Island, including 200 MW provisionally awarded to four operators in August.
           </p>
           <p>
-            Following high-profile investigations into alleged GPU diversion, Singaporean cloud intermediaries face intense compliance audits—reshaping how regional AI workloads are brokered across borders.
+            Strict land, power, and green-energy limits keep build and leasing costs well above regional peers, pushing power-heavy expansion to neighbouring hubs while Singapore focuses on enterprise, financial, sovereign, and interconnection workloads.
+          </p>
+          <p>
+            Anchored by dense carrier meet-me rooms (MMR) and plans to double subsea cable landing capacity, Singapore remains South-east Asia’s core interconnection hub for low-latency routing, cloud on-ramps, and control-plane traffic.
           </p>
           <div class="card-metrics-strip">
             <div class="metric-pill">
-              <div class="mp-val">&gt;1.4 GW</div>
-              <div class="mp-lbl">Operational & Planned IT Load</div>
+              <div class="mp-val">&gt;1.6 GW</div>
+              <div class="mp-lbl">Live capacity</div>
             </div>
             <div class="metric-pill">
-              <div class="mp-val">22 Facilities</div>
-              <div class="mp-lbl">Jurong West Industrial Cluster</div>
+              <div class="mp-val">700 MW</div>
+              <div class="mp-lbl">Jurong Island planned capacity</div>
             </div>
           </div>
         </div>
@@ -1247,19 +1591,22 @@
           </div>
           <h2>Indonesia: Domestic Scale Meets Batam’s Cross-Border Ambition</h2>
           <p>
-            Southeast Asia’s largest digital economy leads the region in total facility count with <strong>216 data centers</strong>, led by <strong>Greater Jakarta (138)</strong>, <strong>Cikarang / Bekasi (34)</strong>, and <strong>Batam’s Nongsa Digital Park (19)</strong> just 20 km from Singapore.
+            Indonesia leads South-east Asia in facility count <strong>(216 facilities tracked by Data Center Map)</strong> and is scaling from domestic enterprise hubs into major hyperscale and AI buildouts.
           </p>
           <p>
-            Stricter U.S. hardware verification rules raise capital costs for Indonesian operators, risking a widening gap between foreign hyperscale campuses and sovereign domestic AI infrastructure.
+            Live capacity sits around 650 to 683 MW, with over 1.8 GW in the pipeline across Batam and Greater Jakarta – absorbs <strong>roughly 70 per cent to 80 per cent of current live capacity</strong>. 
+          </p>
+          <p>
+            Demand is driven by digital growth, data localisation, and global cloud and AI investments, led by players such as DCI Indonesia, NeutraDC, and Microsoft, while power grid readiness and US chip rules remain key constraints.
           </p>
           <div class="card-metrics-strip">
             <div class="metric-pill">
-              <div class="mp-val">172 Facilities</div>
-              <div class="mp-lbl">Jakarta & Cikarang Corridor</div>
+              <div class="mp-val">650 to 683 MW</div>
+              <div class="mp-lbl">Live capacity</div>
             </div>
             <div class="metric-pill">
-              <div class="mp-val">19 Facilities</div>
-              <div class="mp-lbl">Batam Cross-Border Zone</div>
+              <div class="mp-val">&gt;1.8 GW</div>
+              <div class="mp-lbl">Developments in the pipeline</div>
             </div>
           </div>
         </div>
@@ -1274,19 +1621,22 @@
           </div>
           <h2>Thailand: The Eastern Economic Corridor’s Strategic Pivot</h2>
           <p>
-            Thailand closes our geographic tour with <strong>71 data centers</strong>, heavily centered in <strong>Bangkok (52)</strong> and expanding rapidly into the <strong>Eastern Economic Corridor (EEC) / Chonburi (12)</strong> and Chiang Mai (4).
+            Cushman &amp; Wakefield’s H1 2026 report showed <strong>Bangkok’s development pipeline nearly doubled (up 99 per cent) to 2,084 MW</strong>, with 859 MW under construction (up 148 per cent) and 134 MW operational (up 19 per cent).
           </p>
           <p>
-            Having courted both Western cloud giants and Chinese tech firms, Bangkok now faces a narrowing neutral lane as U.S. licensing rules compel operators to align with verified Western supply chains.
+            Thailand ranked second in South-east Asia for under-construction capacity behind Malaysia (1,039 MW) as power limits steered AI and cloud growth toward power-ready hubs.
+          </p>
+          <p>
+            ByteDance led Thailand’s wave with a <strong>Board of Investment-approved 842 billion baht (US$25 billion) expansion</strong>, while AWS, Google and Microsoft committed billions to cloud and AI infrastructure.
           </p>
           <div class="card-metrics-strip">
             <div class="metric-pill">
-              <div class="mp-val">52 Facilities</div>
-              <div class="mp-lbl">Bangkok Metro Core</div>
+              <div class="mp-val">2,084 MW</div>
+              <div class="mp-lbl">Development pipeline</div>
             </div>
             <div class="metric-pill">
-              <div class="mp-val">12 Facilities</div>
-              <div class="mp-lbl">EEC / Chonburi Industrial Belt</div>
+              <div class="mp-val">US$25 billion</div>
+              <div class="mp-lbl">ByteDance investment</div>
             </div>
           </div>
         </div>
@@ -1298,25 +1648,436 @@
        PART 3: THE STORY (STARTS AFTER THE MAP JOURNEY)
        ======================================================================== -->
   <main id="editorial-main">
-    <!-- Central 50% Reading Column: Story Opening -->
+    <!-- Central Reading Column: Story Opening -->
     <section class="reading-column">
       <p class="dropcap">
-        For the past three years, Southeast Asia positioned itself as the indispensable neutral ground of the global artificial intelligence boom. Armed with abundant land, subsea fiber connectivity, and aggressive tax incentives, Malaysia, Singapore, Indonesia, and Thailand attracted over $60 billion in announced data center commitments from both American cloud hyperscalers and Chinese technology conglomerates.
+        South-east Asia’s data centre boom is running up against tighter US chip controls, with Malaysia and Thailand facing the greatest exposure to restrictions on serving China-linked customers.
       </p>
       <p>
-        That era of frictionless geopolitical hedging ended when Washington expanded its advanced semiconductor export control framework to close the "compute-by-proxy" loophole. Under the updated licensing regime, deploying high-end AI accelerators—or renting substantial remote cluster capacity to clients with Chinese parent entities—triggers mandatory U.S. federal review across Southeast Asia’s four core digital hubs.
+        An interim final rule published by the US Bureau of Industry and Security on Nov 19 requires licences for exports, re-exports and in-country transfers of certain advanced chips to or within Indonesia, Malaysia, Singapore, Thailand and Brazil. 
+      </p>
+      <p>
+        The rule exempts qualifying US-headquartered or US-parented end users or ultimate consignees from the destination-based licensing requirement if the exporter files monthly reports.
+      </p>
+      <p>
+        While the Data Center Map lists roughly 606 live and planned facilities in South-east Asia out of more than 13,500 worldwide, the region punches far above its weight in global AI infrastructure growth. 
+      </p>
+      <p>
+        Data Center Map aggregates commercial directory listings of active and proposed sites, its facility counts differ slightly from analyst-verified capacity trackers, yet the underlying trajectory is clear. 
+      </p>
+      <p>
+        The curbs come as Microsoft, Google, Amazon Web Services and Oracle commit billions of dollars to cloud and artificial intelligence (AI) infrastructure across the region.
+      </p>
+      <p>
+        Google alone plans to invest US$15 billion in Malaysia in 2027 and 2028, including new data centre campuses in Selangor and Negeri Sembilan.
+      </p>
+      <p>
+        Meanwhile, Bytedance, through its TikTok subsidiary (TikTok System (Thailand) Co., Ltd.), received approval from Thailand’s Board of Investment (BOI) in May 2026 for an approximately US$25 billion data infrastructure expansion in Bangkok.
+      </p>
+      <p>
+        That rapid buildout still hinges on imported semiconductors, leaving operators exposed to supply bottlenecks.
+      </p>
+      <p>
+        According to Kervea, Singapore recorded US$113.6 billion in electronic integrated circuit imports (under HS 8542) in 2025, followed by Malaysia at US$67.6 billion, Thailand at US$34.7 billion and Indonesia at US$4.5 billion.
       </p>
 
-      <div class="inline-callout">
-        <div class="callout-title">Key Regulatory Shift · Remote Compute &amp; KYC Enforcement</div>
-        <p>
-          Data center operators in Malaysia, Singapore, Indonesia, and Thailand can no longer treat hardware procurement and tenant leasing as separate silos. Access to next-generation GPUs now depends on verifiable Know-Your-Customer (KYC) ownership audits, physical network segregation, and strict re-export guarantees.
-        </p>
+      <!-- Ranked Horizontal Bar Chart: AI Chips Imports (2025, YoY Change %) -->
+      <figure class="chart-figure">
+        <div class="chart-figure-header">
+          <div>
+            <div class="chart-title">AI chips imports by country (2025)</div>
+            <div class="chart-subtitle">Ranked by import value (US$ billions), with year-on-year percentage change</div>
+          </div>
+        </div>
+
+        <div class="bar-list">
+          <!-- Rank 1: Singapore ($113.6B, +16%) -->
+          <div class="ranked-bar-row">
+            <div class="ranked-bar-top">
+              <span class="ranked-country"><span class="rank-num">1</span>Singapore</span>
+            </div>
+            <div class="ranked-bar-line">
+              <div class="ranked-track-wrap">
+                <div class="ranked-bar-track">
+                  <div class="ranked-bar-fill cyan" style="width: 100%;">
+                    <span class="bar-val-inside">US$113.6 billion</span>
+                  </div>
+                </div>
+              </div>
+              <div class="yoy-right-badge" aria-label="Up 16 percent year-on-year">
+                <svg class="yoy-arrow-up" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5L11 7H7.5V10.5H4.5V7H1L6 1.5Z"/></svg>
+                <span>16%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rank 2: Malaysia ($67.6B, +24.8%) -->
+          <div class="ranked-bar-row">
+            <div class="ranked-bar-top">
+              <span class="ranked-country"><span class="rank-num">2</span>Malaysia</span>
+            </div>
+            <div class="ranked-bar-line">
+              <div class="ranked-track-wrap">
+                <div class="ranked-bar-track">
+                  <div class="ranked-bar-fill amber" style="width: 59.51%;">
+                    <span class="bar-val-inside">US$67.6 billion</span>
+                  </div>
+                </div>
+              </div>
+              <div class="yoy-right-badge" aria-label="Up 24.8 percent year-on-year">
+                <svg class="yoy-arrow-up" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5L11 7H7.5V10.5H4.5V7H1L6 1.5Z"/></svg>
+                <span>24.8%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rank 3: Thailand ($34.7B, +42%) -->
+          <div class="ranked-bar-row">
+            <div class="ranked-bar-top">
+              <span class="ranked-country"><span class="rank-num">3</span>Thailand</span>
+            </div>
+            <div class="ranked-bar-line">
+              <div class="ranked-track-wrap">
+                <div class="ranked-bar-track">
+                  <div class="ranked-bar-fill amber" style="width: 30.55%;"></div>
+                  <span class="bar-val-outside">US$34.7 billion</span>
+                </div>
+              </div>
+              <div class="yoy-right-badge" aria-label="Up 42 percent year-on-year">
+                <svg class="yoy-arrow-up" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5L11 7H7.5V10.5H4.5V7H1L6 1.5Z"/></svg>
+                <span>42%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rank 4: Indonesia ($4.5B, +10.8%) -->
+          <div class="ranked-bar-row">
+            <div class="ranked-bar-top">
+              <span class="ranked-country"><span class="rank-num">4</span>Indonesia</span>
+            </div>
+            <div class="ranked-bar-line">
+              <div class="ranked-track-wrap">
+                <div class="ranked-bar-track">
+                  <div class="ranked-bar-fill slate" style="width: 3.96%;"></div>
+                  <span class="bar-val-outside">US$4.5 billion</span>
+                </div>
+              </div>
+              <div class="yoy-right-badge" aria-label="Up 10.8 percent year-on-year">
+                <svg class="yoy-arrow-up" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5L11 7H7.5V10.5H4.5V7H1L6 1.5Z"/></svg>
+                <span>10.8%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-source">Source: Kervea (<a href="https://kervea.ai/en/markets/singapore" target="_blank" rel="noopener noreferrer">Singapore</a>, <a href="https://kervea.ai/en/markets/malaysia" target="_blank" rel="noopener noreferrer">Malaysia</a>, <a href="https://kervea.ai/en/markets/indonesia" target="_blank" rel="noopener noreferrer">Indonesia</a>, <a href="https://kervea.ai/en/markets/thailand" target="_blank" rel="noopener noreferrer">Thailand</a>)</div>
+      </figure>
+      <p>
+        Equinix, one of the major co-location providers in South-east Asia, told The Business Times that the company is reviewing the rules, stressing it does not directly provide computing power or advanced GPUs. 
+      </p>
+       <p>
+        Its confidence in South-east Asia remains unchanged: “Demand for digital infrastructure across the region is broad-based… and our customers continue to plan for long-term growth. That is why we continue to invest across Singapore, Malaysia, Indonesia, Thailand and the Philippines.”
+      </p>
+       <p>
+        OCBC senior economist Lavanya Venkateswaran said licensing rules and closer scrutiny of customers’ ultimate ownership could reshape where operators invest and which tenants they accept. 
+      </p>
+       <p>
+        She said Malaysia and Thailand are most exposed, with Chinese operators or tenants accounting for roughly 34 per cent of Malaysia’s disclosed capacity and 38.4 per cent of Thailand’s approved capacity. 
+      </p>
+       <p>
+        By contrast, strict regulation and US hyperscaler dominance insulate Singapore, while Indonesia’s modest national share masks concentrated exposure in Batam, where China-linked operators hold about 70 per cent of disclosed capacity.
+      </p>
+
+      <!-- ====================================================================
+           TWO SIDE-BY-SIDE STACKED BAR CHARTS (SHARED 0–100% Y-AXIS SCALE)
+           ==================================================================== -->
+      <div class="dual-charts-grid">
+        <!-- CHART 1: Data Centre Live Capacity by Facility Category (%, June 2026) -->
+        <figure class="dual-chart-card">
+          <div>
+            <div class="dual-chart-title">Data Centre: Live Capacity by Facility Category (%, June 2026)</div>
+            <div class="stacked-legend">
+              <span class="stacked-legend-item">
+                <span class="stacked-swatch" style="background: rgba(0, 210, 255, 0.34);"></span>
+                <span>Self-build</span>
+              </span>
+              <span class="stacked-legend-item">
+                <span class="stacked-swatch" style="background: #00D2FF;"></span>
+                <span>Colocation</span>
+              </span>
+            </div>
+
+            <!-- Shared 0 to 100 Scale: plot height = 200px (2px per 1%) -->
+            <svg class="vbar-svg" viewBox="0 0 320 248" role="img" aria-label="Chart 1: Data Centre Live Capacity by Facility Category, US 52% Colocation and 48% Self-build, ASEAN 84% Colocation and 16% Self-build">
+              <!-- Horizontal Gridlines & Y-Axis Labels (0 to 100) -->
+              <g class="svg-axis-label" font-family="Public Sans, sans-serif" font-size="12" fill="#9CA3AF" text-anchor="end">
+                <line x1="40" y1="16" x2="306" y2="16" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                <text x="34" y="20">100</text>
+
+                <line x1="40" y1="56" x2="306" y2="56" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                <text x="34" y="60">80</text>
+
+                <line x1="40" y1="96" x2="306" y2="96" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                <text x="34" y="100">60</text>
+
+                <line x1="40" y1="136" x2="306" y2="136" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                <text x="34" y="140">40</text>
+
+                <line x1="40" y1="176" x2="306" y2="176" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                <text x="34" y="180">20</text>
+
+                <line x1="40" y1="216" x2="306" y2="216" stroke="rgba(255,255,255,0.24)" />
+                <text x="34" y="220">0</text>
+              </g>
+
+              <!-- Bar 1: US (Colocation 52% = 104px, Self-build 48% = 96px; Total = 100%) -->
+              <g>
+                <rect x="84" y="16" width="56" height="96" fill="rgba(0, 210, 255, 0.30)" stroke="none" />
+                <rect x="84" y="112" width="56" height="104" fill="#00D2FF" stroke="none" />
+                <text class="svg-cat-label" x="112" y="238" font-family="Public Sans, sans-serif" font-size="12.5" font-weight="600" fill="#E5E7EB" text-anchor="middle">US</text>
+              </g>
+
+              <!-- Bar 2: ASEAN (Colocation 84% = 168px, Self-build 16% = 32px; Total = 100%) -->
+              <g>
+                <rect x="206" y="16" width="56" height="32" fill="rgba(0, 210, 255, 0.30)" stroke="none" />
+                <rect x="206" y="48" width="56" height="168" fill="#00D2FF" stroke="none" />
+                <text class="svg-cat-label" x="234" y="238" font-family="Public Sans, sans-serif" font-size="12.5" font-weight="600" fill="#E5E7EB" text-anchor="middle">ASEAN</text>
+              </g>
+            </svg>
+          </div>
+          <div class="dual-chart-footer">
+            Source: Natixis, BNEF, DC Byte
+          </div>
+        </figure>
+
+        <!-- CHART 2: ASEAN Data Centers: Estimated Exposure to China (%) -->
+        <figure class="dual-chart-card amber-accent">
+          <div>
+            <div class="dual-chart-title">ASEAN Data Centers: Estimated Exposure to China (%)</div>
+            <div class="stacked-legend">
+              <span class="stacked-legend-item">
+                <span class="stacked-swatch" style="background: rgba(245, 158, 11, 0.34);"></span>
+                <span>High Case (Incremental)</span>
+              </span>
+              <span class="stacked-legend-item">
+                <span class="stacked-swatch" style="background: #F59E0B;"></span>
+                <span>Base Case</span>
+              </span>
+            </div>
+
+            <!-- Identical 0 to 100 Scale: plot height = 200px (2px per 1%) -->
+            <svg class="vbar-svg" viewBox="0 0 320 248" role="img" aria-label="Chart 2: ASEAN Data Centers Estimated Exposure to China on 0 to 100 scale, Live Capacity 32% Base Case and 63% High Case, In the Pipeline 20% Base Case and 74% High Case">
+              <!-- Horizontal Gridlines & Y-Axis Labels (0 to 100) -->
+              <g class="svg-axis-label" font-family="Public Sans, sans-serif" font-size="12" fill="#9CA3AF" text-anchor="end">
+                <line x1="40" y1="16" x2="306" y2="16" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                <text x="34" y="20">100</text>
+
+                <line x1="40" y1="56" x2="306" y2="56" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                <text x="34" y="60">80</text>
+
+                <line x1="40" y1="96" x2="306" y2="96" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                <text x="34" y="100">60</text>
+
+                <line x1="40" y1="136" x2="306" y2="136" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                <text x="34" y="140">40</text>
+
+                <line x1="40" y1="176" x2="306" y2="176" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                <text x="34" y="180">20</text>
+
+                <line x1="40" y1="216" x2="306" y2="216" stroke="rgba(255,255,255,0.24)" />
+                <text x="34" y="220">0</text>
+              </g>
+
+              <!-- Bar 1: Live Capacity (Base Case 32% = 64px, High Case total 63% = 126px -> top segment 31% = 62px) -->
+              <g>
+                <rect x="84" y="90" width="56" height="62" fill="rgba(245, 158, 11, 0.30)" stroke="none" />
+                <rect x="84" y="152" width="56" height="64" fill="#F59E0B" stroke="none" />
+                <text class="svg-cat-label" x="112" y="238" font-family="Public Sans, sans-serif" font-size="12.5" font-weight="600" fill="#E5E7EB" text-anchor="middle">Live Capacity</text>
+              </g>
+
+              <!-- Bar 2: In the Pipeline (Base Case 20% = 40px, High Case total 74% = 148px -> top segment 54% = 108px) -->
+              <g>
+                <rect x="206" y="68" width="56" height="108" fill="rgba(245, 158, 11, 0.30)" stroke="none" />
+                <rect x="206" y="176" width="56" height="40" fill="#F59E0B" stroke="none" />
+                <text class="svg-cat-label" x="234" y="238" font-family="Public Sans, sans-serif" font-size="12.5" font-weight="600" fill="#E5E7EB" text-anchor="middle">In the Pipeline</text>
+              </g>
+            </svg>
+          </div>
+          <div class="dual-chart-footer">
+            N.B. Include Singapore, Malaysia, Thailand and Indonesia.<br />
+            Source: Natixis, BNEF, DC Byte, Company Announcements
+          </div>
+        </figure>
+      </div>
+
+       <p>
+        Separately, Natixis links Asean’s China exposure to its heavy reliance on debt-funded colocation facilities, which make up 84 per cent of regional capacity – owned by US private equity, regional conglomerates and China-linked platforms – compared with 52 per cent in the US, where self-built campuses account for 48 per cent as of June 2026.
+      </p>
+
+      <!-- ====================================================================
+           TWO SIDE-BY-SIDE HORIZONTAL CHARTS: ASEAN PIPELINE & CHINA EXPOSURE
+           (NO NUMBERS OVER BARS · COLOR LEGEND PLACED ABOVE BAR GRAPH)
+           ==================================================================== -->
+      <div class="dual-charts-grid">
+        <!-- CHART 3: ASEAN: Data Center Pipeline (GW) -->
+        <figure class="dual-chart-card">
+          <div>
+            <div class="dual-chart-title">ASEAN: Data Center Pipeline (GW)</div>
+            <div class="stacked-legend">
+              <span class="stacked-legend-item">
+                <span class="stacked-swatch" style="background: #00D2FF;"></span>
+                <span>Live</span>
+              </span>
+              <span class="stacked-legend-item">
+                <span class="stacked-swatch" style="background: rgba(0, 210, 255, 0.55);"></span>
+                <span>Under Construction</span>
+              </span>
+              <span class="stacked-legend-item">
+                <span class="stacked-swatch" style="background: rgba(0, 210, 255, 0.22);"></span>
+                <span>Committed or Early Stage</span>
+              </span>
+            </div>
+
+            <!-- X-axis scale 0 to 10 GW: plot x = 82 to 306 (width = 224px -> 22.4px per 1 GW) -->
+            <svg class="vbar-svg" viewBox="0 0 320 225" role="img" aria-label="Chart 3: ASEAN Data Center Pipeline in GW across Malaysia, Indonesia, Thailand, and Singapore">
+              <!-- Vertical Gridlines & X-Axis Labels (0, 5, 10) -->
+              <g class="svg-axis-label" font-family="Public Sans, sans-serif" font-size="12" fill="#9CA3AF" text-anchor="middle">
+                <line x1="82" y1="8" x2="82" y2="192" stroke="rgba(255,255,255,0.24)" />
+                <text x="82" y="212">0</text>
+
+                <line x1="194" y1="8" x2="194" y2="192" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                <text x="194" y="212">5</text>
+
+                <line x1="306" y1="8" x2="306" y2="192" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                <text x="306" y="212">10</text>
+              </g>
+
+              <!-- Row 1: Malaysia (~1.35 Live + ~1.00 Under Construction + ~7.15 Committed = ~9.50 GW) -->
+              <g>
+                <text class="svg-cat-label" x="74" y="34" font-family="Public Sans, sans-serif" font-size="12.5" font-weight="600" fill="#E5E7EB" text-anchor="end">Malaysia</text>
+                <rect x="82" y="18" width="30.2" height="22" fill="#00D2FF" stroke="none" />
+                <rect x="112.2" y="18" width="22.4" height="22" fill="rgba(0, 210, 255, 0.52)" stroke="none" />
+                <rect x="134.6" y="18" width="160.2" height="22" fill="rgba(0, 210, 255, 0.22)" stroke="none" />
+              </g>
+
+              <!-- Row 2: Indonesia (~0.52 Live + ~0.60 Under Construction + ~3.68 Committed = ~4.80 GW) -->
+              <g>
+                <text class="svg-cat-label" x="74" y="80" font-family="Public Sans, sans-serif" font-size="12.5" font-weight="600" fill="#E5E7EB" text-anchor="end">Indonesia</text>
+                <rect x="82" y="64" width="11.6" height="22" fill="#00D2FF" stroke="none" />
+                <rect x="93.6" y="64" width="13.4" height="22" fill="rgba(0, 210, 255, 0.52)" stroke="none" />
+                <rect x="107" y="64" width="82.4" height="22" fill="rgba(0, 210, 255, 0.22)" stroke="none" />
+              </g>
+
+              <!-- Row 3: Thailand (~0.22 Live + ~1.03 Under Construction + ~1.80 Committed = ~3.05 GW) -->
+              <g>
+                <text class="svg-cat-label" x="74" y="126" font-family="Public Sans, sans-serif" font-size="12.5" font-weight="600" fill="#E5E7EB" text-anchor="end">Thailand</text>
+                <rect x="82" y="110" width="4.9" height="22" fill="#00D2FF" stroke="none" />
+                <rect x="86.9" y="110" width="23.1" height="22" fill="rgba(0, 210, 255, 0.52)" stroke="none" />
+                <rect x="110" y="110" width="40.3" height="22" fill="rgba(0, 210, 255, 0.22)" stroke="none" />
+              </g>
+
+              <!-- Row 4: Singapore (~1.15 Live + ~0.35 Committed = ~1.50 GW) -->
+              <g>
+                <text class="svg-cat-label" x="74" y="172" font-family="Public Sans, sans-serif" font-size="12.5" font-weight="600" fill="#E5E7EB" text-anchor="end">Singapore</text>
+                <rect x="82" y="156" width="25.8" height="22" fill="#00D2FF" stroke="none" />
+                <rect x="107.8" y="156" width="7.8" height="22" fill="rgba(0, 210, 255, 0.22)" stroke="none" />
+              </g>
+            </svg>
+          </div>
+          <div class="dual-chart-footer">
+            N.B. Data as of Q2 2026.<br />
+            Source: Natixis, BNEF, DC Byte
+          </div>
+        </figure>
+
+        <!-- CHART 4: ASEAN: Base Case of Estimated Exposure to Chinese Tenants or Ownership (%) -->
+        <figure class="dual-chart-card amber-accent">
+          <div>
+            <div class="dual-chart-title">ASEAN: Base Case of Estimated Exposure to Chinese Tenants or Ownership (%)</div>
+            <div class="stacked-legend">
+              <span class="stacked-legend-item">
+                <span class="stacked-swatch" style="background: #F59E0B;"></span>
+                <span>Live</span>
+              </span>
+              <span class="stacked-legend-item">
+                <span class="stacked-swatch" style="background: rgba(245, 158, 11, 0.36);"></span>
+                <span>In the Pipeline</span>
+              </span>
+            </div>
+
+            <!-- X-axis scale 0 to 60%: plot x = 82 to 306 (width = 224px -> 3.7333px per 1%) -->
+            <svg class="vbar-svg" viewBox="0 0 320 225" role="img" aria-label="Chart 4: ASEAN Base Case of Estimated Exposure to Chinese Tenants or Ownership across Malaysia, Thailand, Indonesia, Singapore, and ASEAN-4">
+              <!-- Vertical Gridlines & X-Axis Labels (0, 20, 40, 60) -->
+              <g class="svg-axis-label" font-family="Public Sans, sans-serif" font-size="12" fill="#9CA3AF" text-anchor="middle">
+                <line x1="82" y1="8" x2="82" y2="192" stroke="rgba(255,255,255,0.24)" />
+                <text x="82" y="212">0</text>
+
+                <line x1="156.7" y1="8" x2="156.7" y2="192" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                <text x="156.7" y="212">20</text>
+
+                <line x1="231.3" y1="8" x2="231.3" y2="192" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                <text x="231.3" y="212">40</text>
+
+                <line x1="306" y1="8" x2="306" y2="192" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                <text x="306" y="212">60</text>
+              </g>
+
+              <!-- Row 1: Malaysia (Live ~48%, Pipeline ~25.5%) -->
+              <g>
+                <text class="svg-cat-label" x="74" y="30" font-family="Public Sans, sans-serif" font-size="12.5" font-weight="600" fill="#E5E7EB" text-anchor="end">Malaysia</text>
+                <rect x="82" y="14" width="179.2" height="10" fill="#F59E0B" stroke="none" />
+                <rect x="82" y="25" width="95.2" height="10" fill="rgba(245, 158, 11, 0.36)" stroke="none" />
+              </g>
+
+              <!-- Row 2: Thailand (Live ~46.5%, Pipeline ~37.5%) -->
+              <g>
+                <text class="svg-cat-label" x="74" y="67" font-family="Public Sans, sans-serif" font-size="12.5" font-weight="600" fill="#E5E7EB" text-anchor="end">Thailand</text>
+                <rect x="82" y="51" width="173.6" height="10" fill="#F59E0B" stroke="none" />
+                <rect x="82" y="62" width="140" height="10" fill="rgba(245, 158, 11, 0.36)" stroke="none" />
+              </g>
+
+              <!-- Row 3: Indonesia (Live ~23.5%, Pipeline ~2%) -->
+              <g>
+                <text class="svg-cat-label" x="74" y="104" font-family="Public Sans, sans-serif" font-size="12.5" font-weight="600" fill="#E5E7EB" text-anchor="end">Indonesia</text>
+                <rect x="82" y="88" width="87.7" height="10" fill="#F59E0B" stroke="none" />
+                <rect x="82" y="99" width="7.5" height="10" fill="rgba(245, 158, 11, 0.36)" stroke="none" />
+              </g>
+
+              <!-- Row 4: Singapore (Live ~15%, Pipeline ~0.5%) -->
+              <g>
+                <text class="svg-cat-label" x="74" y="141" font-family="Public Sans, sans-serif" font-size="12.5" font-weight="600" fill="#E5E7EB" text-anchor="end">Singapore</text>
+                <rect x="82" y="125" width="56" height="10" fill="#F59E0B" stroke="none" />
+                <rect x="82" y="136" width="2.2" height="10" fill="rgba(245, 158, 11, 0.36)" stroke="none" />
+              </g>
+
+              <!-- Row 5: ASEAN-4 (Live ~32%, Pipeline ~20.5%) -->
+              <g>
+                <text class="svg-cat-label" x="74" y="178" font-family="Public Sans, sans-serif" font-size="12.5" font-weight="600" fill="#E5E7EB" text-anchor="end">ASEAN-4</text>
+                <rect x="82" y="162" width="119.5" height="10" fill="#F59E0B" stroke="none" />
+                <rect x="82" y="173" width="76.5" height="10" fill="rgba(245, 158, 11, 0.36)" stroke="none" />
+              </g>
+            </svg>
+          </div>
+          <div class="dual-chart-footer">
+            N.B. Data as of Q2 2026.<br />
+            Source: Natixis, BNEF, DC Byte
+          </div>
+        </figure>
       </div>
 
       <p>
-        Rather than halting construction outright, the restrictions are bifurcating the region’s digital infrastructure. U.S.-headquartered cloud providers operating under validated end-user authorizations continue to scale rapidly, while local colocation firms and cross-border AI startups face higher compliance overhead, delayed chip deliveries, and a sharper choice between American and Chinese technology stacks.
+        The firm estimates Chinese firms account for 32 per cent of live capacity across the Asean-4 (Singapore, Malaysia, Thailand and Indonesia) under a base case of known ownership and disclosed tenants, rising to 63 per cent if all unidentified tenants are Chinese, and up to 74 per cent of the development pipeline.
       </p>
+      <p>
+        Natixis noted that extending US chip controls to remote access marks a major step that will slow Asean’s data centre growth, hitting chipmakers, operators and creditors alike. 
+      </p>
+      <p>
+        “The development hinges on US-China talk before the trade truce ends on January 10. China still has huge leverage thanks to its dominance of critical minerals, especially rare earths,” said Natixis.
+      </p>
+      <p>
+        On the financing front, Natixis noted that Asean banks, especially in Singapore and Malaysia, as well as Chinese lenders backing China-linked projects face the sharpest exposure, while European banks are exposed mainly to facilities not dominated by Chinese owners or tenants.
+      </p>
+
     </section>
 
     <hr class="section-divider" />
@@ -1329,61 +2090,40 @@
         <div class="parallax-bg" style="background-image: url('https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1800&q=80');"></div>
         <div class="parallax-overlay"></div>
         <div class="parallax-caption-wrap">
-          <div class="country-index-tag">01 / 04 · Malaysia · 135 Tracked Facilities</div>
-          <h2 class="country-heading">Malaysia: Hyperscale Momentum Meets Supply Chain Audits</h2>
-          <p class="country-subhead">Johor’s emergence as Asia’s fastest-growing data center corridor remains resilient, but its tenant mix is tilting decisively toward Western cloud giants.</p>
+          <div class="country-index-tag">01 / 04 · Malaysia · 136 tracked facilities</div>
+          <h2 class="country-heading">Malaysia: Recalibration, not collapse, for data centre rush</h2>
+          <p class="country-subhead">Malaysia emerged as a global magnet for data centre capital, drawing US$4 billion in the first three quarters of 2025, according to UN Trade and Development.</p>
         </div>
       </div>
 
       <div class="reading-column">
-        <p>
-          Malaysia was among the top recipients in the world of data centre investment in the first three quarters of 2025, drawing US$4 billion in investments, according to the UN Trade and Development’s Global Investment Trends Monitor.
-        </p>
-        <p>
-          As at November, Malaysia has 55 operational data centres, out of 117 total approved projects tracked by the Ministry of Investment, Trade and Industry (Miti).
-        </p>
-        <p>
-          China-linked operators account for about two-fifths of Malaysia’s disclosed operating data centre capacity, or 220 megawatts (MW) out of 538 MW, according to OCBC. 
-        </p>
-        <p>
-          That is the highest share among the markets in the report with comparable operating data, ahead of Indonesia’s 9.1 per cent and Singapore’s 5.9 per cent.
-        </p>
-        <p>
-          This makes Malaysia among the South-east Asian markets most exposed to tighter US controls on advanced AI chips, alongside Thailand, said OCBC senior Asean and India economist Lavanya Venkateswaran.
-        </p>
-        <p>
-          However, she noted that the measures are unlikely to derail its broader data centre investment cycle. 
-        </p>
-        <p>
-          “In Malaysia, disclosed commitments and live capacity are sizeable across both China-linked and US-owned operators, limiting the risk that tighter controls derail the broader investment cycle,” she said.
-        </p>
-        <p>
-          Venkateswaran expects the most computing-intensive projects to face greater licensing uncertainty, delays and higher compliance costs. 
-        </p>
-        <p>
-          China-linked facilities and those with unclear ownership or end users face the greatest risk of delays or of approved capacity never being built, she added.
-        </p>
-        <p>
-          Projects led by US-headquartered cloud giants are better placed because qualifying transactions may be exempt from additional licensing requirements, subject to reporting and compliance conditions.
-        </p>
-        <p>
-          Similarly, Hong Leong Investment Bank expects the rules to slow Chinese-linked data centre (DC) build-outs in Malaysia, particularly for Chinese hyperscalers, but sees limited direct hits to major local contractors serving US hyperscalers.
-        </p>
-        <p>
-          The firm said near-term DC pipelines remain backed by 8.35GW in Tenaga energy supply agreements and 4.6GW approved by the Data Centre Task Force, with future demand likely tilting toward non-Chinese players. 
-        </p>
-        <p>
-          Pullbacks in the Middle East and US could even redirect some DC investments to Malaysia, said Hong Leong Investment Bank.
-        </p>
-        <p>
-          One notable example is YTL Power International’s AI data centre in Kulai, Johor, built in collaboration with Nvidia.
-        </p>
-        <p>
-          Having drawn RM13.5 billion in investment to date, the campus houses Malaysia’s first liquid-cooled Nvidia NVL72 Grace Blackwell (GB200) AI supercomputer.
-        </p>
-        <p>
-          While the Megaspeed saga has sparked concerns over spillover risks to YTL Power’s operations, analysts said the US chip curbs are more likely to slow future capacity expansion (potentially weighing on earnings forecasts) while leaving its existing contracted capacity unaffected.
-        </p>
+        <p>From 2024 through September 2026, Malaysia approved at least RM233 billion in data centre and cloud projects, with 55 of 117 tracked facilities operational by November 2026, per the Ministry of Investment, Trade and Industry (Miti).</p>
+
+        <p>The surge propelled land values and lifted builders, driving domestic data centre construction awards to a record RM18.2 billion (US$4.4 billion) in 2026, according to the Department of Statistics Malaysia.</p>
+
+        <p>DC Market Insights estimates colocation facilities captured 62 per cent of Malaysia’s US$8.84 billion market spend in 2025, self-built hyperscale campuses by giants such as Amazon Web Services, Microsoft and Google took 27 per cent, and enterprise, government and edge sites made up the rest.</p>
+
+        <p>Beyond initial US$2 billion pledges from Microsoft and Google, Google in early November committed an additional US$15 billion over two years across Selangor and Negeri Sembilan.</p>
+
+        <p>That momentum hit a sudden pause in November following the Megaspeed controversy and new US rules requiring licences for advanced AI chip exports to Malaysia, Thailand, Singapore and Indonesia.</p>
+
+        <p>Bursa Malaysia’s technology index tumbled nearly 25 per cent from its October 7 peak of 80.32 points to 60.55 by November 26, the same day the Financial Times reported Nvidia told manufacturing partners to suspend AI server shipments to those four markets.</p>
+
+        <p>Meanwhile, Dubai-based Damac Digital walked away from a US$48 million, 40.1-acre land purchase in Johor’s Kota Tinggi district (forfeiting a RM10.1 million deposit) though Mingtiandi reported it still has over 1 GW planned across nine South-east Asian projects.</p>
+
+        <p>China-linked operators account for about two-fifths of Malaysia’s disclosed operating data centre capacity, or 220 megawatts (MW) out of 538 MW, according to OCBC.</p>
+
+        <p>That is the highest share among the markets in the report with comparable operating data, ahead of Indonesia’s 9.1 per cent and Singapore’s 5.9 per cent.</p>
+
+        <p>With S&amp;P Global estimating Chinese hyperscalers lease about 65 per cent of Johor’s capacity, the state sits squarely in Washington’s crosshairs.</p>
+
+        <p>Even so, analysts expect recalibration rather than collapse. OCBC senior economist Lavanya Venkateswaran said sizeable commitments across both US and Chinese-linked operators reduce the risk of derailing the broader cycle.</p>
+
+        <p>Hong Leong Investment Bank expects slower Chinese-linked expansion but sees limited fallout for contractors serving US hyperscalers, which enjoy conditional licensing exemptions, noting near-term pipelines remain anchored by 8.35 GW in Tenaga Nasional power supply agreements and 4.6 GW cleared by the Data Centre Task Force.</p>
+
+        <p>At YTL Power International’s RM13.5 billion Kulai campus in Johor (home to Malaysia’s first liquid-cooled Nvidia GB200 NVL72 supercomputer) analysts see existing contracted capacity holding firm even if future expansion slows.</p>
+
+        <p>To steady sentiment, Miti Minister Johari Abdul Ghani urged operators to continue building, noting restrictions target only the most advanced US chips, while seeking US clarity and requesting on December 1 a list of firms importing Nvidia AI chips to enforce compliance.</p>
 
         <!-- Malaysia Inline Chart (Bar Track = 100% of National Share) -->
         <figure class="chart-figure">
@@ -1452,19 +2192,92 @@
         <div class="parallax-bg" style="background-image: url('https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=1800&q=80');"></div>
         <div class="parallax-overlay"></div>
         <div class="parallax-caption-wrap">
-          <div class="country-index-tag">02 / 04 · Singapore · 65 Tracked Facilities</div>
-          <h2 class="country-heading">Singapore: Asia’s Interconnection Core Under Compliance Scrutiny</h2>
-          <p class="country-subhead">High-value AI inference and regional governance remain anchored in the city-state, even as hardware brokering faces tighter guardrails.</p>
+          <div class="country-index-tag">02 / 04 · Singapore · 66 tracked facilities</div>
+          <h2 class="country-heading">Singapore: Well-placed to weather US chip curbs</h2>
+          <p class="country-subhead">Singapore has the smallest data centre development pipeline among the four South-east Asian countries impacted by Washington’s latest chip curbs, but it may also have less to lose.</p>
         </div>
       </div>
 
       <div class="reading-column">
-        <p>
-          As the landing point for more than two dozen international subsea cables, Singapore remains irreplaceable for low-latency financial and enterprise AI inference. However, its role as a regional hardware distribution and cloud-reselling hub has placed it squarely in Washington’s crosshairs following enforcement actions over unauthorized GPU transfers.
-        </p>
-        <p>
-          Under Singapore’s Green Data Centre Roadmap, new capacity allocations prioritize ultra-efficient cooling and verified enterprise tenants. While global cloud providers operate smoothly under pre-cleared compliance frameworks, smaller regional GPU-as-a-Service startups face steeper legal overhead and longer procurement lead times.
-        </p>
+        <p>Analysts say the Republic is better placed than Malaysia and Thailand to weather the fallout from the restrictions announced on Nov 16, given its limited exposure to China-linked operators, established regulatory framework and strong presence of US technology giants.</p>
+
+        <p>China-linked operators account for 113 megawatts (MW) or 8.8 per cent of Singapore’s disclosed data centre capacity at full build-out, according to OCBC Group Research estimates.</p>
+
+        <p>This compares with 34.1 per cent of Malaysia’s disclosed full-build capacity and 38.4 per cent of Thailand’s approved capacity.</p>
+
+        <p>Meanwhile, US-owned operators account for 437 MW of Singapore’s projected capacity of 1,279 MW, with US hyperscalers accounting for another 288 MW.</p>
+
+        <p>Together, they make up nearly 57 per cent of the total.</p>
+
+        <p>OCBC cautioned, however, that the estimates do not fully capture Chinese and US firms leasing capacity from third-party operators.</p>
+
+        <p>A separate estimate by Natixis, which accounts for tenants as well as owners, puts the China-linked share of operational capacity for Malaysia and Thailand at more than 45 per cent, against Singapore’s 15 per cent.</p>
+
+        <p>Projects in Malaysia and Thailand are “the most likely to be delayed or scaled back” noted Natixis.</p>
+
+        <p>The new rules require licences to export, re-export or transfer certain advanced chips to Singapore, Malaysia, Indonesia, Thailand and Brazil.</p>
+
+        <p>Qualifying US-headquartered companies and those with a US parent are exempt, if they meet reporting requirements.</p>
+
+        <p>The curbs extend Washington's efforts to limit China's access to advanced AI chips beyond physical shipments, to the computing power Chinese firms can rent in data centres abroad.</p>
+
+        <p>In Singapore, big operators such as Equinix, Singtel’s Nxera and Digital Realty mainly rent out space and power, meaning that their tenants are the ones bringing in the compute and GPUs.</p>
+
+        <p>“They buy their own chips if they deploy any workload,” said Yuen Kuan Moon, group CEO of Singtel.</p>
+
+        <p>“We are just building the data centre, equipping it, (and getting it) ready for use.”</p>
+
+        <p>Nxera serves mostly hyperscalers, large enterprises and government agencies, while Digital Realty’s Singapore customers are mainly cloud and enterprise firms.</p>
+
+        <p>Only an “insignificant” amount of capacity is contracted to neoclouds and that it is not a material part of contracted revenue, noted Singtel.</p>
+
+        <p>CGS International (CGSI) expects limited immediate impact on Keppel DC Reit, given its cloud and inference-oriented portfolio.</p>
+
+        <p>Older halls may not even take AI chips at all, as they “cannot handle the power density of GPUs”, said Bill Chang, CEO of Singtel’s Digital Infraco during the results brief in November.</p>
+
+        <h2>US companies have an edge</h2>
+
+        <p>With the implementation of the new chip curbs, Singapore could face higher compliance costs, noted OCBC.</p>
+
+        <p>But with its regulatory framework and the presence of US firms, the city-state remains “relatively well placed” to absorb them, added OCBC.</p>
+
+        <p>With the new rules, two tenants in the same building might be impacted by different sets of rules, depending on where they are headquartered, said Ramkishen Rajan, Yong Pung How professor at the National University of Singapore's Lee Kuan Yew School of Public Policy.</p>
+
+        <p>Serene Nah, Asia Pacific head and managing director at data centre operator Digital Realty, said that the new rules only apply to graphic processing units (GPUs) and not cloud.</p>
+
+        <p>As an US operator, Digital Realty can help enforce the rules, while also continuing housing the GPUs, said Nah.</p>
+
+        <p>However, local operator Singtel cannot claim the exemption.</p>
+
+        <p>The only chip it buys directly are for its own RE:AI operations, which serves local enterprises and government agencies.</p>
+
+        <p>The telco noted that it will work with the Singapore government to obtain the necessary clearance and licences</p>
+
+        <h2>Tight pipeline</h2>
+
+        <p>Singapore's exposure is also limited by how little it has been allowed to build</p>
+
+        <p>The city-state has about 70 data centres, with a maximum IT load – referring to the total power available to run servers – is 1.6 gigawatts, including 200 MW allocated this year.</p>
+
+        <p>After a pause from 2019 to 2022, the government has allocated new capacity through small lots.</p>
+
+        <p>This year, four provisional allocations of 50 MW each this year were allocated to Digital Realty, Equinix, Keppel and ST Telemedia Global Data Centre.</p>
+
+        <p>Awarding capacity by tender has “tempered development and led to the spillover data centre buildout in Malaysia”, noted Macquarie.</p>
+
+        <p>Both countries have similar operational capacity: Singapore had an estimated 1,043 MW at Mar 31, against Malaysia's 1,063 MW, according to Cushman &amp; Wakefield. But Singapore's pipeline to 2030 is just 257 MW, compared to 3,252 MW in Malaysia.</p>
+
+        <p>The new capacity in the Republic will be going towards a new purpose-built park on Jurong Island, which will house this year’s allocation.</p>
+
+        <p>Digital Realty’s SIN13, due by 2029, will sit there. Nah expects much of its 50 MW to go to inference and high-performance computing.</p>
+
+        <p>“We are approached by so many people because we have the 50 MW, so we have to pick,” she said.</p>
+
+        <p>She noted that the new rules means that the operator will have to be more selective about the customers they pick as well.</p>
+
+        <p>The Singapore government is still studying the rules and talking to US officials.</p>
+
+        <p>Prime Minister Lawrence Wong said Singapore can facilitate checks by the US on companies in the Republic to address concerns over how advanced semiconductor chips are deployed.</p>
 
         <!-- Singapore Inline Chart (Bar Track = 100% of National Share) -->
         <figure class="chart-figure">
@@ -1534,18 +2347,25 @@
         <div class="parallax-overlay"></div>
         <div class="parallax-caption-wrap">
           <div class="country-index-tag">03 / 04 · Indonesia · 216 Tracked Facilities</div>
-          <h2 class="country-heading">Indonesia: Sovereign AI Ambitions Confront Higher Hardware Hurdles</h2>
-          <p class="country-subhead">With ASEAN’s largest facility count, Jakarta and Batam face rising compliance costs that could widen the gap between local and foreign operators.</p>
+          <h2 class="country-heading">Indonesia: US chip curbs complicate AI buildouts</h2>
+          <p class="country-subhead">For Indonesia, the restrictions could complicate investment plans, particularly for projects requiring significant spending on GPUs and other AI computing equipment.</p>
         </div>
       </div>
 
       <div class="reading-column">
-        <p>
-          Indonesia commands the highest number of physical data centers in Southeast Asia, anchored by Greater Jakarta’s dense enterprise ecosystem and the industrial corridor of Cikarang and Bekasi. Across the Singapore Strait, Batam’s Nongsa Digital Park has been marketed as an offshore extension for Singaporean AI workloads.
-        </p>
-        <p>
-          Industry analysts warn that U.S. chip export restrictions introduce a structural asymmetry: global cloud hyperscalers possess the legal teams and security protocols to secure validated hardware licenses, whereas domestic Indonesian providers face higher costs to build sovereign AI training clusters—risking long-term reliance on foreign-owned compute infrastructure.
-        </p>
+        <p>South-east Asia’s largest economy remains heavily reliant on imported semiconductors, including advanced AI chips designed by US companies. It imported US$3.3 billion worth of semiconductors in the first seven months of 2026, including advanced chips from the US.</p>
+
+        <p>Among Indonesia’s telecom operators, Indosat Ooredoo Hutchison faces greater direct exposure given its planned GPU deployment for Zankore’s AI infrastructure project.</p>
+
+        <p>Maybank said the new framework could constrain Indosat’s GPU supply while imposing additional customer verification requirements. The operator would also need US licences for new GPU imports, potentially adding delays and uncertainty to its AI data centre expansion.</p>
+
+        <p>The restrictions could threaten Zankore’s target of reaching 1 gigawatt (GW) of capacity by 2029, including a first-phase 200 megawatts (MW) slated for the first half of 2027.</p>
+
+        <p>Indonesia has nearly 600 megawatts of installed data-centre capacity, projected to exceed 2 gigawatts by 2029.</p>
+
+        <p>Most facilities are concentrated in Greater Jakarta, while the Riau Islands, particularly Batam and Bintan, are emerging as new hubs under the Singapore-Johor-Riau (SIJORI) growth strategy.</p>
+
+        <p>Investment in Indonesia’s data-centre and AI infrastructure is estimated at US$14-US$15 billion, including projects already under way and those being targeted.</p>
 
         <!-- Indonesia Inline Chart (Bar Track = 100% of National Share) -->
         <figure class="chart-figure">
@@ -2404,7 +3224,7 @@
           const rect = banner.getBoundingClientRect();
           if (rect.bottom > 0 && rect.top < vh) {
             const centerOffset = (rect.top + rect.height / 2) - vh / 2;
-            const translateY = centerOffset * -0.14;
+            const translateY = centerOffset * -0.24;
             bg.style.transform = `translate3d(0, ${translateY}px, 0)`;
           }
         }
