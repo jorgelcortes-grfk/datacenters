@@ -146,15 +146,15 @@
     }
 
     /* ==========================================================================
-       TOP HERO HEADER (HEADLINE IN LIBRE CASLON TEXT, INTRO & BYLINE)
+       HERO HEADER (HEADLINE, INTRO PARAGRAPH & BYLINE — AFTER MAP JOURNEY)
        ========================================================================== */
     .hero-header {
       position: relative;
       z-index: 15;
       background-color: var(--bg-dark);
       max-width: 900px;
-      margin: 0 auto;
-      padding: 64px 24px 56px;
+      margin: 0 auto 56px;
+      padding: 0 24px;
       text-align: center;
     }
 
@@ -195,11 +195,13 @@
       align-items: center;
       gap: 6px;
       padding-top: 24px;
+      padding-bottom: 24px;
       border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
       font-family: var(--font-sans);
       font-size: 0.72rem;
       font-weight: 500;
-      letter-spacing: 0.14em;
+      letter-spacing: normal;
       text-transform: uppercase;
       color: var(--text-muted);
       line-height: 1.6;
@@ -225,7 +227,7 @@
     .byline-block .byline-date {
       margin-top: 4px;
       font-size: 0.68rem;
-      letter-spacing: 0.16em;
+      letter-spacing: normal;
       color: #64748B;
     }
 
@@ -236,7 +238,6 @@
       position: relative;
       width: 100%;
       background-color: var(--bg-dark);
-      border-top: 1px solid var(--border-subtle);
     }
 
     #map-sticky-stage {
@@ -246,7 +247,7 @@
       height: calc(100vh - 60px);
       overflow: hidden;
       z-index: 1;
-      background: radial-gradient(circle at 50% 45%, #131E36 0%, #0B111E 78%);
+      background: radial-gradient(circle at 50% 55%, #131E36 0%, #0B111E 78%);
       transition: opacity 0.25s linear;
     }
 
@@ -343,86 +344,160 @@
       stroke-linejoin: round;
     }
 
-    /* Top HUD & Legend — Straight Corners */
-    #map-hud {
+    /* ==========================================================================
+       TOP SERVER ROOM BACKDROP & OVERLAYING INTRO HEADER + SCROLL CUE
+       ========================================================================== */
+    #map-top-backdrop {
       position: absolute;
-      top: 20px;
-      left: 24px;
-      z-index: 10;
-      background: rgba(11, 17, 30, 0.85);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border-subtle);
-      border-radius: 0;
-      padding: 12px 16px;
-      max-width: 320px;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 46vh;
+      min-height: 330px;
+      max-height: 470px;
+      z-index: 8;
+      pointer-events: none;
+      overflow: hidden;
+      transition: opacity 0.35s ease;
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 42%, rgba(0, 0, 0, 0) 100%);
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 42%, rgba(0, 0, 0, 0) 100%);
+    }
+
+    #map-top-backdrop .backdrop-img {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(ellipse 85% 95% at 50% 25%, rgba(11, 17, 30, 0.25) 0%, rgba(11, 17, 30, 0.85) 85%, #0B111E 100%),
+        linear-gradient(to bottom, rgba(11, 17, 30, 0.58) 0%, rgba(11, 17, 30, 0.42) 48%, rgba(11, 17, 30, 0.92) 88%, #0B111E 100%),
+        url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=2000&q=80');
+      background-size: cover;
+      background-position: center 38%;
+      filter: contrast(1.06) saturate(0.92);
+    }
+
+    #map-top-backdrop .backdrop-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, #0B111E 0%, transparent 16%, transparent 84%, #0B111E 100%),
+        linear-gradient(to bottom, rgba(11, 17, 30, 0.35) 0%, transparent 30%, #0B111E 100%);
+    }
+
+    /* Top-Centered Frameless Headline & Scroll Call to Action (Over Server Room Backdrop) */
+    #map-intro-overlay {
+      position: absolute;
+      top: 34px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 12;
+      width: min(640px, 88vw);
+      background: transparent;
+      border: none;
+      padding: 8px 16px;
+      text-align: center;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .map-subheadline {
+      font-family: var(--font-serif);
+      font-size: clamp(1.12rem, 1.7vw, 1.44rem);
+      font-weight: 700;
+      line-height: 1.36;
+      color: var(--text-bright);
+      text-shadow: 0 2px 18px rgba(11, 17, 30, 0.98), 0 1px 4px rgba(11, 17, 30, 1);
+      margin-bottom: 10px;
+    }
+
+    .map-scroll-cta {
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--cyan);
+      text-shadow: 0 2px 14px rgba(11, 17, 30, 0.98), 0 1px 4px rgba(11, 17, 30, 1);
+      letter-spacing: 0.01em;
+      margin-bottom: 14px;
+    }
+
+    /* Animated Scroll-Down Mouse & Double Chevron Indicator */
+    .scroll-indicator {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      margin-top: 2px;
+      filter: drop-shadow(0 2px 8px rgba(11, 17, 30, 0.95));
       pointer-events: none;
     }
 
-    .hud-kicker {
-      font-family: var(--font-sans);
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      margin-bottom: 4px;
+    .scroll-mouse {
+      width: 20px;
+      height: 32px;
+      border: 1.5px solid rgba(249, 250, 251, 0.84);
+      border-radius: 10px;
+      position: relative;
+      display: flex;
+      justify-content: center;
     }
 
-    #hud-region-title {
-      font-family: var(--font-sans);
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--text-bright);
-      line-height: 1.25;
+    .scroll-wheel {
+      width: 3px;
+      height: 6px;
+      background-color: var(--cyan);
+      border-radius: 2px;
+      margin-top: 6px;
+      animation: mouseWheelScroll 1.8s infinite ease-in-out;
     }
 
-    #hud-stat-line {
-      font-family: var(--font-sans);
-      font-variant-numeric: tabular-nums;
-      font-size: 0.78rem;
-      color: var(--amber);
-      margin-top: 4px;
-    }
-
-    #map-legend {
-      position: absolute;
-      top: 20px;
-      right: 24px;
-      z-index: 10;
-      background: rgba(11, 17, 30, 0.85);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border-subtle);
-      border-radius: 0;
-      padding: 10px 14px;
+    .scroll-chevrons {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      font-family: var(--font-sans);
-      font-size: 0.74rem;
-      color: var(--text-main);
-      pointer-events: none;
-    }
-
-    .legend-item {
-      display: flex;
       align-items: center;
-      gap: 8px;
+      margin-top: 1px;
     }
 
-    .legend-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      flex-shrink: 0;
+    .scroll-chevrons svg {
+      width: 14px;
+      height: 8px;
+      stroke: var(--cyan);
+      stroke-width: 1.8;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      animation: chevronFade 1.8s infinite ease-in-out;
     }
 
-    .legend-swatch {
-      width: 12px;
-      height: 10px;
-      border-radius: 0;
-      flex-shrink: 0;
+    .scroll-chevrons svg:nth-child(2) {
+      margin-top: -3px;
+      animation-delay: 0.25s;
+    }
+
+    @keyframes mouseWheelScroll {
+      0% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      70% {
+        opacity: 0.2;
+        transform: translateY(10px);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+    }
+
+    @keyframes chevronFade {
+      0%, 100% {
+        opacity: 0.25;
+        transform: translateY(0);
+      }
+      50% {
+        opacity: 1;
+        transform: translateY(3px);
+      }
     }
 
     /* Interactive Tooltip — Straight Corners */
@@ -462,33 +537,6 @@
       font-weight: 600;
     }
 
-    /* Scroll Prompt */
-    #scroll-cue {
-      position: absolute;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 10;
-      font-family: var(--font-sans);
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      background: rgba(11, 17, 30, 0.78);
-      padding: 6px 14px;
-      border-radius: 0;
-      border: 1px solid var(--border-subtle);
-      animation: pulseCue 2.2s infinite;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-    }
-
-    @keyframes pulseCue {
-      0%, 100% { transform: translate(-50%, 0); }
-      50% { transform: translate(-50%, 4px); }
-    }
-
     /* ==========================================================================
        MAP-FIRST SCROLLYTELLING STEPS (CENTERED CARDS — STRAIGHT CORNERS)
        ========================================================================== */
@@ -500,12 +548,12 @@
     }
 
     .scrolly-step {
-      min-height: 142vh;
+      min-height: 158vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      padding: 82vh 16px 14vh;
+      padding: 102vh 16px 16vh;
     }
 
     .story-card {
@@ -516,18 +564,9 @@
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border-subtle);
-      border-top: 3px solid var(--cyan);
       border-radius: 0;
       padding: 26px 30px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
-    }
-
-    .story-card.asean-card {
-      border-top-color: var(--amber);
-    }
-
-    .story-card.alert-card {
-      border-top-color: var(--crimson);
     }
 
     .card-step-tag {
@@ -602,7 +641,7 @@
     }
 
     /* ==========================================================================
-       EDITORIAL STORY SECTION (STARTS AFTER THE MAP JOURNEY)
+       EDITORIAL STORY SECTION (HEADLINE, INTRO & BYLINES AFTER MAP JOURNEY)
        ========================================================================== */
     #editorial-main {
       position: relative;
@@ -1213,12 +1252,13 @@
       }
 
       .hero-header {
-        padding: 44px 18px 36px;
+        padding: 0 18px;
+        margin-bottom: 40px;
       }
 
       .byline-block {
         font-size: 0.66rem;
-        letter-spacing: 0.12em;
+        letter-spacing: normal;
       }
 
       .byline-block .byline-sep {
@@ -1239,35 +1279,35 @@
         margin-top: calc(-100vh + 54px);
       }
 
-      #map-hud {
-        top: 12px;
-        left: 12px;
-        right: 12px;
-        max-width: none;
-        padding: 10px 12px;
+      #map-top-backdrop {
+        height: 44vh;
+        min-height: 290px;
       }
 
-      #hud-region-title {
-        font-size: 0.92rem;
+      #map-intro-overlay {
+        top: 22px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 92vw;
+        padding: 6px 10px;
+        text-align: center;
       }
 
-      #hud-stat-line {
-        font-size: 0.72rem;
+      .map-subheadline {
+        font-size: 1rem;
+        line-height: 1.34;
+        margin-bottom: 8px;
       }
 
-      #map-legend {
-        top: auto;
-        bottom: 52px;
-        left: 12px;
-        right: auto;
-        padding: 8px 10px;
-        font-size: 0.72rem;
-        gap: 4px;
+      .map-scroll-cta {
+        font-size: 0.82rem;
+        line-height: 1.4;
+        margin-bottom: 10px;
       }
 
       .scrolly-step {
-        min-height: 148vh;
-        padding: 84vh 12px 14vh;
+        min-height: 162vh;
+        padding: 102vh 12px 16vh;
       }
 
       .story-card {
@@ -1357,20 +1397,29 @@
       }
 
       .dual-chart-title {
-        font-size: 1.14rem;
+        font-size: 1.16rem;
       }
 
       .stacked-legend {
-        font-size: 0.94rem;
+        font-size: 0.96rem;
         gap: 10px 16px;
       }
 
+      /* Larger Mobile SVG Text for Charts 1-4 (especially Charts 3 & 4) */
       .vbar-svg .svg-axis-label {
-        font-size: 14px;
+        font-size: 15px;
       }
 
       .vbar-svg .svg-cat-label {
-        font-size: 14.5px;
+        font-size: 15.5px;
+      }
+
+      .vbar-svg.pipeline-svg .svg-axis-label {
+        font-size: 18px;
+      }
+
+      .vbar-svg.pipeline-svg .svg-cat-label {
+        font-size: 18.5px;
       }
 
       .parallax-banner {
@@ -1418,53 +1467,33 @@
   <div id="copy-toast" class="copy-toast" role="status" aria-live="polite">Link copied to clipboard</div>
 
   <!-- ========================================================================
-       PART 1: HEADLINE, INTRODUCTION PARAGRAPH & BYLINE (ABOVE MAP NAVIGATION)
-       ======================================================================== -->
-  <header class="hero-header">
-    <h1 class="hero-title">How will the chips fall on South-east Asia AI ambition</h1>
-    <p class="hero-subtitle">
-      Standfirst: Washington’s chip-licensing regime tests South-east Asia’s multi-billion-dollar data centre expansion, and its reliance on imported silicon.
-    </p>
-    <div class="byline-block">
-      <div class="byline-lead">BY ASIA TECH &amp; INFRASTRUCTURE DESK</div>
-      <div class="byline-meta">
-        <span>CARTOGRAPHY &amp; DATA VISUALISATION BY VISUAL JOURNALISM LAB</span>
-        <span class="byline-sep">|</span>
-        <span>SOURCE: DATACENTERMAP.COM</span>
-      </div>
-      <div class="byline-date">PUBLISHED NOVEMBER 2026</div>
-    </div>
-  </header>
-
-  <!-- ========================================================================
-       PART 2: STICKY FULL-VIEWPORT GEOPOLITICAL MAP & 6 SCROLLYTELLING BOXES
+       PART 1: STICKY FULL-VIEWPORT GEOPOLITICAL MAP & 6 SCROLLYTELLING BOXES
        ======================================================================== -->
   <section id="scrolly-section">
     <div id="map-sticky-stage">
-      <!-- Top-Left Context HUD -->
-      <div id="map-hud">
-        <div class="hud-kicker" id="hud-step-kicker">STEP 01 / 06 — GLOBAL BASELINE</div>
-        <div id="hud-region-title">Global Data Center Distribution</div>
-        <div id="hud-stat-line">13,346 Facilities Tracked · DataCenterMap.com</div>
+      <!-- Top Server Room Backdrop Blending Into the Map -->
+      <div id="map-top-backdrop" aria-hidden="true">
+        <div class="backdrop-img"></div>
+        <div class="backdrop-vignette"></div>
       </div>
 
-      <!-- Dynamic Legend -->
-      <div id="map-legend">
-        <div class="legend-item">
-          <span class="legend-dot" style="background: rgba(0, 210, 255, 0.35); border: 1.5px solid #00D2FF;"></span>
-          <span>Continental Region Total</span>
-        </div>
-        <div class="legend-item">
-          <span class="legend-swatch" style="background: rgba(245, 158, 11, 0.32); border: 1px solid #F59E0B;"></span>
-          <span>ASEAN Focus Zone (487 DCs)</span>
+      <!-- Top-Centered Frameless Second-Level Headline, CTA & Animated Scroll Icon -->
+      <div id="map-intro-overlay">
+        <h2 class="map-subheadline">Globally, there are 13,356 data centers over the world. Explore the regional distribution and South-East Asia region in detail.</h2>
+        <p class="map-scroll-cta">Scroll down to see the distribution of data centers globally and in Southeast Asia.</p>
+        <div class="scroll-indicator" aria-hidden="true">
+          <div class="scroll-mouse">
+            <div class="scroll-wheel"></div>
+          </div>
+          <div class="scroll-chevrons">
+            <svg viewBox="0 0 16 10"><polyline points="2,2 8,8 14,2" /></svg>
+            <svg viewBox="0 0 16 10"><polyline points="2,2 8,8 14,2" /></svg>
+          </div>
         </div>
       </div>
 
       <!-- D3 Interactive Map Canvas -->
       <svg id="world-svg" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice"></svg>
-
-      <!-- Scroll Cue -->
-      <div id="scroll-cue">Scroll to navigate geopolitical map ↓</div>
     </div>
 
     <!-- Interactive Hover Tooltip -->
@@ -1657,9 +1686,26 @@
   </section>
 
   <!-- ========================================================================
-       PART 3: THE STORY (STARTS AFTER THE MAP JOURNEY)
+       PART 2: HEADLINE, INTRODUCTION PARAGRAPH, BYLINES & STORY (AFTER MAP)
        ======================================================================== -->
   <main id="editorial-main">
+    <!-- Main Headline, Introduction Paragraph & Bylines (Below the Map Journey) -->
+    <header class="hero-header">
+      <h1 class="hero-title">How will the chips fall on South-east Asia AI ambition</h1>
+      <p class="hero-subtitle">
+        Washington’s chip-licensing regime tests South-east Asia’s multi-billion-dollar data centre expansion, and its reliance on imported silicon.
+      </p>
+      <div class="byline-block">
+        <div class="byline-lead">BY ASIA TECH &amp; INFRASTRUCTURE DESK</div>
+        <div class="byline-meta">
+          <span>CARTOGRAPHY &amp; DATA VISUALISATION BY VISUAL JOURNALISM LAB</span>
+          <span class="byline-sep">|</span>
+          <span>SOURCE: DATACENTERMAP.COM</span>
+        </div>
+        <div class="byline-date">PUBLISHED NOVEMBER 2026</div>
+      </div>
+    </header>
+
     <!-- Central Reading Column: Story Opening -->
     <section class="reading-column">
       <p class="dropcap">
@@ -1950,49 +1996,49 @@
               </span>
             </div>
 
-            <!-- X-axis scale 0 to 10 GW across full column width: plot x = 96 to 580 (width = 484px -> 48.4px per 1 GW) -->
-            <svg class="vbar-svg" viewBox="0 0 600 228" role="img" aria-label="Chart 3: ASEAN Data Center Pipeline in GW across Malaysia, Indonesia, Thailand, and Singapore">
+            <!-- X-axis scale 0 to 10 GW across full column width: plot x = 114 to 580 (width = 466px -> 46.6px per 1 GW) -->
+            <svg class="vbar-svg pipeline-svg" viewBox="0 0 600 242" role="img" aria-label="Chart 3: ASEAN Data Center Pipeline in GW across Malaysia, Indonesia, Thailand, and Singapore">
               <!-- Vertical Gridlines & X-Axis Labels (0, 5, 10) -->
-              <g class="svg-axis-label" font-family="Public Sans, sans-serif" font-size="13.5" fill="#9CA3AF" text-anchor="middle">
-                <line x1="96" y1="8" x2="96" y2="192" stroke="rgba(255,255,255,0.24)" />
-                <text x="96" y="214">0</text>
+              <g class="svg-axis-label" font-family="Public Sans, sans-serif" font-size="14.5" fill="#9CA3AF" text-anchor="middle">
+                <line x1="114" y1="8" x2="114" y2="202" stroke="rgba(255,255,255,0.24)" />
+                <text x="114" y="226">0</text>
 
-                <line x1="338" y1="8" x2="338" y2="192" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
-                <text x="338" y="214">5</text>
+                <line x1="347" y1="8" x2="347" y2="202" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                <text x="347" y="226">5</text>
 
-                <line x1="580" y1="8" x2="580" y2="192" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
-                <text x="580" y="214">10</text>
+                <line x1="580" y1="8" x2="580" y2="202" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                <text x="580" y="226">10</text>
               </g>
 
               <!-- Row 1: Malaysia (~1.35 Live + ~1.00 Under Construction + ~7.15 Committed = ~9.50 GW) -->
               <g>
-                <text class="svg-cat-label" x="86" y="34" font-family="Public Sans, sans-serif" font-size="14" font-weight="600" fill="#E5E7EB" text-anchor="end">Malaysia</text>
-                <rect x="96" y="18" width="65.3" height="22" fill="#00D2FF" stroke="none" />
-                <rect x="161.3" y="18" width="48.4" height="22" fill="rgba(0, 210, 255, 0.52)" stroke="none" />
-                <rect x="209.7" y="18" width="346.1" height="22" fill="rgba(0, 210, 255, 0.22)" stroke="none" />
+                <text class="svg-cat-label" x="102" y="36" font-family="Public Sans, sans-serif" font-size="15" font-weight="600" fill="#E5E7EB" text-anchor="end">Malaysia</text>
+                <rect x="114" y="18" width="62.9" height="24" fill="#00D2FF" stroke="none" />
+                <rect x="176.9" y="18" width="46.6" height="24" fill="rgba(0, 210, 255, 0.52)" stroke="none" />
+                <rect x="223.5" y="18" width="333.2" height="24" fill="rgba(0, 210, 255, 0.22)" stroke="none" />
               </g>
 
               <!-- Row 2: Indonesia (~0.52 Live + ~0.60 Under Construction + ~3.68 Committed = ~4.80 GW) -->
               <g>
-                <text class="svg-cat-label" x="86" y="80" font-family="Public Sans, sans-serif" font-size="14" font-weight="600" fill="#E5E7EB" text-anchor="end">Indonesia</text>
-                <rect x="96" y="64" width="25.2" height="22" fill="#00D2FF" stroke="none" />
-                <rect x="121.2" y="64" width="29.0" height="22" fill="rgba(0, 210, 255, 0.52)" stroke="none" />
-                <rect x="150.2" y="64" width="178.1" height="22" fill="rgba(0, 210, 255, 0.22)" stroke="none" />
+                <text class="svg-cat-label" x="102" y="84" font-family="Public Sans, sans-serif" font-size="15" font-weight="600" fill="#E5E7EB" text-anchor="end">Indonesia</text>
+                <rect x="114" y="66" width="24.2" height="24" fill="#00D2FF" stroke="none" />
+                <rect x="138.2" y="66" width="28.0" height="24" fill="rgba(0, 210, 255, 0.52)" stroke="none" />
+                <rect x="166.2" y="66" width="171.5" height="24" fill="rgba(0, 210, 255, 0.22)" stroke="none" />
               </g>
 
               <!-- Row 3: Thailand (~0.22 Live + ~1.03 Under Construction + ~1.80 Committed = ~3.05 GW) -->
               <g>
-                <text class="svg-cat-label" x="86" y="126" font-family="Public Sans, sans-serif" font-size="14" font-weight="600" fill="#E5E7EB" text-anchor="end">Thailand</text>
-                <rect x="96" y="110" width="10.6" height="22" fill="#00D2FF" stroke="none" />
-                <rect x="106.6" y="110" width="49.9" height="22" fill="rgba(0, 210, 255, 0.52)" stroke="none" />
-                <rect x="156.5" y="110" width="87.1" height="22" fill="rgba(0, 210, 255, 0.22)" stroke="none" />
+                <text class="svg-cat-label" x="102" y="132" font-family="Public Sans, sans-serif" font-size="15" font-weight="600" fill="#E5E7EB" text-anchor="end">Thailand</text>
+                <rect x="114" y="114" width="10.3" height="24" fill="#00D2FF" stroke="none" />
+                <rect x="124.3" y="114" width="48.0" height="24" fill="rgba(0, 210, 255, 0.52)" stroke="none" />
+                <rect x="172.3" y="114" width="83.9" height="24" fill="rgba(0, 210, 255, 0.22)" stroke="none" />
               </g>
 
               <!-- Row 4: Singapore (~1.15 Live + ~0.35 Committed = ~1.50 GW) -->
               <g>
-                <text class="svg-cat-label" x="86" y="172" font-family="Public Sans, sans-serif" font-size="14" font-weight="600" fill="#E5E7EB" text-anchor="end">Singapore</text>
-                <rect x="96" y="156" width="55.7" height="22" fill="#00D2FF" stroke="none" />
-                <rect x="151.7" y="156" width="16.9" height="22" fill="rgba(0, 210, 255, 0.22)" stroke="none" />
+                <text class="svg-cat-label" x="102" y="180" font-family="Public Sans, sans-serif" font-size="15" font-weight="600" fill="#E5E7EB" text-anchor="end">Singapore</text>
+                <rect x="114" y="162" width="53.6" height="24" fill="#00D2FF" stroke="none" />
+                <rect x="167.6" y="162" width="16.3" height="24" fill="rgba(0, 210, 255, 0.22)" stroke="none" />
               </g>
             </svg>
           </div>
@@ -2017,56 +2063,56 @@
               </span>
             </div>
 
-            <!-- X-axis scale 0 to 60% across full column width: plot x = 96 to 580 (width = 484px -> 8.0667px per 1%) -->
-            <svg class="vbar-svg" viewBox="0 0 600 228" role="img" aria-label="Chart 4: ASEAN Base Case of Estimated Exposure to Chinese Tenants or Ownership across Malaysia, Thailand, Indonesia, Singapore, and ASEAN-4">
+            <!-- X-axis scale 0 to 60% across full column width: plot x = 114 to 580 (width = 466px -> 7.7667px per 1%) -->
+            <svg class="vbar-svg pipeline-svg" viewBox="0 0 600 246" role="img" aria-label="Chart 4: ASEAN Base Case of Estimated Exposure to Chinese Tenants or Ownership across Malaysia, Thailand, Indonesia, Singapore, and ASEAN-4">
               <!-- Vertical Gridlines & X-Axis Labels (0, 20, 40, 60) -->
-              <g class="svg-axis-label" font-family="Public Sans, sans-serif" font-size="13.5" fill="#9CA3AF" text-anchor="middle">
-                <line x1="96" y1="8" x2="96" y2="192" stroke="rgba(255,255,255,0.24)" />
-                <text x="96" y="214">0</text>
+              <g class="svg-axis-label" font-family="Public Sans, sans-serif" font-size="14.5" fill="#9CA3AF" text-anchor="middle">
+                <line x1="114" y1="8" x2="114" y2="206" stroke="rgba(255,255,255,0.24)" />
+                <text x="114" y="230">0</text>
 
-                <line x1="257.3" y1="8" x2="257.3" y2="192" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
-                <text x="257.3" y="214">20</text>
+                <line x1="269.3" y1="8" x2="269.3" y2="206" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                <text x="269.3" y="230">20</text>
 
-                <line x1="418.7" y1="8" x2="418.7" y2="192" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
-                <text x="418.7" y="214">40</text>
+                <line x1="424.7" y1="8" x2="424.7" y2="206" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                <text x="424.7" y="230">40</text>
 
-                <line x1="580" y1="8" x2="580" y2="192" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
-                <text x="580" y="214">60</text>
+                <line x1="580" y1="8" x2="580" y2="206" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+                <text x="580" y="230">60</text>
               </g>
 
               <!-- Row 1: Malaysia (Live ~48%, Pipeline ~25.5%) -->
               <g>
-                <text class="svg-cat-label" x="86" y="30" font-family="Public Sans, sans-serif" font-size="14" font-weight="600" fill="#E5E7EB" text-anchor="end">Malaysia</text>
-                <rect x="96" y="14" width="387.2" height="10" fill="#F59E0B" stroke="none" />
-                <rect x="96" y="25" width="205.7" height="10" fill="rgba(245, 158, 11, 0.36)" stroke="none" />
+                <text class="svg-cat-label" x="102" y="33" font-family="Public Sans, sans-serif" font-size="15" font-weight="600" fill="#E5E7EB" text-anchor="end">Malaysia</text>
+                <rect x="114" y="14" width="372.8" height="11" fill="#F59E0B" stroke="none" />
+                <rect x="114" y="26" width="198.1" height="11" fill="rgba(245, 158, 11, 0.36)" stroke="none" />
               </g>
 
               <!-- Row 2: Thailand (Live ~46.5%, Pipeline ~37.5%) -->
               <g>
-                <text class="svg-cat-label" x="86" y="67" font-family="Public Sans, sans-serif" font-size="14" font-weight="600" fill="#E5E7EB" text-anchor="end">Thailand</text>
-                <rect x="96" y="51" width="375.1" height="10" fill="#F59E0B" stroke="none" />
-                <rect x="96" y="62" width="302.5" height="10" fill="rgba(245, 158, 11, 0.36)" stroke="none" />
+                <text class="svg-cat-label" x="102" y="72" font-family="Public Sans, sans-serif" font-size="15" font-weight="600" fill="#E5E7EB" text-anchor="end">Thailand</text>
+                <rect x="114" y="53" width="361.2" height="11" fill="#F59E0B" stroke="none" />
+                <rect x="114" y="65" width="291.3" height="11" fill="rgba(245, 158, 11, 0.36)" stroke="none" />
               </g>
 
               <!-- Row 3: Indonesia (Live ~23.5%, Pipeline ~2%) -->
               <g>
-                <text class="svg-cat-label" x="86" y="104" font-family="Public Sans, sans-serif" font-size="14" font-weight="600" fill="#E5E7EB" text-anchor="end">Indonesia</text>
-                <rect x="96" y="88" width="189.6" height="10" fill="#F59E0B" stroke="none" />
-                <rect x="96" y="99" width="16.1" height="10" fill="rgba(245, 158, 11, 0.36)" stroke="none" />
+                <text class="svg-cat-label" x="102" y="111" font-family="Public Sans, sans-serif" font-size="15" font-weight="600" fill="#E5E7EB" text-anchor="end">Indonesia</text>
+                <rect x="114" y="92" width="182.5" height="11" fill="#F59E0B" stroke="none" />
+                <rect x="114" y="104" width="15.5" height="11" fill="rgba(245, 158, 11, 0.36)" stroke="none" />
               </g>
 
               <!-- Row 4: Singapore (Live ~15%, Pipeline ~0.5%) -->
               <g>
-                <text class="svg-cat-label" x="86" y="141" font-family="Public Sans, sans-serif" font-size="14" font-weight="600" fill="#E5E7EB" text-anchor="end">Singapore</text>
-                <rect x="96" y="125" width="121.0" height="10" fill="#F59E0B" stroke="none" />
-                <rect x="96" y="136" width="4.8" height="10" fill="rgba(245, 158, 11, 0.36)" stroke="none" />
+                <text class="svg-cat-label" x="102" y="150" font-family="Public Sans, sans-serif" font-size="15" font-weight="600" fill="#E5E7EB" text-anchor="end">Singapore</text>
+                <rect x="114" y="131" width="116.5" height="11" fill="#F59E0B" stroke="none" />
+                <rect x="114" y="143" width="4.6" height="11" fill="rgba(245, 158, 11, 0.36)" stroke="none" />
               </g>
 
               <!-- Row 5: ASEAN-4 (Live ~32%, Pipeline ~20.5%) -->
               <g>
-                <text class="svg-cat-label" x="86" y="178" font-family="Public Sans, sans-serif" font-size="14" font-weight="600" fill="#E5E7EB" text-anchor="end">ASEAN-4</text>
-                <rect x="96" y="162" width="258.1" height="10" fill="#F59E0B" stroke="none" />
-                <rect x="96" y="173" width="165.4" height="10" fill="rgba(245, 158, 11, 0.36)" stroke="none" />
+                <text class="svg-cat-label" x="102" y="189" font-family="Public Sans, sans-serif" font-size="15" font-weight="600" fill="#E5E7EB" text-anchor="end">ASEAN-4</text>
+                <rect x="114" y="170" width="248.5" height="11" fill="#F59E0B" stroke="none" />
+                <rect x="114" y="182" width="159.2" height="11" fill="rgba(245, 158, 11, 0.36)" stroke="none" />
               </g>
             </svg>
           </div>
@@ -2573,10 +2619,10 @@
       const perimeterLayer = svg.append("g").attr("id", "perimeter-layer");
       const bubbleLayer = svg.append("g").attr("id", "bubble-layer");
 
-      const BASE_WORLD_SCALE = 265;
+      const BASE_WORLD_SCALE = 250;
       const baseProjection = d3.geoNaturalEarth1()
         .scale(BASE_WORLD_SCALE)
-        .translate([SVG_W / 2, SVG_H / 2 + 20]);
+        .translate([SVG_W / 2, SVG_H / 2 + 125]);
 
       const geoPath = d3.geoPath().projection(baseProjection);
 
@@ -2783,11 +2829,8 @@
 
       const STEP_DATA = [
         {
-          kicker: "STEP 01 / 06 — GLOBAL BASELINE",
-          title: "Global Data Center Distribution",
-          stat: "13,346 Facilities Tracked · Continental & Regional Totals",
           center: [18, 18],
-          baseScale: 265,
+          baseScale: 250,
           rRange: [12, 46],
           showAseanPerimeter: false,
           bubbles: [
@@ -2801,9 +2844,6 @@
           ]
         },
         {
-          kicker: "STEP 02 / 06 — ASEAN REGIONAL CORRIDOR",
-          title: "Southeast Asia & U.S. Chip Perimeter",
-          stat: "487 Core Facilities · Top 5 ASEAN Markets",
           center: [108.5, 4.5],
           baseScale: 1320,
           rRange: [14, 42],
@@ -2818,9 +2858,6 @@
           ]
         },
         {
-          kicker: "STEP 03 / 06 — MALAYSIA",
-          title: "Malaysia: Regional & City Breakdown",
-          stat: "136 Data Centers · Led by Kuala Lumpur & Johor Bahru",
           center: [107.2, 3.8],
           baseScale: 2450,
           rRange: [13, 40],
@@ -2834,9 +2871,6 @@
           ]
         },
         {
-          kicker: "STEP 04 / 06 — SINGAPORE",
-          title: "Singapore: High-Density Industrial Zones",
-          stat: "65 Data Centers · Subsea Cable & Cloud Core",
           center: [103.82, 1.35],
           baseScale: 19500,
           rRange: [16, 36],
@@ -2849,9 +2883,6 @@
           ]
         },
         {
-          kicker: "STEP 05 / 06 — INDONESIA",
-          title: "Indonesia: Java Core & Batam Corridor",
-          stat: "216 Data Centers · Largest ASEAN Facility Count",
           center: [107.8, -3.5],
           baseScale: 2450,
           rRange: [13, 42],
@@ -2865,9 +2896,6 @@
           ]
         },
         {
-          kicker: "STEP 06 / 06 — THAILAND",
-          title: "Thailand: Bangkok & Eastern Economic Corridor",
-          stat: "71 Data Centers · Emerging Industrial Cloud Hub",
           center: [101.2, 13.8],
           baseScale: 3200,
           rRange: [14, 42],
@@ -2891,8 +2919,8 @@
 
       function getResponsiveTranslate() {
         return isMobileViewport()
-          ? [SVG_W / 2, SVG_H / 2 - 42]
-          : [SVG_W / 2, SVG_H / 2 + 12];
+          ? [SVG_W / 2, SVG_H / 2 + 86]
+          : [SVG_W / 2, SVG_H / 2 + 125];
       }
 
       function projectPoint(lonLat, center, targetScale, targetTranslate) {
@@ -2986,37 +3014,10 @@
         return { fill: "rgba(0, 210, 255, 0.22)", stroke: "#00D2FF", text: "#7DD3FC" };
       }
 
-      function updateLegendForStep(stepIdx) {
-        const legend = document.getElementById("map-legend");
-        if (stepIdx === 0) {
-          legend.innerHTML = `
-            <div class="legend-item"><span class="legend-dot" style="background: rgba(0,210,255,0.3); border: 1.5px solid #00D2FF;"></span><span>Continental Region Total</span></div>
-            <div class="legend-item"><span class="legend-swatch" style="background: rgba(245,158,11,0.32); border: 1px solid #F59E0B;"></span><span>ASEAN Focus Zone (Orange)</span></div>
-          `;
-        } else if (stepIdx === 1) {
-          legend.innerHTML = `
-            <div class="legend-item"><span class="legend-dot" style="background: rgba(245,158,11,0.4); border: 1.5px solid #F59E0B;"></span><span>U.S. Chip License Target</span></div>
-            <div class="legend-item"><span class="legend-dot" style="background: rgba(239,68,68,0.4); border: 1.5px solid #EF4444;"></span><span>Primary Compliance Gate</span></div>
-            <div class="legend-item"><span class="legend-swatch" style="border: 1.5px dashed #EF4444;"></span><span>Export Control Perimeter</span></div>
-          `;
-        } else {
-          legend.innerHTML = `
-            <div class="legend-item"><span class="legend-dot" style="background: rgba(245,158,11,0.4); border: 1.5px solid #F59E0B;"></span><span>Primary National Hub</span></div>
-            <div class="legend-item"><span class="legend-dot" style="background: rgba(239,68,68,0.4); border: 1.5px solid #EF4444;"></span><span>AI Hyperscale Growth Cluster</span></div>
-            <div class="legend-item"><span class="legend-dot" style="background: rgba(0,210,255,0.3); border: 1.5px solid #00D2FF;"></span><span>Regional / Edge Node</span></div>
-          `;
-        }
-      }
-
       function updateMapStep(stepIdx, immediate = false) {
         if (stepIdx === currentStepIndex && !immediate) return;
         currentStepIndex = stepIdx;
         const cfg = STEP_DATA[stepIdx];
-
-        document.getElementById("hud-step-kicker").textContent = cfg.kicker;
-        document.getElementById("hud-region-title").textContent = cfg.title;
-        document.getElementById("hud-stat-line").textContent = cfg.stat;
-        updateLegendForStep(stepIdx);
 
         const targetScale = getResponsiveScale(cfg.baseScale);
         const targetTranslate = getResponsiveTranslate();
@@ -3198,7 +3199,8 @@
       const scrollySection = document.getElementById("scrolly-section");
       const steps = Array.from(document.querySelectorAll(".scrolly-step"));
       const stickyStage = document.getElementById("map-sticky-stage");
-      const scrollCue = document.getElementById("scroll-cue");
+      const mapTopBackdrop = document.getElementById("map-top-backdrop");
+      const mapIntroOverlay = document.getElementById("map-intro-overlay");
       const editorialMain = document.getElementById("editorial-main");
       const parallaxBanners = Array.from(document.querySelectorAll(".parallax-banner"));
 
@@ -3215,10 +3217,13 @@
         updateMapStep(activeIdx, false);
 
         const mapTopOffset = -scrollySection.getBoundingClientRect().top;
-        if (mapTopOffset > 120) {
-          scrollCue.style.opacity = "0";
+        if (mapTopOffset > 140) {
+          mapIntroOverlay.style.opacity = "0";
+          mapTopBackdrop.style.opacity = "0";
         } else {
-          scrollCue.style.opacity = "0.85";
+          const fadeRatio = Math.max(0, 1 - mapTopOffset / 140);
+          mapIntroOverlay.style.opacity = String(fadeRatio);
+          mapTopBackdrop.style.opacity = String(fadeRatio);
         }
 
         const edRect = editorialMain.getBoundingClientRect();
