@@ -146,6 +146,78 @@
     }
 
     /* ==========================================================================
+       PINNED COUNTRY CHAPTER NAVIGATION BAR (APPEARS AT MALAYSIA SECTION)
+       ========================================================================== */
+    .country-subnav {
+      position: fixed;
+      top: 60px;
+      left: 0;
+      width: 100%;
+      height: 44px;
+      z-index: 38;
+      background: rgba(11, 17, 30, 0.95);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-100%);
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+    }
+
+    .country-subnav.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .country-subnav-inner {
+      max-width: 900px;
+      width: 100%;
+      height: 100%;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .country-subnav-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .country-nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      height: 100%;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .country-nav-link:hover {
+      color: var(--text-bright);
+    }
+
+    .country-nav-link.active {
+      color: var(--amber);
+      border-bottom-color: var(--amber);
+    }
+
+    /* ==========================================================================
        HERO HEADER (HEADLINE, INTRO PARAGRAPH & BYLINE — AFTER MAP JOURNEY)
        ========================================================================== */
     .hero-header {
@@ -579,8 +651,6 @@
       pointer-events: none;
     }
 
-    /* Step 1 starts further down so the map fully reaches the top and locks static
-       before the first text box enters the viewport */
     .scrolly-step {
       min-height: 158vh;
       display: flex;
@@ -763,6 +833,7 @@
        ========================================================================== */
     .country-chapter {
       margin-top: 76px;
+      scroll-margin-top: 104px;
     }
 
     .parallax-banner {
@@ -1290,6 +1361,26 @@
         height: 28px;
       }
 
+      .country-subnav {
+        top: 54px;
+        height: 40px;
+      }
+
+      .country-subnav-inner {
+        padding: 0 14px;
+        gap: 20px;
+        justify-content: space-between;
+      }
+
+      .country-nav-link {
+        font-size: 0.72rem;
+        letter-spacing: 0.06em;
+      }
+
+      .country-chapter {
+        scroll-margin-top: 94px;
+      }
+
       .hero-header {
         padding: 0 18px;
         margin-bottom: 40px;
@@ -1507,6 +1598,16 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.59 13.41c.41.39.41 1.03 0 1.42-.39.39-1.03.39-1.42 0a5.003 5.003 0 0 1 0-7.07l3.54-3.54a5.003 5.003 0 0 1 7.07 0 5.003 5.003 0 0 1 0 7.07l-1.49 1.49c.01-.82-.12-1.64-.4-2.42l.47-.48a2.982 2.982 0 0 0 0-4.24 2.982 2.982 0 0 0-4.24 0l-3.53 3.53a2.982 2.982 0 0 0 0 4.24zm2.82-4.24c.39-.39 1.03-.39 1.42 0a5.003 5.003 0 0 1 0 7.07l-3.54 3.54a5.003 5.003 0 0 1-7.07 0 5.003 5.003 0 0 1 0-7.07l1.49-1.49c-.01.82.12 1.64.4 2.43l-.47.47a2.982 2.982 0 0 0 0 4.24 2.982 2.982 0 0 0 4.24 0l3.53-3.53a2.982 2.982 0 0 0 0-4.24.973.973 0 0 1 0-1.42z"/></svg>
         </button>
       </div>
+    </div>
+  </nav>
+
+  <!-- Pinned Country Chapter Menu (Appears when scrolled to Malaysia section) -->
+  <nav id="country-subnav" class="country-subnav" aria-label="Country Chapters Navigation">
+    <div class="country-subnav-inner">
+      <a href="#chapter-malaysia" class="country-nav-link" data-target="chapter-malaysia">Malaysia</a>
+      <a href="#chapter-singapore" class="country-nav-link" data-target="chapter-singapore">Singapore</a>
+      <a href="#chapter-indonesia" class="country-nav-link" data-target="chapter-indonesia">Indonesia</a>
+      <a href="#chapter-thailand" class="country-nav-link" data-target="chapter-thailand">Thailand</a>
     </div>
   </nav>
 
@@ -3299,7 +3400,7 @@
       updateMapStep(0, true);
 
       // ======================================================================
-      // MAP-FIRST SCROLL CHOREOGRAPHY, FADE-OUT & PARALLAX CONTROLLER
+      // MAP-FIRST SCROLL CHOREOGRAPHY, COUNTRY SUBNAV & PARALLAX CONTROLLER
       // ======================================================================
       const scrollySection = document.getElementById("scrolly-section");
       const steps = Array.from(document.querySelectorAll(".scrolly-step"));
@@ -3310,12 +3411,24 @@
       const editorialMain = document.getElementById("editorial-main");
       const parallaxBanners = Array.from(document.querySelectorAll(".parallax-banner"));
 
+      // Pinned Country Chapter Menu elements
+      const countrySubnav = document.getElementById("country-subnav");
+      const chapterMalaysia = document.getElementById("chapter-malaysia");
+      const countryChapters = [
+        document.getElementById("chapter-malaysia"),
+        document.getElementById("chapter-singapore"),
+        document.getElementById("chapter-indonesia"),
+        document.getElementById("chapter-thailand")
+      ].filter(Boolean);
+      const countryNavLinks = Array.from(document.querySelectorAll(".country-nav-link"));
+
       function easeOutCubic(t) {
         return 1 - Math.pow(1 - t, 3);
       }
 
       function onScroll() {
         const vh = window.innerHeight;
+        const headerOffset = isMobileViewport() ? 54 : 60;
 
         let activeIdx = 0;
         for (let i = 0; i < steps.length; i++) {
@@ -3358,6 +3471,28 @@
         } else {
           stickyStage.style.opacity = "1";
         }
+
+        // Pinned Country Chapter Menu: show once scrolled to Malaysia section
+        if (chapterMalaysia) {
+          const malaysiaTop = chapterMalaysia.getBoundingClientRect().top;
+          if (malaysiaTop <= headerOffset + 44) {
+            countrySubnav.classList.add("visible");
+          } else {
+            countrySubnav.classList.remove("visible");
+          }
+        }
+
+        // Highlight active country chapter link in pinned menu
+        let currentChapterId = "chapter-malaysia";
+        for (let i = 0; i < countryChapters.length; i++) {
+          const rect = countryChapters[i].getBoundingClientRect();
+          if (rect.top <= headerOffset + 120) {
+            currentChapterId = countryChapters[i].id;
+          }
+        }
+        countryNavLinks.forEach(link => {
+          link.classList.toggle("active", link.getAttribute("data-target") === currentChapterId);
+        });
 
         for (let i = 0; i < parallaxBanners.length; i++) {
           const banner = parallaxBanners[i];
