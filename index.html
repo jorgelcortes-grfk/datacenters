@@ -344,6 +344,49 @@
       stroke-linejoin: round;
     }
 
+    /* Top-Right Legend Box (Square / Straight Corners) */
+    #map-legend {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      z-index: 14;
+      background: rgba(11, 17, 30, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      color: var(--text-main);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 10px;
+      border-radius: 0;
+      flex-shrink: 0;
+    }
+
     /* ==========================================================================
        TOP SERVER ROOM BACKDROP & OVERLAYING INTRO HEADER + SCROLL CUE
        ========================================================================== */
@@ -358,7 +401,7 @@
       z-index: 8;
       pointer-events: none;
       overflow: hidden;
-      transition: opacity 0.35s ease;
+      will-change: opacity, transform;
       -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 42%, rgba(0, 0, 0, 0) 100%);
       mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 42%, rgba(0, 0, 0, 0) 100%);
     }
@@ -396,7 +439,7 @@
       padding: 8px 16px;
       text-align: center;
       pointer-events: none;
-      transition: opacity 0.3s ease, transform 0.3s ease;
+      will-change: opacity, transform;
     }
 
     .map-subheadline {
@@ -406,17 +449,6 @@
       line-height: 1.36;
       color: var(--text-bright);
       text-shadow: 0 2px 18px rgba(11, 17, 30, 0.98), 0 1px 4px rgba(11, 17, 30, 1);
-      margin-bottom: 10px;
-    }
-
-    .map-scroll-cta {
-      font-family: var(--font-sans);
-      font-size: 0.9rem;
-      font-weight: 500;
-      line-height: 1.45;
-      color: var(--cyan);
-      text-shadow: 0 2px 14px rgba(11, 17, 30, 0.98), 0 1px 4px rgba(11, 17, 30, 1);
-      letter-spacing: 0.01em;
       margin-bottom: 14px;
     }
 
@@ -547,13 +579,20 @@
       pointer-events: none;
     }
 
+    /* Step 1 starts further down so the map fully reaches the top and locks static
+       before the first text box enters the viewport */
     .scrolly-step {
       min-height: 158vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      padding: 102vh 16px 16vh;
+      padding: 112vh 16px 16vh;
+    }
+
+    .scrolly-step[data-step="0"] {
+      min-height: 186vh;
+      padding-top: 138vh;
     }
 
     .story-card {
@@ -1279,6 +1318,14 @@
         margin-top: calc(-100vh + 54px);
       }
 
+      #map-legend {
+        top: 12px;
+        right: 12px;
+        padding: 8px 10px;
+        font-size: 0.7rem;
+        gap: 4px;
+      }
+
       #map-top-backdrop {
         height: 44vh;
         min-height: 290px;
@@ -1296,18 +1343,17 @@
       .map-subheadline {
         font-size: 1rem;
         line-height: 1.34;
-        margin-bottom: 8px;
-      }
-
-      .map-scroll-cta {
-        font-size: 0.82rem;
-        line-height: 1.4;
         margin-bottom: 10px;
       }
 
       .scrolly-step {
-        min-height: 162vh;
-        padding: 102vh 12px 16vh;
+        min-height: 166vh;
+        padding: 112vh 12px 16vh;
+      }
+
+      .scrolly-step[data-step="0"] {
+        min-height: 192vh;
+        padding-top: 142vh;
       }
 
       .story-card {
@@ -1471,16 +1517,27 @@
        ======================================================================== -->
   <section id="scrolly-section">
     <div id="map-sticky-stage">
+      <!-- Top-Right Legend Square Box (Appears once map reaches the top) -->
+      <div id="map-legend">
+        <div class="legend-item">
+          <span class="legend-dot" style="background: rgba(0, 210, 255, 0.35); border: 1.5px solid #00D2FF;"></span>
+          <span>Continental Region Total</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-swatch" style="background: rgba(245, 158, 11, 0.32); border: 1px solid #F59E0B;"></span>
+          <span>ASEAN Focus Zone (487 DCs)</span>
+        </div>
+      </div>
+
       <!-- Top Server Room Backdrop Blending Into the Map -->
       <div id="map-top-backdrop" aria-hidden="true">
         <div class="backdrop-img"></div>
         <div class="backdrop-vignette"></div>
       </div>
 
-      <!-- Top-Centered Frameless Second-Level Headline, CTA & Animated Scroll Icon -->
+      <!-- Top-Centered Frameless Second-Level Headline & Animated Scroll Icon -->
       <div id="map-intro-overlay">
-        <h2 class="map-subheadline">The escalating US-China tech rivalry has fuelled a South-east Asian data centre boom – led by Malaysia, Thailand, and Indonesia – while placing the region in Washington's crosshairs.</h2>
-        <p class="map-scroll-cta">Scroll down</p>
+        <h3 class="map-subheadline">The escalating US-China tech rivalry has fuelled a South-east Asian data centre boom – led by Malaysia, Thailand, and Indonesia – while placing the region in Washington's crosshairs.</h3>
         <div class="scroll-indicator" aria-hidden="true">
           <div class="scroll-mouse">
             <div class="scroll-wheel"></div>
@@ -1511,7 +1568,6 @@
           <div class="card-step-tag">
             <span>01 / 06 · GLOBAL INFRASTRUCTURE</span>
           </div>
-          <h2>A Concentrated World of Compute Power</h2>
           <p>
             <strong>Accounting for roughly 606 of over 13,500 global facilities</strong>, the fast-growing hub faces an outsized impact from US chip curbs.
           </p>
@@ -2914,10 +2970,15 @@
         return isMobileViewport() ? baseScale * 0.45 : baseScale;
       }
 
-      function getResponsiveTranslate() {
-        return isMobileViewport()
-          ? [SVG_W / 2, SVG_H / 2 + 86]
-          : [SVG_W / 2, SVG_H / 2 + 125];
+      // Compute vertical shift progress (0 at top -> map pushed down under photo; 1 once scrolled -> map centered at top of viewport)
+      let currentLiftProgress = 0;
+
+      function getResponsiveTranslate(stepIdx = 0, liftProgress = currentLiftProgress) {
+        const startY = isMobileViewport() ? SVG_H / 2 + 110 : SVG_H / 2 + 150;
+        const topDockY = isMobileViewport() ? SVG_H / 2 - 20 : SVG_H / 2 + 8;
+        const effectiveLift = stepIdx === 0 ? liftProgress : 1;
+        const y = startY + (topDockY - startY) * effectiveLift;
+        return [SVG_W / 2, y];
       }
 
       function projectPoint(lonLat, center, targetScale, targetTranslate) {
@@ -3011,13 +3072,60 @@
         return { fill: "rgba(0, 210, 255, 0.22)", stroke: "#00D2FF", text: "#7DD3FC" };
       }
 
+      function updateLegendForStep(stepIdx) {
+        const legend = document.getElementById("map-legend");
+        if (stepIdx === 0) {
+          legend.innerHTML = `
+            <div class="legend-item"><span class="legend-dot" style="background: rgba(0,210,255,0.3); border: 1.5px solid #00D2FF;"></span><span>Continental Region Total</span></div>
+            <div class="legend-item"><span class="legend-swatch" style="background: rgba(245,158,11,0.32); border: 1px solid #F59E0B;"></span><span>ASEAN Focus Zone (Orange)</span></div>
+          `;
+        } else if (stepIdx === 1) {
+          legend.innerHTML = `
+            <div class="legend-item"><span class="legend-dot" style="background: rgba(245,158,11,0.4); border: 1.5px solid #F59E0B;"></span><span>U.S. Chip License Target</span></div>
+            <div class="legend-item"><span class="legend-dot" style="background: rgba(239,68,68,0.4); border: 1.5px solid #EF4444;"></span><span>Primary Compliance Gate</span></div>
+            <div class="legend-item"><span class="legend-swatch" style="border: 1.5px dashed #EF4444;"></span><span>Export Control Perimeter</span></div>
+          `;
+        } else {
+          legend.innerHTML = `
+            <div class="legend-item"><span class="legend-dot" style="background: rgba(245,158,11,0.4); border: 1.5px solid #F59E0B;"></span><span>Primary National Hub</span></div>
+            <div class="legend-item"><span class="legend-dot" style="background: rgba(239,68,68,0.4); border: 1.5px solid #EF4444;"></span><span>AI Hyperscale Growth Cluster</span></div>
+            <div class="legend-item"><span class="legend-dot" style="background: rgba(0,210,255,0.3); border: 1.5px solid #00D2FF;"></span><span>Regional / Edge Node</span></div>
+          `;
+        }
+      }
+
+      // Smoothly updates vertical position of Step 0 map during the initial downward scroll lift
+      function syncStepZeroLift(liftProgress) {
+        if (currentStepIndex !== 0) return;
+        const cfg = STEP_DATA[0];
+        const targetScale = getResponsiveScale(cfg.baseScale);
+        const targetTranslate = getResponsiveTranslate(0, liftProgress);
+        const k = targetScale / BASE_WORLD_SCALE;
+        const [cx, cy] = baseProjection(cfg.center);
+        const tx = targetTranslate[0] - cx * k;
+        const ty = targetTranslate[1] - cy * k;
+
+        cameraGroup
+          .interrupt()
+          .attr("transform", `translate(${tx}, ${ty}) scale(${k})`);
+
+        bubbleLayer.selectAll("g.bubble-node")
+          .interrupt()
+          .attr("transform", d => {
+            const [x, y] = projectPoint([d.lon, d.lat], cfg.center, targetScale, targetTranslate);
+            return `translate(${x}, ${y})`;
+          });
+      }
+
       function updateMapStep(stepIdx, immediate = false) {
         if (stepIdx === currentStepIndex && !immediate) return;
         currentStepIndex = stepIdx;
         const cfg = STEP_DATA[stepIdx];
 
+        updateLegendForStep(stepIdx);
+
         const targetScale = getResponsiveScale(cfg.baseScale);
-        const targetTranslate = getResponsiveTranslate();
+        const targetTranslate = getResponsiveTranslate(stepIdx, currentLiftProgress);
         const k = targetScale / BASE_WORLD_SCALE;
         const [cx, cy] = baseProjection(cfg.center);
         const tx = targetTranslate[0] - cx * k;
@@ -3198,8 +3306,13 @@
       const stickyStage = document.getElementById("map-sticky-stage");
       const mapTopBackdrop = document.getElementById("map-top-backdrop");
       const mapIntroOverlay = document.getElementById("map-intro-overlay");
+      const mapLegend = document.getElementById("map-legend");
       const editorialMain = document.getElementById("editorial-main");
       const parallaxBanners = Array.from(document.querySelectorAll(".parallax-banner"));
+
+      function easeOutCubic(t) {
+        return 1 - Math.pow(1 - t, 3);
+      }
 
       function onScroll() {
         const vh = window.innerHeight;
@@ -3211,16 +3324,31 @@
             activeIdx = i;
           }
         }
-        updateMapStep(activeIdx, false);
 
-        const mapTopOffset = -scrollySection.getBoundingClientRect().top;
-        if (mapTopOffset > 140) {
-          mapIntroOverlay.style.opacity = "0";
-          mapTopBackdrop.style.opacity = "0";
-        } else {
-          const fadeRatio = Math.max(0, 1 - mapTopOffset / 140);
-          mapIntroOverlay.style.opacity = String(fadeRatio);
-          mapTopBackdrop.style.opacity = String(fadeRatio);
+        // Phase 1: Initial downward scroll fades out photo + text and lifts the map to the top
+        const mapTopOffset = Math.max(0, -scrollySection.getBoundingClientRect().top);
+        const introFadeDistance = Math.max(150, vh * 0.22);
+        const mapLiftDistance = Math.max(320, vh * 0.50);
+
+        const introFade = Math.min(1, mapTopOffset / introFadeDistance);
+        const rawLift = Math.min(1, mapTopOffset / mapLiftDistance);
+        currentLiftProgress = easeOutCubic(rawLift);
+
+        // Immediately fade out photo & intro text as downward scroll begins
+        mapIntroOverlay.style.opacity = String(1 - introFade);
+        mapIntroOverlay.style.transform = `translate(-50%, ${-18 * introFade}px)`;
+        mapTopBackdrop.style.opacity = String(1 - introFade);
+        mapTopBackdrop.style.transform = `translateY(${-28 * introFade}px)`;
+
+        // Reveal top-right legend square once the map reaches the top
+        const legendProgress = Math.max(0, Math.min(1, (rawLift - 0.55) / 0.45));
+        mapLegend.style.opacity = String(legendProgress);
+
+        if (activeIdx !== currentStepIndex) {
+          updateMapStep(activeIdx, false);
+        } else if (activeIdx === 0) {
+          // Move the map smoothly upward until it reaches the top and locks static
+          syncStepZeroLift(currentLiftProgress);
         }
 
         const edRect = editorialMain.getBoundingClientRect();
