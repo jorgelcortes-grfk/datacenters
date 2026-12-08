@@ -484,7 +484,7 @@
       background-image:
         radial-gradient(ellipse 85% 95% at 50% 25%, rgba(11, 17, 30, 0.25) 0%, rgba(11, 17, 30, 0.85) 85%, #0B111E 100%),
         linear-gradient(to bottom, rgba(11, 17, 30, 0.58) 0%, rgba(11, 17, 30, 0.42) 48%, rgba(11, 17, 30, 0.92) 88%, #0B111E 100%),
-        url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=2000&q=80');
+        url('dc-blink02.gif');
       background-size: cover;
       background-position: center 38%;
       filter: contrast(1.06) saturate(0.92);
@@ -1312,15 +1312,59 @@
       line-height: 1.5;
     }
 
-    footer {
+    /* ==========================================================================
+       EDITORIAL CREDITS & SOURCES FOOTER
+       ========================================================================== */
+    .article-credits {
+      width: 44%;
       max-width: 660px;
-      margin: 80px auto 0;
-      padding: 32px 24px 0;
+      min-width: 500px;
+      margin: 72px auto 0;
+      padding-top: 28px;
       border-top: 1px solid var(--border-subtle);
-      text-align: center;
       font-family: var(--font-sans);
-      font-size: 0.78rem;
+      font-size: 0.84rem;
+      line-height: 1.7;
       color: var(--text-muted);
+      text-align: left;
+    }
+
+    .article-credits .credits-row {
+      margin-bottom: 10px;
+    }
+
+    .article-credits .credits-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-credits strong {
+      color: var(--text-bright);
+      font-weight: 600;
+    }
+
+    .article-credits a {
+      color: var(--cyan);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(0, 210, 255, 0.35);
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .article-credits a:hover {
+      color: var(--text-bright);
+      border-bottom-color: var(--cyan);
+    }
+
+    footer.bt-colophon {
+      width: 44%;
+      max-width: 660px;
+      min-width: 500px;
+      margin: 28px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: left;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      color: #64748B;
     }
 
     /* ==========================================================================
@@ -1328,7 +1372,9 @@
        ========================================================================== */
     @media (max-width: 1120px) {
       .reading-column,
-      .parallax-caption-wrap {
+      .parallax-caption-wrap,
+      .article-credits,
+      footer.bt-colophon {
         width: 62%;
         min-width: 0;
       }
@@ -1461,7 +1507,9 @@
       }
 
       .reading-column,
-      .parallax-caption-wrap {
+      .parallax-caption-wrap,
+      .article-credits,
+      footer.bt-colophon {
         width: 90%;
         min-width: 0;
       }
@@ -1850,13 +1898,12 @@
         Washington’s chip-licensing regime tests South-east Asia’s multi-billion-dollar data centre expansion, and its reliance on imported silicon.
       </p>
       <div class="byline-block">
-        <div class="byline-lead">BY ASIA TECH &amp; INFRASTRUCTURE DESK</div>
+        <div class="byline-lead">BY TAN AI LENG, YOUNG ZHAN HENG &amp; INFRASTRUCTURE DESK</div>
         <div class="byline-meta">
-          <span>CARTOGRAPHY &amp; DATA VISUALISATION BY VISUAL JOURNALISM LAB</span>
+          <span>CARTOGRAPHY &amp; DATA VISUALISATION BY BUSINESS TIMES VISUAL</span>
           <span class="byline-sep">|</span>
-          <span>SOURCE: DATACENTERMAP.COM</span>
         </div>
-        <div class="byline-date">PUBLISHED NOVEMBER 2026</div>
+        <div class="byline-date">PUBLISHED DECEMBER 2026</div>
       </div>
     </header>
 
@@ -2734,8 +2781,18 @@
       </div>
     </section>
 
-    <footer>
-      The Business Times · Visual Longform Journalism · Data Center Counts Sourced from DataCenterMap.com · Built with D3.js &amp; TopoJSON
+    <!-- Editorial Credits & Sources Block -->
+    <section class="article-credits" aria-label="Production Credits and Data Sources">
+      <div class="credits-row">
+        <strong>Produced by:</strong> Jorge Cortes and David Li Zuowei
+      </div>
+      <div class="credits-row">
+        <strong>Sources:</strong> <a href="https://www.datacentermap.com/datacenters/" target="_blank" rel="noopener noreferrer">DataCenterMap.com</a>; <a href="https://kervea.ai" target="_blank" rel="noopener noreferrer">Kervea</a>; Natixis; BloombergNEF (BNEF); DC Byte; Infocomm Media Development Authority (IMDA); Thailand Board of Investment (BOI); and Company Announcements.
+      </div>
+    </section>
+
+    <footer class="bt-colophon">
+      The Business Times · Visual Longform Journalism
     </footer>
   </main>
 
